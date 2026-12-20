@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz ôn thi Tiếng Anh 4</title>
+<meta name="claude:search" content="Trang trắc nghiệm 800 câu ôn thi học kì 1 Tiếng Anh lớp 4 (Global Success, Unit 1–8). Chọn unit hoặc từng phần 20 câu, bấm đáp án để biết đúng sai kèm giải thích; câu làm sai được đưa xuống cuối phiên để làm lại. Giao diện thẻ câu hỏi lớn, nút đáp án A–D, thanh tiến độ và bảng kết quả, giống một ứng dụng luyện thi như Quizizz.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13112b);--ink:light-dark(#22213a,#f1efff);--mute:light-dark(#6b6b85,#b4b0d8);--brand:#3D348B;--sun:#FFC93C;--red:#FF6B6B;--ok:#2FB344;--card:light-dark(#f3f1ff,#1f1b45);--line:light-dark(#d9d5f5,#3a3470)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito","Segoe UI",system-ui,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--brand);color:#fff;padding:22px 0 26px}
+header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(26px,4.5vw,40px);line-height:1.05;font-weight:900}
+header p{margin:6px 0 0;color:#dcd8ff;font-size:16px}
+.stat{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px}
+.pill b{color:var(--sun)}
+</style>
+<header><div class="wrap">
+  <div><h1>Quiz ôn thi HK1 – Tiếng Anh 4</h1><p>800 câu trắc nghiệm · Unit 1–8 · Global Success 4</p></div>
+  <div class="stat" id="topstat"><span class="pill">Đang tải câu hỏi…</span></div>
+</div></header>
+
+<style>
+main{padding:24px 0 48px}
+.intro{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px;color:var(--mute);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.unit{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.unit h2{margin:0;font-size:20px;line-height:1.2;font-weight:900}
+.unit h2 span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;font-size:16px;margin-right:10px;vertical-align:middle}
+.unit .sub{color:var(--mute);font-size:15px;margin-top:-6px}
+.parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.part{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:56px;padding:4px 2px;font-weight:800;font-size:14px;line-height:1.15;white-space:nowrap}
+.part small{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+.part.done{border-color:var(--ok)}.part.done small{color:var(--ok)}
+.part:hover{border-color:var(--brand)}
+.all{border:0;border-radius:12px;min-height:46px;background:var(--brand);color:#fff;font-weight:800}
+.mix{background:var(--sun);color:#22213a}
+.mix .sub{color:#4a4536}
+.mix .all{background:#22213a}
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+.counts button{flex:1;min-height:46px;border-radius:12px;border:0;background:#22213a;color:#fff;font-weight:800}
+</style>
+<main><div class="wrap">
+<section id="home" hidden>
+  <div class="intro">Chọn một phần 20 câu, cả unit 100 câu, hoặc trộn 8 unit. Câu làm sai sẽ quay lại ở cuối phiên cho đến khi làm đúng.</div>
+  <div class="grid" id="units"></div>
+</section>
+
+<style>
+#quiz{max-width:760px;margin:0 auto}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.back{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;font-weight:800;min-height:44px}
+.prog{height:12px;border-radius:999px;background:var(--card);overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.qcard{background:var(--brand);color:#fff;border-radius:22px;padding:clamp(20px,4vw,34px)}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tag{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800}
+.tag.retry{background:var(--red)}
+.qtext{font-size:clamp(21px,3.4vw,28px);line-height:1.3;font-weight:900;margin:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:3px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 14px;min-height:64px;font-size:18px;font-weight:800}
+.opt b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--card);font-size:16px}
+.opt:hover:not([disabled]){border-color:var(--brand)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 16%,var(--bg))}.opt.no b{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;font-size:17px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.fb.no{background:color-mix(in srgb,var(--red) 14%,var(--bg))}
+.fb strong{display:block;font-size:18px}
+.next{border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:900;padding:10px 22px;min-height:48px}
+.keys{color:var(--mute);font-size:14px;margin-top:12px;text-align:center}
+</style>
+<section id="quiz" hidden>
+  <div class="bar"><button class="back" id="quit">← Chọn bài khác</button><span id="count" style="font-weight:800"></span></div>
+  <div class="prog"><i id="progbar"></i></div>
+  <div class="qcard">
+    <div class="qmeta" id="qmeta"></div>
+    <p class="qtext" id="qtext"></p>
+  </div>
+  <div class="opts" id="opts"></div>
+  <div id="fb"></div>
+  <p class="keys">Phím tắt: 1–4 hoặc A–D để chọn, Enter để sang câu tiếp.</p>
+</section>
+
+<style>
+#result{max-width:760px;margin:0 auto}
+.score{background:var(--sun);color:#22213a;border-radius:22px;padding:clamp(20px,4vw,34px);display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.big{font-size:clamp(56px,10vw,88px);line-height:1;font-weight:900}
+.score h2{margin:0 0 4px;font-size:clamp(22px,3.5vw,30px);font-weight:900}
+.score p{margin:0;font-size:17px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.acts button{border:0;border-radius:12px;min-height:48px;padding:10px 18px;font-weight:900;background:var(--brand);color:#fff}
+.acts button.alt{background:var(--card);color:var(--ink)}
+.miss h3{font-size:20px;margin:22px 0 10px}
+.miss ol{margin:0;padding-left:22px}
+.miss li{margin-bottom:10px}
+.miss .ans{color:var(--ok);font-weight:800}
+.miss .exp{color:var(--mute);font-size:15px}
+</style>
+<section id="result" hidden>
+  <div class="score"><div class="big" id="pct"></div><div><h2 id="rtitle"></h2><p id="rsub"></p></div></div>
+  <div class="acts"><button id="again">Làm lại phần này</button><button id="nextpart">Phần tiếp theo →</button><button class="alt" id="home2">Chọn bài khác</button></div>
+  <div class="miss" id="miss"></div>
+</section>
+</div></main>
+
+<script id="qdata" type="application/json">[
+{"q": "Where are you from? (Em đến từ nước Úc)", "o": ["I from Australia.", "I'm from Australia.", "I'm from Vietnam.", "I'm Australia."], "a": 1, "e": "Trả lời: I'm from + tên nước.", "id": "u1-001", "u": 1},
+{"q": "“nước Úc” trong tiếng Anh là gì?", "o": ["Malaysia", "Vietnam", "Australia", "Thailand"], "a": 2, "e": "nước Úc = Australia.", "id": "u1-002", "u": 1},
+{"q": "Dịch: “Bạn ấy (nam) đến từ nước Thái Lan.”", "o": ["He's from Thailand.", "She's from Thailand.", "I'm from Thailand.", "He from Thailand."], "a": 0, "e": "Nam → He's, nữ → She's + from + nước.", "id": "u1-003", "u": 1},
+{"q": "Dịch: “Bạn ấy (nam) đến từ nước Úc.”", "o": ["I'm from Australia.", "He's from Australia.", "He from Australia.", "She's from Australia."], "a": 1, "e": "Nam → He's, nữ → She's + from + nước.", "id": "u1-004", "u": 1},
+{"q": "Sắp xếp thành câu đúng: from / Japan / he's / .", "o": ["From Japan he's.", "Japan he's from.", "From he's Japan.", "He's from Japan."], "a": 3, "e": "Câu đúng: He's from Japan.", "id": "u1-005", "u": 1},
+{"q": "______? – I'm from Australia.", "o": ["What are you from?", "Where you are from?", "Where are you from?", "Where is he from?"], "a": 2, "e": "Câu trả lời “I'm from …” → câu hỏi “Where are you from?”.", "id": "u1-006", "u": 1},
+{"q": "Ben ______ from America.", "o": ["are", "am", "be", "is"], "a": 3, "e": "Ben (một người) → is.", "id": "u1-007", "u": 1},
+{"q": "Mary ______ from Singapore.", "o": ["are", "is", "am", "be"], "a": 1, "e": "Mary (một người) → is.", "id": "u1-008", "u": 1},
+{"q": "Chọn từ khác loại: Singapore – Japan – guitar – Australia", "o": ["Japan", "Singapore", "Australia", "guitar"], "a": 3, "e": "“guitar” không phải tên nước.", "id": "u1-009", "u": 1},
+{"q": "Where is Yuki from? – ______ from Japan.", "o": ["He's", "I'm", "They're", "She's"], "a": 3, "e": "Yuki là bạn nữ → She: She's from Japan.", "id": "u1-010", "u": 1},
+{"q": "______ is she from? – She's from Thailand.", "o": ["Where", "When", "How", "What"], "a": 0, "e": "Hỏi quê/đất nước: Where … from?", "id": "u1-011", "u": 1},
+{"q": "Where is Minh from? – ______ from Britain.", "o": ["They're", "She's", "I'm", "He's"], "a": 3, "e": "Minh là bạn nam → He: He's from Britain.", "id": "u1-012", "u": 1},
+{"q": "Where is Peter from? (Peter – nước Thái Lan)", "o": ["He's from Singapore.", "He from Thailand.", "He's from Thailand.", "She's from Thailand."], "a": 2, "e": "Peter là bạn nam, đến từ nước Thái Lan → He's from Thailand.", "id": "u1-013", "u": 1},
+{"q": "Where is Nam from? – ______ from Malaysia.", "o": ["They're", "He's", "I'm", "She's"], "a": 1, "e": "Nam là bạn nam → He: He's from Malaysia.", "id": "u1-014", "u": 1},
+{"q": "“nước Xin-ga-po” trong tiếng Anh là gì?", "o": ["Singapore", "Britain", "Japan", "Australia"], "a": 0, "e": "nước Xin-ga-po = Singapore.", "id": "u1-015", "u": 1},
+{"q": "Hoa ______ from Singapore.", "o": ["are", "am", "is", "be"], "a": 2, "e": "Hoa (một người) → is.", "id": "u1-016", "u": 1},
+{"q": "Where is Yuki from? (Yuki – nước Xin-ga-po)", "o": ["She's from Britain.", "She from Singapore.", "She's from Singapore.", "He's from Singapore."], "a": 2, "e": "Yuki là bạn nữ, đến từ nước Xin-ga-po → She's from Singapore.", "id": "u1-017", "u": 1},
+{"q": "______? – He's from Australia.", "o": ["Where is he from?", "Where are you from?", "Where is she from?", "Where he is from?"], "a": 0, "e": "Trả lời “He's from …” → hỏi “Where is he from?”.", "id": "u1-018", "u": 1},
+{"q": "Chọn từ khác loại: garden – Vietnam – Thailand – Malaysia", "o": ["Malaysia", "Vietnam", "garden", "Thailand"], "a": 2, "e": "“garden” không phải tên nước.", "id": "u1-019", "u": 1},
+{"q": "Lucy ______ from America.", "o": ["be", "are", "am", "is"], "a": 3, "e": "Lucy (một người) → is.", "id": "u1-020", "u": 1},
+{"q": "Sắp xếp thành câu đúng: from / she's / Malaysia / .", "o": ["From she's Malaysia.", "Malaysia from she's.", "She's from Malaysia.", "She's Malaysia from."], "a": 2, "e": "Câu đúng: She's from Malaysia.", "id": "u1-021", "u": 1},
+{"q": "Jack ______ from Japan.", "o": ["is", "be", "am", "are"], "a": 0, "e": "Jack (một người) → is.", "id": "u1-022", "u": 1},
+{"q": "Từ nào viết đúng chính tả (nước Thái Lan)?", "o": ["Tailand", "Thaialnd", "Thailand", "Thailnad"], "a": 2, "e": "Viết đúng: Thailand.", "id": "u1-023", "u": 1},
+{"q": "______? – I'm from Vietnam.", "o": ["Where is he from?", "What are you from?", "Where are you from?", "Where you are from?"], "a": 2, "e": "Câu trả lời “I'm from …” → câu hỏi “Where are you from?”.", "id": "u1-024", "u": 1},
+{"q": "Peter ______ from Thailand.", "o": ["am", "are", "be", "is"], "a": 3, "e": "Peter (một người) → is.", "id": "u1-025", "u": 1},
+{"q": "______? – She's from Malaysia.", "o": ["Where is she from?", "Where is he from?", "Where she is from?", "Where are you from?"], "a": 0, "e": "Trả lời “She's from …” → hỏi “Where is she from?”.", "id": "u1-026", "u": 1},
+{"q": "Where is Lucy from? (Lucy – nước Xin-ga-po)", "o": ["She's from Singapore.", "She's from Malaysia.", "He's from Singapore.", "She from Singapore."], "a": 0, "e": "Lucy là bạn nữ, đến từ nước Xin-ga-po → She's from Singapore.", "id": "u1-027", "u": 1},
+{"q": "“Britain” nghĩa là gì?", "o": ["nước Úc", "nước Việt Nam", "nước Ma-lai-xi-a", "nước Anh"], "a": 3, "e": "Britain = nước Anh.", "id": "u1-028", "u": 1},
+{"q": "“Australia” nghĩa là gì?", "o": ["nước Úc", "nước Thái Lan", "nước Anh", "nước Ma-lai-xi-a"], "a": 0, "e": "Australia = nước Úc.", "id": "u1-029", "u": 1},
+{"q": "Where are you from? (Em đến từ nước Anh)", "o": ["I'm from Malaysia.", "I from Britain.", "I'm from Britain.", "I'm Britain."], "a": 2, "e": "Trả lời: I'm from + tên nước.", "id": "u1-030", "u": 1},
+{"q": "Chọn từ khác loại: America – garden – Japan – Vietnam", "o": ["Japan", "Vietnam", "America", "garden"], "a": 3, "e": "“garden” không phải tên nước.", "id": "u1-031", "u": 1},
+{"q": "Where is Ben from? – ______ from Singapore.", "o": ["I'm", "He's", "They're", "She's"], "a": 1, "e": "Ben là bạn nam → He: He's from Singapore.", "id": "u1-032", "u": 1},
+{"q": "______? – I'm from Malaysia.", "o": ["Where is he from?", "Where are you from?", "What are you from?", "Where you are from?"], "a": 1, "e": "Câu trả lời “I'm from …” → câu hỏi “Where are you from?”.", "id": "u1-033", "u": 1},
+{"q": "______ is she from? – She's from Malaysia.", "o": ["When", "Where", "What", "How"], "a": 1, "e": "Hỏi quê/đất nước: Where … from?", "id": "u1-034", "u": 1},
+{"q": "Linda ______ from Malaysia.", "o": ["be", "am", "is", "are"], "a": 2, "e": "Linda (một người) → is.", "id": "u1-035", "u": 1},
+{"q": "“Singapore” nghĩa là gì?", "o": ["nước Thái Lan", "nước Úc", "nước Mỹ", "nước Xin-ga-po"], "a": 3, "e": "Singapore = nước Xin-ga-po.", "id": "u1-036", "u": 1},
+{"q": "______? – She's from America.", "o": ["Where is she from?", "Where are you from?", "Where is he from?", "Where she is from?"], "a": 0, "e": "Trả lời “She's from …” → hỏi “Where is she from?”.", "id": "u1-037", "u": 1},
+{"q": "______? – He's from Britain.", "o": ["Where are you from?", "Where he is from?", "Where is he from?", "Where is she from?"], "a": 2, "e": "Trả lời “He's from …” → hỏi “Where is he from?”.", "id": "u1-038", "u": 1},
+{"q": "Từ nào viết đúng chính tả (nước Úc)?", "o": ["Aastralia", "Austalia", "Australia", "Australi"], "a": 2, "e": "Viết đúng: Australia.", "id": "u1-039", "u": 1},
+{"q": "Từ nào viết đúng chính tả (nước Việt Nam)?", "o": ["Vietnem", "Vietnam", "Vuetnam", "Viettnam"], "a": 1, "e": "Viết đúng: Vietnam.", "id": "u1-040", "u": 1},
+{"q": "Dịch: “Bạn ấy (nam) đến từ nước Việt Nam.”", "o": ["He's from Vietnam.", "She's from Vietnam.", "I'm from Vietnam.", "He from Vietnam."], "a": 0, "e": "Nam → He's, nữ → She's + from + nước.", "id": "u1-041", "u": 1},
+{"q": "Where is Minh from? – ______ from America.", "o": ["I'm", "They're", "She's", "He's"], "a": 3, "e": "Minh là bạn nam → He: He's from America.", "id": "u1-042", "u": 1},
+{"q": "Sắp xếp thành câu đúng: from / he / where / is / ?", "o": ["Where is he from?", "He where from is?", "Where from he is?", "He where is from?"], "a": 0, "e": "Câu đúng: Where is he from?", "id": "u1-043", "u": 1},
+{"q": "Từ nào viết đúng chính tả (nước Mỹ)?", "o": ["Americ", "Ameriica", "America", "Americu"], "a": 2, "e": "Viết đúng: America.", "id": "u1-044", "u": 1},
+{"q": "I ______ from America.", "o": ["am", "be", "is", "are"], "a": 0, "e": "I đi với am.", "id": "u1-045", "u": 1},
+{"q": "Sắp xếp thành câu đúng: are / you / from / where / ?", "o": ["You where from are?", "You from are where?", "Are where from you?", "Where are you from?"], "a": 3, "e": "Câu đúng: Where are you from?", "id": "u1-046", "u": 1},
+{"q": "Sắp xếp thành câu đúng: Singapore / I'm / from / .", "o": ["I'm Singapore from.", "From Singapore I'm.", "Singapore I'm from.", "I'm from Singapore."], "a": 3, "e": "Câu đúng: I'm from Singapore.", "id": "u1-047", "u": 1},
+{"q": "Chọn từ khác loại: Singapore – Monday – America – Vietnam", "o": ["Singapore", "Monday", "Vietnam", "America"], "a": 1, "e": "“Monday” không phải tên nước.", "id": "u1-048", "u": 1},
+{"q": "Chọn từ khác loại: Britain – grapes – America – Malaysia", "o": ["Britain", "Malaysia", "America", "grapes"], "a": 3, "e": "“grapes” không phải tên nước.", "id": "u1-049", "u": 1},
+{"q": "Where are you from? (Em đến từ nước Xin-ga-po)", "o": ["I'm from Japan.", "I from Singapore.", "I'm Singapore.", "I'm from Singapore."], "a": 3, "e": "Trả lời: I'm from + tên nước.", "id": "u1-050", "u": 1},
+{"q": "Dịch: “Bạn ấy (nam) đến từ nước Nhật Bản.”", "o": ["She's from Japan.", "He from Japan.", "He's from Japan.", "I'm from Japan."], "a": 2, "e": "Nam → He's, nữ → She's + from + nước.", "id": "u1-051", "u": 1},
+{"q": "“America” nghĩa là gì?", "o": ["nước Mỹ", "nước Úc", "nước Thái Lan", "nước Việt Nam"], "a": 0, "e": "America = nước Mỹ.", "id": "u1-052", "u": 1},
+{"q": "Dịch: “Bạn ấy (nam) đến từ nước Ma-lai-xi-a.”", "o": ["I'm from Malaysia.", "He's from Malaysia.", "She's from Malaysia.", "He from Malaysia."], "a": 1, "e": "Nam → He's, nữ → She's + from + nước.", "id": "u1-053", "u": 1},
+{"q": "Chọn từ khác loại: grapes – Britain – Singapore – America", "o": ["America", "Britain", "Singapore", "grapes"], "a": 3, "e": "“grapes” không phải tên nước.", "id": "u1-054", "u": 1},
+{"q": "Sắp xếp thành câu đúng: Australia / she's / from / .", "o": ["She's Australia from.", "She's from Australia.", "From she's Australia.", "From Australia she's."], "a": 1, "e": "Câu đúng: She's from Australia.", "id": "u1-055", "u": 1},
+{"q": "Where is Tom from? (Tom – nước Việt Nam)", "o": ["She's from Vietnam.", "He's from Malaysia.", "He's from Vietnam.", "He from Vietnam."], "a": 2, "e": "Tom là bạn nam, đến từ nước Việt Nam → He's from Vietnam.", "id": "u1-056", "u": 1},
+{"q": "______? – He's from Singapore.", "o": ["Where is he from?", "Where he is from?", "Where is she from?", "Where are you from?"], "a": 0, "e": "Trả lời “He's from …” → hỏi “Where is he from?”.", "id": "u1-057", "u": 1},
+{"q": "“Malaysia” nghĩa là gì?", "o": ["nước Nhật Bản", "nước Ma-lai-xi-a", "nước Úc", "nước Xin-ga-po"], "a": 1, "e": "Malaysia = nước Ma-lai-xi-a.", "id": "u1-058", "u": 1},
+{"q": "“nước Nhật Bản” trong tiếng Anh là gì?", "o": ["Vietnam", "America", "Malaysia", "Japan"], "a": 3, "e": "nước Nhật Bản = Japan.", "id": "u1-059", "u": 1},
+{"q": "“Vietnam” nghĩa là gì?", "o": ["nước Anh", "nước Mỹ", "nước Ma-lai-xi-a", "nước Việt Nam"], "a": 3, "e": "Vietnam = nước Việt Nam.", "id": "u1-060", "u": 1},
+{"q": "I ______ from Vietnam.", "o": ["be", "am", "is", "are"], "a": 1, "e": "I đi với am.", "id": "u1-061", "u": 1},
+{"q": "Where is Akio from? (Akio – nước Thái Lan)", "o": ["He from Thailand.", "She's from Thailand.", "He's from Thailand.", "He's from America."], "a": 2, "e": "Akio là bạn nam, đến từ nước Thái Lan → He's from Thailand.", "id": "u1-062", "u": 1},
+{"q": "______ is he from? – He's from Britain.", "o": ["How", "What", "Where", "When"], "a": 2, "e": "Hỏi quê/đất nước: Where … from?", "id": "u1-063", "u": 1},
+{"q": "Where is Tom from? – ______ from Australia.", "o": ["He's", "She's", "I'm", "They're"], "a": 0, "e": "Tom là bạn nam → He: He's from Australia.", "id": "u1-064", "u": 1},
+{"q": "Where are you from? (Em đến từ nước Nhật Bản)", "o": ["I'm from Malaysia.", "I'm from Japan.", "I'm Japan.", "I from Japan."], "a": 1, "e": "Trả lời: I'm from + tên nước.", "id": "u1-065", "u": 1},
+{"q": "“nước Thái Lan” trong tiếng Anh là gì?", "o": ["Thailand", "Vietnam", "Britain", "Australia"], "a": 0, "e": "nước Thái Lan = Thailand.", "id": "u1-066", "u": 1},
+{"q": "______ is she from? – She's from Japan.", "o": ["Where", "What", "How", "When"], "a": 0, "e": "Hỏi quê/đất nước: Where … from?", "id": "u1-067", "u": 1},
+{"q": "Where is Akio from? – ______ from Australia.", "o": ["She's", "He's", "I'm", "They're"], "a": 1, "e": "Akio là bạn nam → He: He's from Australia.", "id": "u1-068", "u": 1},
+{"q": "“nước Việt Nam” trong tiếng Anh là gì?", "o": ["Singapore", "Japan", "Britain", "Vietnam"], "a": 3, "e": "nước Việt Nam = Vietnam.", "id": "u1-069", "u": 1},
+{"q": "Chọn từ khác loại: Australia – Japan – garden – Malaysia", "o": ["Japan", "Australia", "Malaysia", "garden"], "a": 3, "e": "“garden” không phải tên nước.", "id": "u1-070", "u": 1},
+{"q": "Where is Lan from? – ______ from Australia.", "o": ["They're", "I'm", "He's", "She's"], "a": 3, "e": "Lan là bạn nữ → She: She's from Australia.", "id": "u1-071", "u": 1},
+{"q": "Dịch: “Bạn ấy (nam) đến từ nước Anh.”", "o": ["She's from Britain.", "He's from Britain.", "He from Britain.", "I'm from Britain."], "a": 1, "e": "Nam → He's, nữ → She's + from + nước.", "id": "u1-072", "u": 1},
+{"q": "Where is Mary from? – ______ from Malaysia.", "o": ["They're", "He's", "She's", "I'm"], "a": 2, "e": "Mary là bạn nữ → She: She's from Malaysia.", "id": "u1-073", "u": 1},
+{"q": "Từ nào viết đúng chính tả (nước Ma-lai-xi-a)?", "o": ["Malaysia", "Maalaysia", "Malayisa", "Malaysea"], "a": 0, "e": "Viết đúng: Malaysia.", "id": "u1-074", "u": 1},
+{"q": "Chọn từ khác loại: America – Malaysia – Maths – Australia", "o": ["Australia", "America", "Malaysia", "Maths"], "a": 3, "e": "“Maths” không phải tên nước.", "id": "u1-075", "u": 1},
+{"q": "“Japan” nghĩa là gì?", "o": ["nước Nhật Bản", "nước Úc", "nước Xin-ga-po", "nước Mỹ"], "a": 0, "e": "Japan = nước Nhật Bản.", "id": "u1-076", "u": 1},
+{"q": "Sắp xếp thành câu đúng: she / is / where / from / ?", "o": ["Where is she from?", "She is where from?", "Where from is she?", "Is from she where?"], "a": 0, "e": "Câu đúng: Where is she from?", "id": "u1-077", "u": 1},
+{"q": "______ is she from? – She's from Australia.", "o": ["Where", "How", "What", "When"], "a": 0, "e": "Hỏi quê/đất nước: Where … from?", "id": "u1-078", "u": 1},
+{"q": "______? – She's from Vietnam.", "o": ["Where is she from?", "Where is he from?", "Where are you from?", "Where she is from?"], "a": 0, "e": "Trả lời “She's from …” → hỏi “Where is she from?”.", "id": "u1-079", "u": 1},
+{"q": "Sắp xếp thành câu đúng: from / Vietnam / I'm / .", "o": ["Vietnam I'm from.", "I'm Vietnam from.", "From Vietnam I'm.", "I'm from Vietnam."], "a": 3, "e": "Câu đúng: I'm from Vietnam.", "id": "u1-080", "u": 1},
+{"q": "Mai ______ from Malaysia.", "o": ["is", "are", "am", "be"], "a": 0, "e": "Mai (một người) → is.", "id": "u1-081", "u": 1},
+{"q": "“Thailand” nghĩa là gì?", "o": ["nước Xin-ga-po", "nước Ma-lai-xi-a", "nước Thái Lan", "nước Úc"], "a": 2, "e": "Thailand = nước Thái Lan.", "id": "u1-082", "u": 1},
+{"q": "______ is she from? – She's from Vietnam.", "o": ["How", "When", "What", "Where"], "a": 3, "e": "Hỏi quê/đất nước: Where … from?", "id": "u1-083", "u": 1},
+{"q": "Dịch: “Bạn ấy (nam) đến từ nước Xin-ga-po.”", "o": ["I'm from Singapore.", "He's from Singapore.", "He from Singapore.", "She's from Singapore."], "a": 1, "e": "Nam → He's, nữ → She's + from + nước.", "id": "u1-084", "u": 1},
+{"q": "Từ nào viết đúng chính tả (nước Anh)?", "o": ["Britain", "Briitain", "Britainn", "Britaun"], "a": 0, "e": "Viết đúng: Britain.", "id": "u1-085", "u": 1},
+{"q": "Where is Lucy from? – ______ from Vietnam.", "o": ["They're", "I'm", "She's", "He's"], "a": 2, "e": "Lucy là bạn nữ → She: She's from Vietnam.", "id": "u1-086", "u": 1},
+{"q": "“nước Anh” trong tiếng Anh là gì?", "o": ["Britain", "Japan", "Malaysia", "Thailand"], "a": 0, "e": "nước Anh = Britain.", "id": "u1-087", "u": 1},
+{"q": "Where are you from? (Em đến từ nước Mỹ)", "o": ["I from America.", "I'm America.", "I'm from Britain.", "I'm from America."], "a": 3, "e": "Trả lời: I'm from + tên nước.", "id": "u1-088", "u": 1},
+{"q": "Dịch: “Bạn ấy (nam) đến từ nước Mỹ.”", "o": ["He's from America.", "I'm from America.", "She's from America.", "He from America."], "a": 0, "e": "Nam → He's, nữ → She's + from + nước.", "id": "u1-089", "u": 1},
+{"q": "______ is she from? – She's from America.", "o": ["When", "How", "Where", "What"], "a": 2, "e": "Hỏi quê/đất nước: Where … from?", "id": "u1-090", "u": 1},
+{"q": "Sắp xếp thành câu đúng: from / she's / Britain / .", "o": ["Britain from she's.", "From she's Britain.", "She's from Britain.", "She's Britain from."], "a": 2, "e": "Câu đúng: She's from Britain.", "id": "u1-091", "u": 1},
+{"q": "Từ nào viết đúng chính tả (nước Xin-ga-po)?", "o": ["Snigapore", "Singapore", "Singapoore", "Singaporee"], "a": 1, "e": "Viết đúng: Singapore.", "id": "u1-092", "u": 1},
+{"q": "Từ nào viết đúng chính tả (nước Nhật Bản)?", "o": ["Japaan", "Japan", "Jpan", "Japon"], "a": 1, "e": "Viết đúng: Japan.", "id": "u1-093", "u": 1},
+{"q": "______ is she from? – She's from Singapore.", "o": ["How", "What", "Where", "When"], "a": 2, "e": "Hỏi quê/đất nước: Where … from?", "id": "u1-094", "u": 1},
+{"q": "Chọn từ khác loại: Thailand – Australia – guitar – Vietnam", "o": ["Thailand", "Australia", "Vietnam", "guitar"], "a": 3, "e": "“guitar” không phải tên nước.", "id": "u1-095", "u": 1},
+{"q": "Chọn từ khác loại: Singapore – Australia – Thailand – breakfast", "o": ["Singapore", "Thailand", "Australia", "breakfast"], "a": 3, "e": "“breakfast” không phải tên nước.", "id": "u1-096", "u": 1},
+{"q": "Sắp xếp thành câu đúng: Thailand / he's / from / .", "o": ["From Thailand he's.", "From he's Thailand.", "Thailand from he's.", "He's from Thailand."], "a": 3, "e": "Câu đúng: He's from Thailand.", "id": "u1-097", "u": 1},
+{"q": "“nước Ma-lai-xi-a” trong tiếng Anh là gì?", "o": ["Singapore", "Thailand", "Vietnam", "Malaysia"], "a": 3, "e": "nước Ma-lai-xi-a = Malaysia.", "id": "u1-098", "u": 1},
+{"q": "______? – I'm from Thailand.", "o": ["Where are you from?", "What are you from?", "Where is he from?", "Where you are from?"], "a": 0, "e": "Câu trả lời “I'm from …” → câu hỏi “Where are you from?”.", "id": "u1-099", "u": 1},
+{"q": "“nước Mỹ” trong tiếng Anh là gì?", "o": ["Malaysia", "Australia", "Singapore", "America"], "a": 3, "e": "nước Mỹ = America.", "id": "u1-100", "u": 1},
+{"q": "What time do you go to school? (7:00)", "o": ["I go to bed at seven o'clock.", "I go to school in seven o'clock.", "I go to school at seven o'clock.", "I go to school at seven fifteen."], "a": 2, "e": "Trả lời: I + go to school + at + giờ.", "id": "u2-001", "u": 2},
+{"q": "______? – I go to school at seven o'clock.", "o": ["What time is it?", "What do you go to school?", "What time do you go to school?", "When time do you go to school?"], "a": 2, "e": "Hỏi giờ làm việc gì: What time do you + go to school?", "id": "u2-002", "u": 2},
+{"q": "“thời gian, giờ” trong tiếng Anh là gì?", "o": ["get up", "have breakfast", "go to bed", "time"], "a": 3, "e": "thời gian, giờ = time.", "id": "u2-003", "u": 2},
+{"q": "I go to school ______ seven fifteen.", "o": ["on", "in", "at", "to"], "a": 2, "e": "Trước giờ dùng at.", "id": "u2-004", "u": 2},
+{"q": "______? – I get up at six fifteen.", "o": ["What time do you get up?", "When time do you get up?", "What do you get up?", "What time is it?"], "a": 0, "e": "Hỏi giờ làm việc gì: What time do you + get up?", "id": "u2-005", "u": 2},
+{"q": "I have breakfast ______ six thirty.", "o": ["on", "at", "to", "in"], "a": 1, "e": "Trước giờ dùng at.", "id": "u2-006", "u": 2},
+{"q": "What time is it? (6:15) – It's ______.", "o": ["seven fifteen", "six forty-five", "six fifteen", "six thirty"], "a": 2, "e": "6:15 đọc là six fifteen.", "id": "u2-007", "u": 2},
+{"q": "______? – I go to bed at ten o'clock.", "o": ["What time is it?", "What do you go to bed?", "What time do you go to bed?", "When time do you go to bed?"], "a": 2, "e": "Hỏi giờ làm việc gì: What time do you + go to bed?", "id": "u2-008", "u": 2},
+{"q": "I ______ at six thirty. (ăn sáng)", "o": ["get up", "go to bed", "go to school", "have breakfast"], "a": 3, "e": "ăn sáng = have breakfast.", "id": "u2-009", "u": 2},
+{"q": "I go to bed ______ nine o'clock.", "o": ["in", "on", "to", "at"], "a": 3, "e": "Trước giờ dùng at.", "id": "u2-010", "u": 2},
+{"q": "“It's eight fifteen.” là mấy giờ?", "o": ["8:30", "8:15", "8:45", "9:15"], "a": 1, "e": "eight fifteen = 8:15.", "id": "u2-011", "u": 2},
+{"q": "I ______ at six forty-five. (ăn sáng)", "o": ["go to bed", "get up", "go to school", "have breakfast"], "a": 3, "e": "ăn sáng = have breakfast.", "id": "u2-012", "u": 2},
+{"q": "What time do you have breakfast? (6:30)", "o": ["I have breakfast at six thirty.", "I have breakfast at six forty-five.", "I have breakfast in six thirty.", "I go to school at six thirty."], "a": 0, "e": "Trả lời: I + have breakfast + at + giờ.", "id": "u2-013", "u": 2},
+{"q": "I go to school ______ seven o'clock.", "o": ["to", "on", "in", "at"], "a": 3, "e": "Trước giờ dùng at.", "id": "u2-014", "u": 2},
+{"q": "What time is it? (5:00) – It's ______.", "o": ["five thirty", "six o'clock", "five o'clock", "five fifteen"], "a": 2, "e": "5:00 đọc là five o'clock.", "id": "u2-015", "u": 2},
+{"q": "What time is it? (9:15) – It's ______.", "o": ["nine fifteen", "nine forty-five", "nine thirty", "ten fifteen"], "a": 0, "e": "9:15 đọc là nine fifteen.", "id": "u2-016", "u": 2},
+{"q": "It's nine ______. (9:00)", "o": ["thirty", "forty-five", "o'clock", "fifteen"], "a": 2, "e": "Giờ đúng: o'clock.", "id": "u2-017", "u": 2},
+{"q": "Sắp xếp thành câu đúng: fifteen / six / it's / .", "o": ["It's six fifteen.", "Six it's fifteen.", "It's fifteen six.", "Fifteen six it's."], "a": 0, "e": "Câu đúng: It's six fifteen.", "id": "u2-018", "u": 2},
+{"q": "What time do you have breakfast? (6:15)", "o": ["I have breakfast at six fifteen.", "I have breakfast in six fifteen.", "I go to bed at six fifteen.", "I have breakfast at six thirty."], "a": 0, "e": "Trả lời: I + have breakfast + at + giờ.", "id": "u2-019", "u": 2},
+{"q": "Sắp xếp thành câu đúng: what / you / do / to / time / go / school / ?", "o": ["What do school time you go to?", "What time do you go to school?", "Do go you time what school to?", "You do school go time what to?"], "a": 1, "e": "Câu đúng: What time do you go to school?", "id": "u2-020", "u": 2},
+{"q": "I have breakfast ______ six fifteen.", "o": ["on", "in", "at", "to"], "a": 2, "e": "Trước giờ dùng at.", "id": "u2-021", "u": 2},
+{"q": "Sắp xếp thành câu đúng: forty-five / it's / seven / .", "o": ["Seven it's forty-five.", "Forty-five seven it's.", "It's seven forty-five.", "Seven forty-five it's."], "a": 2, "e": "Câu đúng: It's seven forty-five.", "id": "u2-022", "u": 2},
+{"q": "I get up ______ six fifteen.", "o": ["at", "in", "on", "to"], "a": 0, "e": "Trước giờ dùng at.", "id": "u2-023", "u": 2},
+{"q": "What time is it? (7:30) – It's ______.", "o": ["seven thirty", "eight thirty", "seven forty-five", "seven o'clock"], "a": 0, "e": "7:30 đọc là seven thirty.", "id": "u2-024", "u": 2},
+{"q": "______? – I get up at five thirty.", "o": ["When time do you get up?", "What time is it?", "What time do you get up?", "What do you get up?"], "a": 2, "e": "Hỏi giờ làm việc gì: What time do you + get up?", "id": "u2-025", "u": 2},
+{"q": "Sắp xếp thành câu đúng: six / o'clock / at / I / up / get / .", "o": ["O'clock up six get at I.", "O'clock up I six at get.", "I get up at six o'clock.", "At up o'clock get I six."], "a": 2, "e": "Câu đúng: I get up at six o'clock.", "id": "u2-026", "u": 2},
+{"q": "I ______ at six fifteen. (ăn sáng)", "o": ["go to bed", "go to school", "have breakfast", "get up"], "a": 2, "e": "ăn sáng = have breakfast.", "id": "u2-027", "u": 2},
+{"q": "What time do you go to bed? (9:30)", "o": ["I go to bed in nine thirty.", "I get up at nine thirty.", "I go to bed at nine forty-five.", "I go to bed at nine thirty."], "a": 3, "e": "Trả lời: I + go to bed + at + giờ.", "id": "u2-028", "u": 2},
+{"q": "It's six ______. (6:00)", "o": ["thirty", "fifteen", "o'clock", "forty-five"], "a": 2, "e": "Giờ đúng: o'clock.", "id": "u2-029", "u": 2},
+{"q": "“have breakfast” nghĩa là gì?", "o": ["giờ đúng", "đi ngủ", "đi học", "ăn sáng"], "a": 3, "e": "have breakfast = ăn sáng.", "id": "u2-030", "u": 2},
+{"q": "“time” nghĩa là gì?", "o": ["đi ngủ", "thời gian, giờ", "giờ đúng", "đi học"], "a": 1, "e": "time = thời gian, giờ.", "id": "u2-031", "u": 2},
+{"q": "“It's five thirty.” là mấy giờ?", "o": ["5:45", "6:30", "5:00", "5:30"], "a": 3, "e": "five thirty = 5:30.", "id": "u2-032", "u": 2},
+{"q": "______? – I go to bed at nine o'clock.", "o": ["What time is it?", "What do you go to bed?", "When time do you go to bed?", "What time do you go to bed?"], "a": 3, "e": "Hỏi giờ làm việc gì: What time do you + go to bed?", "id": "u2-033", "u": 2},
+{"q": "I get up ______ six o'clock.", "o": ["to", "on", "at", "in"], "a": 2, "e": "Trước giờ dùng at.", "id": "u2-034", "u": 2},
+{"q": "“It's ten thirty.” là mấy giờ?", "o": ["10:15", "10:30", "9:30", "10:00"], "a": 1, "e": "ten thirty = 10:30.", "id": "u2-035", "u": 2},
+{"q": "I ______ at nine o'clock. (đi ngủ)", "o": ["get up", "have breakfast", "go to school", "go to bed"], "a": 3, "e": "đi ngủ = go to bed.", "id": "u2-036", "u": 2},
+{"q": "I have breakfast ______ six forty-five.", "o": ["at", "in", "to", "on"], "a": 0, "e": "Trước giờ dùng at.", "id": "u2-037", "u": 2},
+{"q": "I go to bed ______ nine thirty.", "o": ["on", "to", "in", "at"], "a": 3, "e": "Trước giờ dùng at.", "id": "u2-038", "u": 2},
+{"q": "“It's seven thirty.” là mấy giờ?", "o": ["8:30", "7:15", "7:00", "7:30"], "a": 3, "e": "seven thirty = 7:30.", "id": "u2-039", "u": 2},
+{"q": "What time is it? (5:15) – It's ______.", "o": ["six fifteen", "five fifteen", "five o'clock", "five thirty"], "a": 1, "e": "5:15 đọc là five fifteen.", "id": "u2-040", "u": 2},
+{"q": "“o'clock” nghĩa là gì?", "o": ["giờ đúng", "đi học", "thức dậy", "ăn sáng"], "a": 0, "e": "o'clock = giờ đúng.", "id": "u2-041", "u": 2},
+{"q": "What time is it? (10:15) – It's ______.", "o": ["ten o'clock", "nine fifteen", "ten thirty", "ten fifteen"], "a": 3, "e": "10:15 đọc là ten fifteen.", "id": "u2-042", "u": 2},
+{"q": "I ______ at nine thirty. (đi ngủ)", "o": ["go to school", "get up", "have breakfast", "go to bed"], "a": 3, "e": "đi ngủ = go to bed.", "id": "u2-043", "u": 2},
+{"q": "“It's nine fifteen.” là mấy giờ?", "o": ["9:00", "9:15", "9:30", "10:15"], "a": 1, "e": "nine fifteen = 9:15.", "id": "u2-044", "u": 2},
+{"q": "I go to bed ______ ten o'clock.", "o": ["to", "at", "in", "on"], "a": 1, "e": "Trước giờ dùng at.", "id": "u2-045", "u": 2},
+{"q": "It's eight ______. (8:00)", "o": ["forty-five", "thirty", "o'clock", "fifteen"], "a": 2, "e": "Giờ đúng: o'clock.", "id": "u2-046", "u": 2},
+{"q": "I ______ at six fifteen. (thức dậy)", "o": ["go to school", "go to bed", "get up", "have breakfast"], "a": 2, "e": "thức dậy = get up.", "id": "u2-047", "u": 2},
+{"q": "What time is it? (6:00) – It's ______.", "o": ["seven o'clock", "six o'clock", "six thirty", "six forty-five"], "a": 1, "e": "6:00 đọc là six o'clock.", "id": "u2-048", "u": 2},
+{"q": "“It's ten forty-five.” là mấy giờ?", "o": ["9:45", "10:00", "10:45", "10:15"], "a": 2, "e": "ten forty-five = 10:45.", "id": "u2-049", "u": 2},
+{"q": "What time do you get up? (6:15)", "o": ["I get up at six fifteen.", "I get up in six fifteen.", "I get up at six thirty.", "I have breakfast at six fifteen."], "a": 0, "e": "Trả lời: I + get up + at + giờ.", "id": "u2-050", "u": 2},
+{"q": "What time is it? (8:45) – It's ______.", "o": ["eight fifteen", "eight thirty", "eight forty-five", "nine forty-five"], "a": 2, "e": "8:45 đọc là eight forty-five.", "id": "u2-051", "u": 2},
+{"q": "Từ nào viết đúng chính tả (30)?", "o": ["thirtty", "thirtyy", "thirty", "thiirty"], "a": 2, "e": "Viết đúng: thirty.", "id": "u2-052", "u": 2},
+{"q": "Từ nào viết đúng chính tả (15)?", "o": ["fiftee", "fifteen", "fefteen", "fifeen"], "a": 1, "e": "Viết đúng: fifteen.", "id": "u2-053", "u": 2},
+{"q": "“get up” nghĩa là gì?", "o": ["giờ đúng", "thời gian, giờ", "đi ngủ", "thức dậy"], "a": 3, "e": "get up = thức dậy.", "id": "u2-054", "u": 2},
+{"q": "I ______ at six forty-five. (đi học)", "o": ["go to bed", "go to school", "get up", "have breakfast"], "a": 1, "e": "đi học = go to school.", "id": "u2-055", "u": 2},
+{"q": "Sắp xếp thành câu đúng: go / to / forty-five / six / I / at / school / .", "o": ["I forty-five six go school to at.", "Six I to forty-five school go at.", "I go to school at six forty-five.", "School at I to go forty-five six."], "a": 2, "e": "Câu đúng: I go to school at six forty-five.", "id": "u2-056", "u": 2},
+{"q": "“giờ đúng” trong tiếng Anh là gì?", "o": ["get up", "o'clock", "go to bed", "time"], "a": 1, "e": "giờ đúng = o'clock.", "id": "u2-057", "u": 2},
+{"q": "______ time do you get up? – I get up at six o'clock.", "o": ["Who", "How", "Where", "What"], "a": 3, "e": "What time … ?", "id": "u2-058", "u": 2},
+{"q": "______? – I go to bed at nine thirty.", "o": ["What do you go to bed?", "What time is it?", "What time do you go to bed?", "When time do you go to bed?"], "a": 2, "e": "Hỏi giờ làm việc gì: What time do you + go to bed?", "id": "u2-059", "u": 2},
+{"q": "What time do you get up? (6:00)", "o": ["I get up in six o'clock.", "I go to bed at six o'clock.", "I get up at six o'clock.", "I get up at six fifteen."], "a": 2, "e": "Trả lời: I + get up + at + giờ.", "id": "u2-060", "u": 2},
+{"q": "“It's five fifteen.” là mấy giờ?", "o": ["5:00", "5:30", "5:15", "6:15"], "a": 2, "e": "five fifteen = 5:15.", "id": "u2-061", "u": 2},
+{"q": "“It's seven forty-five.” là mấy giờ?", "o": ["7:15", "7:00", "8:45", "7:45"], "a": 3, "e": "seven forty-five = 7:45.", "id": "u2-062", "u": 2},
+{"q": "Sắp xếp thành câu đúng: it / what / is / time / ?", "o": ["What is time it?", "It what time is?", "What it time is?", "What time is it?"], "a": 3, "e": "Câu đúng: What time is it?", "id": "u2-063", "u": 2},
+{"q": "Sắp xếp thành câu đúng: time / get / you / what / up / do / ?", "o": ["What time do you get up?", "Time get you what do up?", "Do get what up time you?", "Do get you time up what?"], "a": 0, "e": "Câu đúng: What time do you get up?", "id": "u2-064", "u": 2},
+{"q": "What time is it? (8:15) – It's ______.", "o": ["nine fifteen", "eight forty-five", "eight fifteen", "eight thirty"], "a": 2, "e": "8:15 đọc là eight fifteen.", "id": "u2-065", "u": 2},
+{"q": "“ăn sáng” trong tiếng Anh là gì?", "o": ["go to bed", "get up", "have breakfast", "o'clock"], "a": 2, "e": "ăn sáng = have breakfast.", "id": "u2-066", "u": 2},
+{"q": "Sắp xếp thành câu đúng: to / time / bed / go / do / you / what / ?", "o": ["You bed time do to what go?", "Time do to go bed you what?", "What time do you go to bed?", "To go you what do bed time?"], "a": 2, "e": "Câu đúng: What time do you go to bed?", "id": "u2-067", "u": 2},
+{"q": "______? – I have breakfast at six thirty.", "o": ["What time is it?", "What do you have breakfast?", "What time do you have breakfast?", "When time do you have breakfast?"], "a": 2, "e": "Hỏi giờ làm việc gì: What time do you + have breakfast?", "id": "u2-068", "u": 2},
+{"q": "What time do you go to bed? (10:00)", "o": ["I go to bed in ten o'clock.", "I go to bed at ten fifteen.", "I get up at ten o'clock.", "I go to bed at ten o'clock."], "a": 3, "e": "Trả lời: I + go to bed + at + giờ.", "id": "u2-069", "u": 2},
+{"q": "What time do you go to bed? (9:00)", "o": ["I go to bed in nine o'clock.", "I go to bed at nine o'clock.", "I have breakfast at nine o'clock.", "I go to bed at nine fifteen."], "a": 1, "e": "Trả lời: I + go to bed + at + giờ.", "id": "u2-070", "u": 2},
+{"q": "“đi học” trong tiếng Anh là gì?", "o": ["get up", "go to bed", "have breakfast", "go to school"], "a": 3, "e": "đi học = go to school.", "id": "u2-071", "u": 2},
+{"q": "It's ten ______. (10:00)", "o": ["thirty", "fifteen", "forty-five", "o'clock"], "a": 3, "e": "Giờ đúng: o'clock.", "id": "u2-072", "u": 2},
+{"q": "What time do you get up? (5:30)", "o": ["I get up at five forty-five.", "I get up in five thirty.", "I get up at five thirty.", "I have breakfast at five thirty."], "a": 2, "e": "Trả lời: I + get up + at + giờ.", "id": "u2-073", "u": 2},
+{"q": "“go to bed” nghĩa là gì?", "o": ["thời gian, giờ", "giờ đúng", "đi ngủ", "thức dậy"], "a": 2, "e": "go to bed = đi ngủ.", "id": "u2-074", "u": 2},
+{"q": "“It's eight thirty.” là mấy giờ?", "o": ["8:30", "9:30", "8:15", "8:00"], "a": 0, "e": "eight thirty = 8:30.", "id": "u2-075", "u": 2},
+{"q": "______? – I get up at six o'clock.", "o": ["What time do you get up?", "What do you get up?", "When time do you get up?", "What time is it?"], "a": 0, "e": "Hỏi giờ làm việc gì: What time do you + get up?", "id": "u2-076", "u": 2},
+{"q": "Từ nào viết đúng chính tả (bữa sáng)?", "o": ["breakfast", "brreakfast", "breakffast", "breakafst"], "a": 0, "e": "Viết đúng: breakfast.", "id": "u2-077", "u": 2},
+{"q": "______? – I go to school at six forty-five.", "o": ["When time do you go to school?", "What time is it?", "What do you go to school?", "What time do you go to school?"], "a": 3, "e": "Hỏi giờ làm việc gì: What time do you + go to school?", "id": "u2-078", "u": 2},
+{"q": "Sắp xếp thành câu đúng: six / thirty / at / have / breakfast / I / .", "o": ["At have I breakfast six thirty.", "Breakfast have six at thirty I.", "Thirty I breakfast at have six.", "I have breakfast at six thirty."], "a": 3, "e": "Câu đúng: I have breakfast at six thirty.", "id": "u2-079", "u": 2},
+{"q": "I ______ at five thirty. (thức dậy)", "o": ["have breakfast", "go to school", "get up", "go to bed"], "a": 2, "e": "thức dậy = get up.", "id": "u2-080", "u": 2},
+{"q": "“đi ngủ” trong tiếng Anh là gì?", "o": ["go to bed", "go to school", "get up", "have breakfast"], "a": 0, "e": "đi ngủ = go to bed.", "id": "u2-081", "u": 2},
+{"q": "“It's seven fifteen.” là mấy giờ?", "o": ["7:30", "7:45", "8:15", "7:15"], "a": 3, "e": "seven fifteen = 7:15.", "id": "u2-082", "u": 2},
+{"q": "I ______ at ten o'clock. (đi ngủ)", "o": ["go to school", "have breakfast", "get up", "go to bed"], "a": 3, "e": "đi ngủ = go to bed.", "id": "u2-083", "u": 2},
+{"q": "I get up ______ five thirty.", "o": ["in", "to", "on", "at"], "a": 3, "e": "Trước giờ dùng at.", "id": "u2-084", "u": 2},
+{"q": "Từ nào viết đúng chính tả (trường học)?", "o": ["shcool", "school", "scchool", "scholo"], "a": 1, "e": "Viết đúng: school.", "id": "u2-085", "u": 2},
+{"q": "What time do you go to school? (6:45)", "o": ["I go to school in six forty-five.", "I go to school at six thirty.", "I have breakfast at six forty-five.", "I go to school at six forty-five."], "a": 3, "e": "Trả lời: I + go to school + at + giờ.", "id": "u2-086", "u": 2},
+{"q": "Sắp xếp thành câu đúng: to / at / bed / o'clock / go / I / nine / .", "o": ["I go to bed at nine o'clock.", "Go to at nine o'clock I bed.", "I nine to bed at o'clock go.", "O'clock bed I nine go to at."], "a": 0, "e": "Câu đúng: I go to bed at nine o'clock.", "id": "u2-087", "u": 2},
+{"q": "“thức dậy” trong tiếng Anh là gì?", "o": ["go to bed", "time", "go to school", "get up"], "a": 3, "e": "thức dậy = get up.", "id": "u2-088", "u": 2},
+{"q": "What time is it? (8:00) – It's ______.", "o": ["eight o'clock", "eight thirty", "eight forty-five", "nine o'clock"], "a": 0, "e": "8:00 đọc là eight o'clock.", "id": "u2-089", "u": 2},
+{"q": "Từ nào viết đúng chính tả (45)?", "o": ["forty-five", "forty-fiva", "forty-fie", "forty-fiev"], "a": 0, "e": "Viết đúng: forty-five.", "id": "u2-090", "u": 2},
+{"q": "I ______ at seven o'clock. (đi học)", "o": ["have breakfast", "get up", "go to bed", "go to school"], "a": 3, "e": "đi học = go to school.", "id": "u2-091", "u": 2},
+{"q": "Từ nào viết đúng chính tả (giờ đúng)?", "o": ["o'clock", "o'click", "o'cllock", "o'cclock"], "a": 0, "e": "Viết đúng: o'clock.", "id": "u2-092", "u": 2},
+{"q": "“go to school” nghĩa là gì?", "o": ["ăn sáng", "đi học", "thời gian, giờ", "đi ngủ"], "a": 1, "e": "go to school = đi học.", "id": "u2-093", "u": 2},
+{"q": "______ time is it? – It's seven o'clock.", "o": ["How", "Where", "When", "What"], "a": 3, "e": "What time is it? = Mấy giờ rồi?", "id": "u2-094", "u": 2},
+{"q": "It's seven ______. (7:00)", "o": ["fifteen", "o'clock", "thirty", "forty-five"], "a": 1, "e": "Giờ đúng: o'clock.", "id": "u2-095", "u": 2},
+{"q": "What time is it? (9:00) – It's ______.", "o": ["nine thirty", "nine forty-five", "ten o'clock", "nine o'clock"], "a": 3, "e": "9:00 đọc là nine o'clock.", "id": "u2-096", "u": 2},
+{"q": "______? – I go to school at seven fifteen.", "o": ["What do you go to school?", "When time do you go to school?", "What time do you go to school?", "What time is it?"], "a": 2, "e": "Hỏi giờ làm việc gì: What time do you + go to school?", "id": "u2-097", "u": 2},
+{"q": "It's five ______. (5:00)", "o": ["o'clock", "forty-five", "thirty", "fifteen"], "a": 0, "e": "Giờ đúng: o'clock.", "id": "u2-098", "u": 2},
+{"q": "I ______ at six o'clock. (thức dậy)", "o": ["go to school", "go to bed", "have breakfast", "get up"], "a": 3, "e": "thức dậy = get up.", "id": "u2-099", "u": 2},
+{"q": "“It's six o'clock.” là mấy giờ?", "o": ["7:00", "6:45", "6:00", "6:30"], "a": 2, "e": "six o'clock = 6:00.", "id": "u2-100", "u": 2},
+{"q": "“do housework” nghĩa là gì?", "o": ["học ở trường", "cuối tuần", "nghe nhạc", "làm việc nhà"], "a": 3, "e": "do housework = làm việc nhà.", "id": "u3-001", "u": 3},
+{"q": "“nghe nhạc” trong tiếng Anh là gì?", "o": ["weekend", "listen to music", "stay at home", "study at school"], "a": 1, "e": "nghe nhạc = listen to music.", "id": "u3-002", "u": 3},
+{"q": "______? – It's Friday.", "o": ["What day it is today?", "What time is it?", "What day is it today?", "What do you do on Fridays?"], "a": 2, "e": "Hỏi thứ: What day is it today?", "id": "u3-003", "u": 3},
+{"q": "Which day comes before Sunday?", "o": ["Wednesday", "Monday", "Saturday", "Tuesday"], "a": 2, "e": "Trước Sunday là Saturday.", "id": "u3-004", "u": 3},
+{"q": "Which day comes before Thursday?", "o": ["Wednesday", "Sunday", "Saturday", "Monday"], "a": 0, "e": "Trước Thursday là Wednesday.", "id": "u3-005", "u": 3},
+{"q": "What do you do ______ Thursdays?", "o": ["at", "on", "in", "to"], "a": 1, "e": "Trước thứ dùng on.", "id": "u3-006", "u": 3},
+{"q": "What day is it today? (Hôm nay là Chủ nhật)", "o": ["It's Thursday.", "It's in Sunday.", "It's Sunday.", "It Sunday."], "a": 2, "e": "Trả lời: It's + thứ.", "id": "u3-007", "u": 3},
+{"q": "What day is it today? (Hôm nay là thứ Năm)", "o": ["It's in Thursday.", "It's Thursday.", "It's Wednesday.", "It Thursday."], "a": 1, "e": "Trả lời: It's + thứ.", "id": "u3-008", "u": 3},
+{"q": "Chọn từ khác loại: Wednesday – History – Saturday – Sunday", "o": ["Wednesday", "Saturday", "History", "Sunday"], "a": 2, "e": "“History” không phải thứ trong tuần.", "id": "u3-009", "u": 3},
+{"q": "Sắp xếp thành câu đúng: today / Friday / it's / .", "o": ["Friday it's today.", "Today Friday it's.", "Today it's Friday.", "It's Friday today."], "a": 3, "e": "Câu đúng: It's Friday today.", "id": "u3-010", "u": 3},
+{"q": "I don't go to school at the ______.", "o": ["week", "school", "Monday", "weekend"], "a": 3, "e": "Cuối tuần không đi học.", "id": "u3-011", "u": 3},
+{"q": "“tuần” trong tiếng Anh là gì?", "o": ["do housework", "listen to music", "week", "weekend"], "a": 2, "e": "tuần = week.", "id": "u3-012", "u": 3},
+{"q": "What day is it today? (thứ Sáu) – It's ______.", "o": ["Saturday", "Thursday", "Friday", "Sunday"], "a": 2, "e": "thứ Sáu = Friday.", "id": "u3-013", "u": 3},
+{"q": "“thứ Tư” trong tiếng Anh là gì?", "o": ["Wednesday", "Saturday", "Monday", "Sunday"], "a": 0, "e": "thứ Tư = Wednesday.", "id": "u3-014", "u": 3},
+{"q": "“listen to music” nghĩa là gì?", "o": ["nghe nhạc", "cuối tuần", "ở nhà", "học ở trường"], "a": 0, "e": "listen to music = nghe nhạc.", "id": "u3-015", "u": 3},
+{"q": "Chọn từ khác loại: Friday – Wednesday – April – Monday", "o": ["April", "Wednesday", "Friday", "Monday"], "a": 0, "e": "“April” không phải thứ trong tuần.", "id": "u3-016", "u": 3},
+{"q": "Chọn từ khác loại: History – Thursday – Friday – Tuesday", "o": ["Thursday", "Friday", "History", "Tuesday"], "a": 2, "e": "“History” không phải thứ trong tuần.", "id": "u3-017", "u": 3},
+{"q": "“weekend” nghĩa là gì?", "o": ["nghe nhạc", "làm việc nhà", "cuối tuần", "tuần"], "a": 2, "e": "weekend = cuối tuần.", "id": "u3-018", "u": 3},
+{"q": "Which day comes after Thursday?", "o": ["Monday", "Friday", "Wednesday", "Saturday"], "a": 1, "e": "Sau Thursday là Friday.", "id": "u3-019", "u": 3},
+{"q": "What day is it today? (Chủ nhật) – It's ______.", "o": ["Tuesday", "Thursday", "Friday", "Sunday"], "a": 3, "e": "Chủ nhật = Sunday.", "id": "u3-020", "u": 3},
+{"q": "What do you do on Mondays? (nghe nhạc) – I ______.", "o": ["listen to music", "stay at home", "do housework", "study at school"], "a": 0, "e": "nghe nhạc = listen to music.", "id": "u3-021", "u": 3},
+{"q": "Chọn từ khác loại: April – Sunday – Monday – Friday", "o": ["Monday", "Sunday", "Friday", "April"], "a": 3, "e": "“April” không phải thứ trong tuần.", "id": "u3-022", "u": 3},
+{"q": "What day is it today? (thứ Bảy) – It's ______.", "o": ["Saturday", "Thursday", "Wednesday", "Tuesday"], "a": 0, "e": "thứ Bảy = Saturday.", "id": "u3-023", "u": 3},
+{"q": "Saturday and Sunday are the ______.", "o": ["Monday", "weekend", "week", "school"], "a": 1, "e": "Thứ Bảy, Chủ nhật = weekend.", "id": "u3-024", "u": 3},
+{"q": "What do you do ______ Sundays?", "o": ["to", "at", "in", "on"], "a": 3, "e": "Trước thứ dùng on.", "id": "u3-025", "u": 3},
+{"q": "Từ nào viết đúng chính tả (thứ Năm)?", "o": ["Thurday", "Thursday", "Thurssday", "Tuhrsday"], "a": 1, "e": "Viết đúng: Thursday.", "id": "u3-026", "u": 3},
+{"q": "I study at school from Monday ______ Friday.", "o": ["on", "in", "to", "at"], "a": 2, "e": "from … to … = từ … đến …", "id": "u3-027", "u": 3},
+{"q": "Chọn từ khác loại: April – Saturday – Tuesday – Wednesday", "o": ["Wednesday", "Tuesday", "Saturday", "April"], "a": 3, "e": "“April” không phải thứ trong tuần.", "id": "u3-028", "u": 3},
+{"q": "“study at school” nghĩa là gì?", "o": ["nghe nhạc", "học ở trường", "làm việc nhà", "ở nhà"], "a": 1, "e": "study at school = học ở trường.", "id": "u3-029", "u": 3},
+{"q": "There are seven days in a ______.", "o": ["weekend", "week", "day", "month"], "a": 1, "e": "Một tuần có 7 ngày.", "id": "u3-030", "u": 3},
+{"q": "Which day comes after Wednesday?", "o": ["Friday", "Monday", "Tuesday", "Thursday"], "a": 3, "e": "Sau Wednesday là Thursday.", "id": "u3-031", "u": 3},
+{"q": "“Friday” nghĩa là gì?", "o": ["thứ Sáu", "thứ Bảy", "thứ Tư", "thứ Hai"], "a": 0, "e": "Friday = thứ Sáu.", "id": "u3-032", "u": 3},
+{"q": "Chọn từ khác loại: Wednesday – Thursday – grapes – Friday", "o": ["Thursday", "Friday", "Wednesday", "grapes"], "a": 3, "e": "“grapes” không phải thứ trong tuần.", "id": "u3-033", "u": 3},
+{"q": "“Sunday” nghĩa là gì?", "o": ["thứ Tư", "Chủ nhật", "thứ Năm", "thứ Sáu"], "a": 1, "e": "Sunday = Chủ nhật.", "id": "u3-034", "u": 3},
+{"q": "Từ nào viết đúng chính tả (thứ Hai)?", "o": ["Modnay", "Moonday", "Monday", "Minday"], "a": 2, "e": "Viết đúng: Monday.", "id": "u3-035", "u": 3},
+{"q": "What day is it today? (Hôm nay là thứ Ba)", "o": ["It's Tuesday.", "It's in Tuesday.", "It's Wednesday.", "It Tuesday."], "a": 0, "e": "Trả lời: It's + thứ.", "id": "u3-036", "u": 3},
+{"q": "______? – I study at school on Wednesdays.", "o": ["What do you do on Wednesdays?", "What you do on Wednesdays?", "What do you on Wednesdays?", "What day is it today?"], "a": 0, "e": "Hỏi làm gì vào thứ…: What do you do on + thứ?", "id": "u3-037", "u": 3},
+{"q": "Từ nào viết đúng chính tả (âm nhạc)?", "o": ["musi", "music", "mosic", "musiic"], "a": 1, "e": "Viết đúng: music.", "id": "u3-038", "u": 3},
+{"q": "“stay at home” nghĩa là gì?", "o": ["tuần", "ở nhà", "nghe nhạc", "làm việc nhà"], "a": 1, "e": "stay at home = ở nhà.", "id": "u3-039", "u": 3},
+{"q": "Từ nào viết đúng chính tả (thứ Sáu)?", "o": ["Friduy", "Fridey", "Friday", "Frday"], "a": 2, "e": "Viết đúng: Friday.", "id": "u3-040", "u": 3},
+{"q": "What do you do ______ Wednesdays?", "o": ["on", "to", "in", "at"], "a": 0, "e": "Trước thứ dùng on.", "id": "u3-041", "u": 3},
+{"q": "“làm việc nhà” trong tiếng Anh là gì?", "o": ["do housework", "week", "study at school", "listen to music"], "a": 0, "e": "làm việc nhà = do housework.", "id": "u3-042", "u": 3},
+{"q": "What do you do ______ Fridays?", "o": ["at", "in", "on", "to"], "a": 2, "e": "Trước thứ dùng on.", "id": "u3-043", "u": 3},
+{"q": "Sắp xếp thành câu đúng: at / home / I / stay / .", "o": ["Stay I home at.", "I stay home at.", "I stay at home.", "Stay home I at."], "a": 2, "e": "Câu đúng: I stay at home.", "id": "u3-044", "u": 3},
+{"q": "______? – It's Tuesday.", "o": ["What time is it?", "What do you do on Tuesdays?", "What day is it today?", "What day it is today?"], "a": 2, "e": "Hỏi thứ: What day is it today?", "id": "u3-045", "u": 3},
+{"q": "What do you do ______ Tuesdays?", "o": ["in", "on", "at", "to"], "a": 1, "e": "Trước thứ dùng on.", "id": "u3-046", "u": 3},
+{"q": "Chọn từ khác loại: Wednesday – Monday – Thursday – village", "o": ["Thursday", "Wednesday", "village", "Monday"], "a": 2, "e": "“village” không phải thứ trong tuần.", "id": "u3-047", "u": 3},
+{"q": "“cuối tuần” trong tiếng Anh là gì?", "o": ["stay at home", "weekend", "do housework", "listen to music"], "a": 1, "e": "cuối tuần = weekend.", "id": "u3-048", "u": 3},
+{"q": "Từ nào viết đúng chính tả (cuối tuần)?", "o": ["weeked", "weekkend", "weekend", "waekend"], "a": 2, "e": "Viết đúng: weekend.", "id": "u3-049", "u": 3},
+{"q": "What do you do on Saturdays? (ở nhà) – I ______.", "o": ["do housework", "stay at home", "study at school", "listen to music"], "a": 1, "e": "ở nhà = stay at home.", "id": "u3-050", "u": 3},
+{"q": "Từ nào viết đúng chính tả (việc nhà)?", "o": ["hoousework", "houusework", "housework", "housewrk"], "a": 2, "e": "Viết đúng: housework.", "id": "u3-051", "u": 3},
+{"q": "What do you do on Tuesdays? (làm việc nhà) – I ______.", "o": ["stay at home", "study at school", "listen to music", "do housework"], "a": 3, "e": "làm việc nhà = do housework.", "id": "u3-052", "u": 3},
+{"q": "Sắp xếp thành câu đúng: what / is / today / day / it / ?", "o": ["Today day it what is?", "What day is it today?", "Today day what is it?", "What it today is day?"], "a": 1, "e": "Câu đúng: What day is it today?", "id": "u3-053", "u": 3},
+{"q": "What day is it today? (thứ Tư) – It's ______.", "o": ["Wednesday", "Friday", "Saturday", "Sunday"], "a": 0, "e": "thứ Tư = Wednesday.", "id": "u3-054", "u": 3},
+{"q": "Which day comes before Friday?", "o": ["Thursday", "Sunday", "Monday", "Tuesday"], "a": 0, "e": "Trước Friday là Thursday.", "id": "u3-055", "u": 3},
+{"q": "______? – I stay at home on Mondays.", "o": ["What you do on Mondays?", "What do you on Mondays?", "What do you do on Mondays?", "What day is it today?"], "a": 2, "e": "Hỏi làm gì vào thứ…: What do you do on + thứ?", "id": "u3-056", "u": 3},
+{"q": "______? – It's Saturday.", "o": ["What day is it today?", "What time is it?", "What day it is today?", "What do you do on Saturdays?"], "a": 0, "e": "Hỏi thứ: What day is it today?", "id": "u3-057", "u": 3},
+{"q": "What do you do on Fridays? (làm việc nhà) – I ______.", "o": ["stay at home", "do housework", "listen to music", "study at school"], "a": 1, "e": "làm việc nhà = do housework.", "id": "u3-058", "u": 3},
+{"q": "What day is it today? (Hôm nay là thứ Hai)", "o": ["It's Tuesday.", "It Monday.", "It's Monday.", "It's in Monday."], "a": 2, "e": "Trả lời: It's + thứ.", "id": "u3-059", "u": 3},
+{"q": "______? – I stay at home on Tuesdays.", "o": ["What you do on Tuesdays?", "What do you on Tuesdays?", "What day is it today?", "What do you do on Tuesdays?"], "a": 3, "e": "Hỏi làm gì vào thứ…: What do you do on + thứ?", "id": "u3-060", "u": 3},
+{"q": "“Saturday” nghĩa là gì?", "o": ["thứ Bảy", "Chủ nhật", "thứ Hai", "thứ Sáu"], "a": 0, "e": "Saturday = thứ Bảy.", "id": "u3-061", "u": 3},
+{"q": "Chọn từ khác loại: Monday – grapes – Thursday – Wednesday", "o": ["Thursday", "Monday", "grapes", "Wednesday"], "a": 2, "e": "“grapes” không phải thứ trong tuần.", "id": "u3-062", "u": 3},
+{"q": "Which day comes after Friday?", "o": ["Tuesday", "Thursday", "Sunday", "Saturday"], "a": 3, "e": "Sau Friday là Saturday.", "id": "u3-063", "u": 3},
+{"q": "“học ở trường” trong tiếng Anh là gì?", "o": ["weekend", "do housework", "study at school", "stay at home"], "a": 2, "e": "học ở trường = study at school.", "id": "u3-064", "u": 3},
+{"q": "Sắp xếp thành câu đúng: school / study / I / at / .", "o": ["I study at school.", "School I study at.", "At I study school.", "Study school at I."], "a": 0, "e": "Câu đúng: I study at school.", "id": "u3-065", "u": 3},
+{"q": "Chọn từ khác loại: Sunday – Thursday – Saturday – village", "o": ["Sunday", "Saturday", "Thursday", "village"], "a": 3, "e": "“village” không phải thứ trong tuần.", "id": "u3-066", "u": 3},
+{"q": "What do you do ______ Mondays?", "o": ["on", "to", "at", "in"], "a": 0, "e": "Trước thứ dùng on.", "id": "u3-067", "u": 3},
+{"q": "Từ nào viết đúng chính tả (thứ Tư)?", "o": ["Wednesda", "Wedneesday", "Wednesday", "Wedensday"], "a": 2, "e": "Viết đúng: Wednesday.", "id": "u3-068", "u": 3},
+{"q": "Which day comes before Wednesday?", "o": ["Thursday", "Monday", "Tuesday", "Saturday"], "a": 2, "e": "Trước Wednesday là Tuesday.", "id": "u3-069", "u": 3},
+{"q": "Which day comes after Tuesday?", "o": ["Thursday", "Friday", "Wednesday", "Sunday"], "a": 2, "e": "Sau Tuesday là Wednesday.", "id": "u3-070", "u": 3},
+{"q": "What day is it today? (Hôm nay là thứ Tư)", "o": ["It's Sunday.", "It Wednesday.", "It's in Wednesday.", "It's Wednesday."], "a": 3, "e": "Trả lời: It's + thứ.", "id": "u3-071", "u": 3},
+{"q": "What do you do on Mondays? (làm việc nhà) – I ______.", "o": ["study at school", "listen to music", "stay at home", "do housework"], "a": 3, "e": "làm việc nhà = do housework.", "id": "u3-072", "u": 3},
+{"q": "What do you do ______ Saturdays?", "o": ["in", "to", "at", "on"], "a": 3, "e": "Trước thứ dùng on.", "id": "u3-073", "u": 3},
+{"q": "What day is it today? (thứ Hai) – It's ______.", "o": ["Monday", "Wednesday", "Friday", "Thursday"], "a": 0, "e": "thứ Hai = Monday.", "id": "u3-074", "u": 3},
+{"q": "Sắp xếp thành câu đúng: Saturdays / on / do / I / housework / .", "o": ["Housework Saturdays on do I.", "Housework do Saturdays on I.", "I do housework on Saturdays.", "I housework do on Saturdays."], "a": 2, "e": "Câu đúng: I do housework on Saturdays.", "id": "u3-075", "u": 3},
+{"q": "“thứ Sáu” trong tiếng Anh là gì?", "o": ["Friday", "Tuesday", "Wednesday", "Sunday"], "a": 0, "e": "thứ Sáu = Friday.", "id": "u3-076", "u": 3},
+{"q": "______? – It's Monday.", "o": ["What time is it?", "What day is it today?", "What do you do on Mondays?", "What day it is today?"], "a": 1, "e": "Hỏi thứ: What day is it today?", "id": "u3-077", "u": 3},
+{"q": "What do you do on Thursdays? (nghe nhạc) – I ______.", "o": ["stay at home", "do housework", "listen to music", "study at school"], "a": 2, "e": "nghe nhạc = listen to music.", "id": "u3-078", "u": 3},
+{"q": "Sắp xếp thành câu đúng: do / you / on / what / do / Sundays / ?", "o": ["On you do Sundays what do?", "What you do on Sundays do?", "You Sundays what on do do?", "What do you do on Sundays?"], "a": 3, "e": "Câu đúng: What do you do on Sundays?", "id": "u3-079", "u": 3},
+{"q": "______? – I stay at home on Saturdays.", "o": ["What you do on Saturdays?", "What day is it today?", "What do you on Saturdays?", "What do you do on Saturdays?"], "a": 3, "e": "Hỏi làm gì vào thứ…: What do you do on + thứ?", "id": "u3-080", "u": 3},
+{"q": "What do you do on Tuesdays? (nghe nhạc) – I ______.", "o": ["listen to music", "do housework", "study at school", "stay at home"], "a": 0, "e": "nghe nhạc = listen to music.", "id": "u3-081", "u": 3},
+{"q": "What do you do on Tuesdays? (học ở trường) – I ______.", "o": ["stay at home", "listen to music", "study at school", "do housework"], "a": 2, "e": "học ở trường = study at school.", "id": "u3-082", "u": 3},
+{"q": "“Wednesday” nghĩa là gì?", "o": ["thứ Hai", "thứ Tư", "Chủ nhật", "thứ Năm"], "a": 1, "e": "Wednesday = thứ Tư.", "id": "u3-083", "u": 3},
+{"q": "Which day comes after Saturday?", "o": ["Tuesday", "Sunday", "Thursday", "Monday"], "a": 1, "e": "Sau Saturday là Sunday.", "id": "u3-084", "u": 3},
+{"q": "Từ nào viết đúng chính tả (Chủ nhật)?", "o": ["Sudnay", "Sunday", "Sunay", "Sundaay"], "a": 1, "e": "Viết đúng: Sunday.", "id": "u3-085", "u": 3},
+{"q": "What day is it today? (Hôm nay là thứ Bảy)", "o": ["It's Monday.", "It Saturday.", "It's Saturday.", "It's in Saturday."], "a": 2, "e": "Trả lời: It's + thứ.", "id": "u3-086", "u": 3},
+{"q": "What day is it today? (thứ Năm) – It's ______.", "o": ["Saturday", "Wednesday", "Friday", "Thursday"], "a": 3, "e": "thứ Năm = Thursday.", "id": "u3-087", "u": 3},
+{"q": "Which day comes after Monday?", "o": ["Tuesday", "Sunday", "Saturday", "Friday"], "a": 0, "e": "Sau Monday là Tuesday.", "id": "u3-088", "u": 3},
+{"q": "What day is it today? (Hôm nay là thứ Sáu)", "o": ["It's Friday.", "It Friday.", "It's Thursday.", "It's in Friday."], "a": 0, "e": "Trả lời: It's + thứ.", "id": "u3-089", "u": 3},
+{"q": "What day is it today? (thứ Ba) – It's ______.", "o": ["Saturday", "Tuesday", "Wednesday", "Thursday"], "a": 1, "e": "thứ Ba = Tuesday.", "id": "u3-090", "u": 3},
+{"q": "Sắp xếp thành câu đúng: listen / I / music / to / .", "o": ["I listen to music.", "Music listen to I.", "Music to listen I.", "To music listen I."], "a": 0, "e": "Câu đúng: I listen to music.", "id": "u3-091", "u": 3},
+{"q": "What do you do on Mondays? (ở nhà) – I ______.", "o": ["study at school", "do housework", "stay at home", "listen to music"], "a": 2, "e": "ở nhà = stay at home.", "id": "u3-092", "u": 3},
+{"q": "What do you do on Thursdays? (học ở trường) – I ______.", "o": ["stay at home", "do housework", "listen to music", "study at school"], "a": 3, "e": "học ở trường = study at school.", "id": "u3-093", "u": 3},
+{"q": "______? – I do housework on Thursdays.", "o": ["What you do on Thursdays?", "What do you do on Thursdays?", "What do you on Thursdays?", "What day is it today?"], "a": 1, "e": "Hỏi làm gì vào thứ…: What do you do on + thứ?", "id": "u3-094", "u": 3},
+{"q": "“Monday” nghĩa là gì?", "o": ["Chủ nhật", "thứ Ba", "thứ Bảy", "thứ Hai"], "a": 3, "e": "Monday = thứ Hai.", "id": "u3-095", "u": 3},
+{"q": "“thứ Ba” trong tiếng Anh là gì?", "o": ["Saturday", "Monday", "Wednesday", "Tuesday"], "a": 3, "e": "thứ Ba = Tuesday.", "id": "u3-096", "u": 3},
+{"q": "“Chủ nhật” trong tiếng Anh là gì?", "o": ["Wednesday", "Friday", "Sunday", "Saturday"], "a": 2, "e": "Chủ nhật = Sunday.", "id": "u3-097", "u": 3},
+{"q": "______? – It's Sunday.", "o": ["What day it is today?", "What day is it today?", "What do you do on Sundays?", "What time is it?"], "a": 1, "e": "Hỏi thứ: What day is it today?", "id": "u3-098", "u": 3},
+{"q": "“ở nhà” trong tiếng Anh là gì?", "o": ["listen to music", "weekend", "stay at home", "study at school"], "a": 2, "e": "ở nhà = stay at home.", "id": "u3-099", "u": 3},
+{"q": "Từ nào viết đúng chính tả (thứ Bảy)?", "o": ["Saturday", "Siturday", "Saturdiy", "Satorday"], "a": 0, "e": "Viết đúng: Saturday.", "id": "u3-100", "u": 3},
+{"q": "Chọn từ khác loại: water – village – grapes – juice", "o": ["grapes", "village", "juice", "water"], "a": 1, "e": "“village” không phải đồ ăn / đồ uống.", "id": "u4-001", "u": 4},
+{"q": "“April” nghĩa là gì?", "o": ["tháng 1", "tháng 2", "tháng 4", "tháng 3"], "a": 2, "e": "April = tháng 4.", "id": "u4-002", "u": 4},
+{"q": "______? – I want some grapes.", "o": ["What do you want to eat?", "What do you want to drink?", "What you want to eat?", "What time is it?"], "a": 0, "e": "Đồ ăn → What do you want to eat?", "id": "u4-003", "u": 4},
+{"q": "“chips” nghĩa là gì?", "o": ["nước ép", "nho", "khoai tây chiên", "nước"], "a": 2, "e": "chips = khoai tây chiên.", "id": "u4-004", "u": 4},
+{"q": "“March” nghĩa là gì?", "o": ["tháng 1", "tháng 2", "tháng 3", "tháng 4"], "a": 2, "e": "March = tháng 3.", "id": "u4-005", "u": 4},
+{"q": "I want ______ jams.", "o": ["an", "some", "one", "a"], "a": 1, "e": "I want some + danh từ.", "id": "u4-006", "u": 4},
+{"q": "What do you want to eat? (khoai tây chiên) – I want some ______.", "o": ["juice", "chips", "grapes", "water"], "a": 1, "e": "khoai tây chiên = chips (đồ ăn).", "id": "u4-007", "u": 4},
+{"q": "When's your birthday? – It's ______ January.", "o": ["on", "in", "to", "at"], "a": 1, "e": "Trước tháng dùng in.", "id": "u4-008", "u": 4},
+{"q": "“nho” trong tiếng Anh là gì?", "o": ["grapes", "water", "juice", "chips"], "a": 0, "e": "nho = grapes.", "id": "u4-009", "u": 4},
+{"q": "“jams” nghĩa là gì?", "o": ["khoai tây chiên", "mứt", "nước ép", "nước"], "a": 1, "e": "jams = mứt.", "id": "u4-010", "u": 4},
+{"q": "“ăn” trong tiếng Anh là gì?", "o": ["eat", "drink", "birthday", "party"], "a": 0, "e": "ăn = eat.", "id": "u4-011", "u": 4},
+{"q": "“party” nghĩa là gì?", "o": ["uống", "sinh nhật", "bữa tiệc", "ăn"], "a": 2, "e": "party = bữa tiệc.", "id": "u4-012", "u": 4},
+{"q": "What do you want to eat? (Em muốn ăn nho)", "o": ["I want some juice.", "I want some grapes.", "I want grapes some.", "I wants some grapes."], "a": 1, "e": "Trả lời: I want some + đồ ăn.", "id": "u4-013", "u": 4},
+{"q": "Sắp xếp thành câu đúng: some / want / I / grapes / .", "o": ["Want grapes some I.", "I want some grapes.", "Want I some grapes.", "Grapes some want I."], "a": 1, "e": "Câu đúng: I want some grapes.", "id": "u4-014", "u": 4},
+{"q": "What do you want to ______? – I want some juice.", "o": ["eat", "do", "drink", "go"], "a": 2, "e": "juice là đồ uống → drink.", "id": "u4-015", "u": 4},
+{"q": "When's your birthday? (Sinh nhật em vào tháng 4)", "o": ["It's on April.", "It's in January.", "It's in April.", "It's April."], "a": 2, "e": "Trả lời: It's in + tháng.", "id": "u4-016", "u": 4},
+{"q": "When's your birthday? (Sinh nhật em vào tháng 2)", "o": ["It's on February.", "It's February.", "It's in February.", "It's in January."], "a": 2, "e": "Trả lời: It's in + tháng.", "id": "u4-017", "u": 4},
+{"q": "Chọn từ khác loại: Monday – January – April – February", "o": ["Monday", "February", "January", "April"], "a": 0, "e": "“Monday” không phải tên tháng.", "id": "u4-018", "u": 4},
+{"q": "When's your birthday? (tháng 1) – It's in ______.", "o": ["January", "March", "April", "February"], "a": 0, "e": "tháng 1 = January.", "id": "u4-019", "u": 4},
+{"q": "What do you want to ______? – I want some grapes.", "o": ["go", "eat", "do", "drink"], "a": 1, "e": "grapes là đồ ăn → eat.", "id": "u4-020", "u": 4},
+{"q": "Which one can you drink?", "o": ["juice", "grapes", "jams", "chips"], "a": 0, "e": "juice (nước ép) là đồ uống.", "id": "u4-021", "u": 4},
+{"q": "______? – I want some chips.", "o": ["What time is it?", "What you want to eat?", "What do you want to eat?", "What do you want to drink?"], "a": 2, "e": "Đồ ăn → What do you want to eat?", "id": "u4-022", "u": 4},
+{"q": "Từ nào viết đúng chính tả (tháng 2)?", "o": ["Fbruary", "February", "Fabruary", "Feebruary"], "a": 1, "e": "Viết đúng: February.", "id": "u4-023", "u": 4},
+{"q": "Chọn từ khác loại: January – swim – March – April", "o": ["swim", "March", "April", "January"], "a": 0, "e": "“swim” không phải tên tháng.", "id": "u4-024", "u": 4},
+{"q": "What do you want to eat? (mứt) – I want some ______.", "o": ["chips", "juice", "water", "jams"], "a": 3, "e": "mứt = jams (đồ ăn).", "id": "u4-025", "u": 4},
+{"q": "Sắp xếp thành câu đúng: some / juice / want / I / .", "o": ["I want some juice.", "Want some I juice.", "Juice I some want.", "Want some juice I."], "a": 0, "e": "Câu đúng: I want some juice.", "id": "u4-026", "u": 4},
+{"q": "Từ nào viết đúng chính tả (tháng 4)?", "o": ["April", "Aril", "Aprill", "Appril"], "a": 0, "e": "Viết đúng: April.", "id": "u4-027", "u": 4},
+{"q": "Từ nào là đồ uống?", "o": ["grapes", "chips", "water", "jams"], "a": 2, "e": "water (nước) là đồ uống.", "id": "u4-028", "u": 4},
+{"q": "______? – I want some juice.", "o": ["When's your birthday?", "What do you want to eat?", "What do you drink want?", "What do you want to drink?"], "a": 3, "e": "Đồ uống → What do you want to drink?", "id": "u4-029", "u": 4},
+{"q": "I want ______ juice.", "o": ["a", "some", "two", "an"], "a": 1, "e": "I want some + đồ uống.", "id": "u4-030", "u": 4},
+{"q": "______? – It's in March.", "o": ["When's your birthday?", "When your birthday?", "What's your birthday?", "Where's your birthday?"], "a": 0, "e": "Hỏi sinh nhật: When's your birthday?", "id": "u4-031", "u": 4},
+{"q": "“bữa tiệc” trong tiếng Anh là gì?", "o": ["eat", "birthday", "drink", "party"], "a": 3, "e": "bữa tiệc = party.", "id": "u4-032", "u": 4},
+{"q": "Sắp xếp thành câu đúng: I / some / water / want / .", "o": ["I want some water.", "Water some want I.", "Some I water want.", "Want some I water."], "a": 0, "e": "Câu đúng: I want some water.", "id": "u4-033", "u": 4},
+{"q": "Which one can you eat?", "o": ["juice", "water", "milk", "grapes"], "a": 3, "e": "grapes (nho) là đồ ăn.", "id": "u4-034", "u": 4},
+{"q": "What do you want to drink? (nước ép) – I want some ______.", "o": ["grapes", "water", "juice", "jams"], "a": 2, "e": "nước ép = juice (đồ uống).", "id": "u4-035", "u": 4},
+{"q": "When's your birthday? (tháng 4) – It's in ______.", "o": ["April", "January", "March", "February"], "a": 0, "e": "tháng 4 = April.", "id": "u4-036", "u": 4},
+{"q": "What do you want to eat? (Em muốn ăn mứt)", "o": ["I want some water.", "I wants some jams.", "I want jams some.", "I want some jams."], "a": 3, "e": "Trả lời: I want some + đồ ăn.", "id": "u4-037", "u": 4},
+{"q": "______? – I want some jams.", "o": ["What time is it?", "What you want to eat?", "What do you want to drink?", "What do you want to eat?"], "a": 3, "e": "Đồ ăn → What do you want to eat?", "id": "u4-038", "u": 4},
+{"q": "“grapes” nghĩa là gì?", "o": ["nước", "nho", "mứt", "khoai tây chiên"], "a": 1, "e": "grapes = nho.", "id": "u4-039", "u": 4},
+{"q": "Sắp xếp thành câu đúng: is / in / April / My / birthday / .", "o": ["In My birthday is April.", "In birthday My April is.", "April My in is birthday.", "My birthday is in April."], "a": 3, "e": "Câu đúng: My birthday is in April.", "id": "u4-040", "u": 4},
+{"q": "Chọn từ khác loại: jams – water – cook – chips", "o": ["water", "jams", "cook", "chips"], "a": 2, "e": "“cook” không phải đồ ăn / đồ uống.", "id": "u4-041", "u": 4},
+{"q": "Which month comes after January?", "o": ["April", "March", "February", "May"], "a": 2, "e": "Sau January là February.", "id": "u4-042", "u": 4},
+{"q": "Chọn từ khác loại: Art – jams – chips – water", "o": ["water", "jams", "Art", "chips"], "a": 2, "e": "“Art” không phải đồ ăn / đồ uống.", "id": "u4-043", "u": 4},
+{"q": "When's your birthday? (tháng 3) – It's in ______.", "o": ["January", "February", "March", "April"], "a": 2, "e": "tháng 3 = March.", "id": "u4-044", "u": 4},
+{"q": "“mứt” trong tiếng Anh là gì?", "o": ["chips", "juice", "jams", "grapes"], "a": 2, "e": "mứt = jams.", "id": "u4-045", "u": 4},
+{"q": "Từ nào viết đúng chính tả (sinh nhật)?", "o": ["bithday", "birthday", "birthdday", "birtday"], "a": 1, "e": "Viết đúng: birthday.", "id": "u4-046", "u": 4},
+{"q": "Từ nào viết đúng chính tả (khoai tây chiên)?", "o": ["cihps", "chips", "chisp", "chipps"], "a": 1, "e": "Viết đúng: chips.", "id": "u4-047", "u": 4},
+{"q": "I want ______ grapes.", "o": ["some", "an", "a", "one"], "a": 0, "e": "I want some + danh từ.", "id": "u4-048", "u": 4},
+{"q": "______? – It's in April.", "o": ["When your birthday?", "When's your birthday?", "What's your birthday?", "Where's your birthday?"], "a": 1, "e": "Hỏi sinh nhật: When's your birthday?", "id": "u4-049", "u": 4},
+{"q": "When's your birthday? (Sinh nhật em vào tháng 3)", "o": ["It's March.", "It's in March.", "It's on March.", "It's in January."], "a": 1, "e": "Trả lời: It's in + tháng.", "id": "u4-050", "u": 4},
+{"q": "“sinh nhật” trong tiếng Anh là gì?", "o": ["eat", "party", "birthday", "drink"], "a": 2, "e": "sinh nhật = birthday.", "id": "u4-051", "u": 4},
+{"q": "“water” nghĩa là gì?", "o": ["nước ép", "nước", "nho", "khoai tây chiên"], "a": 1, "e": "water = nước.", "id": "u4-052", "u": 4},
+{"q": "“tháng 2” trong tiếng Anh là gì?", "o": ["March", "January", "February", "April"], "a": 2, "e": "tháng 2 = February.", "id": "u4-053", "u": 4},
+{"q": "Sắp xếp thành câu đúng: January / it's / in / .", "o": ["In January it's.", "In it's January.", "It's January in.", "It's in January."], "a": 3, "e": "Câu đúng: It's in January.", "id": "u4-054", "u": 4},
+{"q": "What do you want to eat? (Em muốn ăn khoai tây chiên)", "o": ["I wants some chips.", "I want some chips.", "I want chips some.", "I want some water."], "a": 1, "e": "Trả lời: I want some + đồ ăn.", "id": "u4-055", "u": 4},
+{"q": "Chọn từ khác loại: water – grapes – jams – January", "o": ["jams", "January", "grapes", "water"], "a": 1, "e": "“January” không phải đồ ăn / đồ uống.", "id": "u4-056", "u": 4},
+{"q": "______? – I want some water.", "o": ["When's your birthday?", "What do you want to drink?", "What do you want to eat?", "What do you drink want?"], "a": 1, "e": "Đồ uống → What do you want to drink?", "id": "u4-057", "u": 4},
+{"q": "Sắp xếp thành câu đúng: what / to / you / want / drink / do / ?", "o": ["Drink what do to you want?", "To drink you do what want?", "Drink to what want do you?", "What do you want to drink?"], "a": 3, "e": "Câu đúng: What do you want to drink?", "id": "u4-058", "u": 4},
+{"q": "Sắp xếp thành câu đúng: some / chips / want / I / .", "o": ["Want some I chips.", "Chips I some want.", "I want some chips.", "Want chips I some."], "a": 2, "e": "Câu đúng: I want some chips.", "id": "u4-059", "u": 4},
+{"q": "Chọn từ khác loại: April – February – chips – March", "o": ["February", "April", "chips", "March"], "a": 2, "e": "“chips” không phải tên tháng.", "id": "u4-060", "u": 4},
+{"q": "Which month comes before March?", "o": ["May", "January", "February", "April"], "a": 2, "e": "Trước March là February.", "id": "u4-061", "u": 4},
+{"q": "What do you want to drink? (Em muốn uống nước ép)", "o": ["I want some juice.", "I want some grapes.", "I wants some juice.", "I want juice some."], "a": 0, "e": "Trả lời: I want some + đồ uống.", "id": "u4-062", "u": 4},
+{"q": "What do you want to ______? – I want some jams.", "o": ["drink", "go", "do", "eat"], "a": 3, "e": "jams là đồ ăn → eat.", "id": "u4-063", "u": 4},
+{"q": "When's your birthday? (tháng 2) – It's in ______.", "o": ["March", "January", "April", "February"], "a": 3, "e": "tháng 2 = February.", "id": "u4-064", "u": 4},
+{"q": "Sắp xếp thành câu đúng: in / March / it's / .", "o": ["It's in March.", "In March it's.", "It's March in.", "March in it's."], "a": 0, "e": "Câu đúng: It's in March.", "id": "u4-065", "u": 4},
+{"q": "Từ nào là đồ ăn?", "o": ["chips", "milk", "water", "juice"], "a": 0, "e": "chips là đồ ăn.", "id": "u4-066", "u": 4},
+{"q": "Từ nào viết đúng chính tả (nước)?", "o": ["waterr", "waater", "water", "wuter"], "a": 2, "e": "Viết đúng: water.", "id": "u4-067", "u": 4},
+{"q": "Từ nào viết đúng chính tả (nho)?", "o": ["grapes", "grrapes", "graps", "garpes"], "a": 0, "e": "Viết đúng: grapes.", "id": "u4-068", "u": 4},
+{"q": "Sắp xếp thành câu đúng: your / birthday / when's / ?", "o": ["Birthday when's your?", "When's your birthday?", "Birthday your when's?", "When's birthday your?"], "a": 1, "e": "Câu đúng: When's your birthday?", "id": "u4-069", "u": 4},
+{"q": "“eat” nghĩa là gì?", "o": ["ăn", "uống", "bữa tiệc", "sinh nhật"], "a": 0, "e": "eat = ăn.", "id": "u4-070", "u": 4},
+{"q": "I want ______ chips.", "o": ["an", "one", "a", "some"], "a": 3, "e": "I want some + danh từ.", "id": "u4-071", "u": 4},
+{"q": "Which month comes before February?", "o": ["March", "April", "January", "May"], "a": 2, "e": "Trước February là January.", "id": "u4-072", "u": 4},
+{"q": "Sắp xếp thành câu đúng: you / do / what / eat / to / want / ?", "o": ["You to want do what eat?", "To do want you eat what?", "What do you want to eat?", "Do to what eat want you?"], "a": 2, "e": "Câu đúng: What do you want to eat?", "id": "u4-073", "u": 4},
+{"q": "When's your birthday? (Sinh nhật em vào tháng 1)", "o": ["It's in January.", "It's in February.", "It's on January.", "It's January."], "a": 0, "e": "Trả lời: It's in + tháng.", "id": "u4-074", "u": 4},
+{"q": "Từ nào viết đúng chính tả (nước ép)?", "o": ["juice", "juuice", "juce", "jaice"], "a": 0, "e": "Viết đúng: juice.", "id": "u4-075", "u": 4},
+{"q": "“birthday” nghĩa là gì?", "o": ["uống", "sinh nhật", "bữa tiệc", "ăn"], "a": 1, "e": "birthday = sinh nhật.", "id": "u4-076", "u": 4},
+{"q": "Chọn từ khác loại: cook – juice – jams – chips", "o": ["jams", "juice", "chips", "cook"], "a": 3, "e": "“cook” không phải đồ ăn / đồ uống.", "id": "u4-077", "u": 4},
+{"q": "What do you want to eat? (nho) – I want some ______.", "o": ["grapes", "jams", "water", "juice"], "a": 0, "e": "nho = grapes (đồ ăn).", "id": "u4-078", "u": 4},
+{"q": "What do you want to drink? (nước) – I want some ______.", "o": ["water", "grapes", "chips", "juice"], "a": 0, "e": "nước = water (đồ uống).", "id": "u4-079", "u": 4},
+{"q": "Chọn từ khác loại: January – February – Monday – March", "o": ["Monday", "March", "February", "January"], "a": 0, "e": "“Monday” không phải tên tháng.", "id": "u4-080", "u": 4},
+{"q": "What do you want to ______? – I want some chips.", "o": ["eat", "go", "drink", "do"], "a": 0, "e": "chips là đồ ăn → eat.", "id": "u4-081", "u": 4},
+{"q": "Từ nào viết đúng chính tả (tháng 3)?", "o": ["Marc", "Marrch", "March", "Maarch"], "a": 2, "e": "Viết đúng: March.", "id": "u4-082", "u": 4},
+{"q": "______? – It's in January.", "o": ["Where's your birthday?", "When your birthday?", "What's your birthday?", "When's your birthday?"], "a": 3, "e": "Hỏi sinh nhật: When's your birthday?", "id": "u4-083", "u": 4},
+{"q": "Which month comes after March?", "o": ["February", "May", "April", "January"], "a": 2, "e": "Sau March là April.", "id": "u4-084", "u": 4},
+{"q": "“nước ép” trong tiếng Anh là gì?", "o": ["juice", "chips", "jams", "water"], "a": 0, "e": "nước ép = juice.", "id": "u4-085", "u": 4},
+{"q": "Which month comes after February?", "o": ["April", "January", "May", "March"], "a": 3, "e": "Sau February là March.", "id": "u4-086", "u": 4},
+{"q": "What do you want to drink? (Em muốn uống nước)", "o": ["I want some water.", "I wants some water.", "I want some grapes.", "I want water some."], "a": 0, "e": "Trả lời: I want some + đồ uống.", "id": "u4-087", "u": 4},
+{"q": "“nước” trong tiếng Anh là gì?", "o": ["water", "grapes", "chips", "juice"], "a": 0, "e": "nước = water.", "id": "u4-088", "u": 4},
+{"q": "What do you want to ______? – I want some water.", "o": ["eat", "do", "drink", "go"], "a": 2, "e": "water là đồ uống → drink.", "id": "u4-089", "u": 4},
+{"q": "When's your birthday? – It's ______ March.", "o": ["at", "to", "in", "on"], "a": 2, "e": "Trước tháng dùng in.", "id": "u4-090", "u": 4},
+{"q": "“uống” trong tiếng Anh là gì?", "o": ["party", "birthday", "eat", "drink"], "a": 3, "e": "uống = drink.", "id": "u4-091", "u": 4},
+{"q": "I want ______ water.", "o": ["some", "a", "an", "two"], "a": 0, "e": "I want some + đồ uống.", "id": "u4-092", "u": 4},
+{"q": "“tháng 1” trong tiếng Anh là gì?", "o": ["February", "March", "January", "April"], "a": 2, "e": "tháng 1 = January.", "id": "u4-093", "u": 4},
+{"q": "Từ nào viết đúng chính tả (mứt)?", "o": ["jmas", "jaams", "jamss", "jams"], "a": 3, "e": "Viết đúng: jams.", "id": "u4-094", "u": 4},
+{"q": "“drink” nghĩa là gì?", "o": ["sinh nhật", "uống", "bữa tiệc", "ăn"], "a": 1, "e": "drink = uống.", "id": "u4-095", "u": 4},
+{"q": "______? – It's in February.", "o": ["When's your birthday?", "Where's your birthday?", "What's your birthday?", "When your birthday?"], "a": 0, "e": "Hỏi sinh nhật: When's your birthday?", "id": "u4-096", "u": 4},
+{"q": "Which month comes before April?", "o": ["February", "May", "January", "March"], "a": 3, "e": "Trước April là March.", "id": "u4-097", "u": 4},
+{"q": "When's your birthday? – It's ______ April.", "o": ["to", "on", "at", "in"], "a": 3, "e": "Trước tháng dùng in.", "id": "u4-098", "u": 4},
+{"q": "When's your birthday? – It's ______ February.", "o": ["on", "in", "at", "to"], "a": 1, "e": "Trước tháng dùng in.", "id": "u4-099", "u": 4},
+{"q": "Từ nào viết đúng chính tả (tháng 1)?", "o": ["Janiary", "Januar", "Januray", "January"], "a": 3, "e": "Viết đúng: January.", "id": "u4-100", "u": 4},
+{"q": "“ride a horse” nghĩa là gì?", "o": ["chơi đàn piano", "trượt patin", "cưỡi ngựa", "bơi lội"], "a": 2, "e": "ride a horse = cưỡi ngựa.", "id": "u5-001", "u": 5},
+{"q": "Từ nào viết đúng chính tả (đàn piano)?", "o": ["piano", "pian", "paino", "pianoo"], "a": 0, "e": "Viết đúng: piano.", "id": "u5-002", "u": 5},
+{"q": "“chơi đàn piano” trong tiếng Anh là gì?", "o": ["ride a bike", "draw", "cook", "play the piano"], "a": 3, "e": "chơi đàn piano = play the piano.", "id": "u5-003", "u": 5},
+{"q": "Sắp xếp thành câu đúng: horse / a / I / ride / can't / .", "o": ["Can't horse I ride a.", "Ride I can't a horse.", "A I ride can't horse.", "I can't ride a horse."], "a": 3, "e": "Câu đúng: I can't ride a horse.", "id": "u5-004", "u": 5},
+{"q": "“draw” nghĩa là gì?", "o": ["trượt patin", "vẽ tranh", "nấu ăn", "cưỡi ngựa"], "a": 1, "e": "draw = vẽ tranh.", "id": "u5-005", "u": 5},
+{"q": "Can you play the piano? (✗ Em không làm được)", "o": ["No, I can't.", "No, I don't.", "No, I not.", "Yes, I can."], "a": 0, "e": "Không làm được → No, I can't.", "id": "u5-006", "u": 5},
+{"q": "______? – Yes, I can. I can cook.", "o": ["Can you cook?", "You can cook?", "Do you cook?", "Are you cook?"], "a": 0, "e": "Hỏi khả năng: Can you + V?", "id": "u5-007", "u": 5},
+{"q": "______? – Yes, I can. I can play the guitar.", "o": ["You can play the guitar?", "Can you play the guitar?", "Do you play the guitar?", "Are you play the guitar?"], "a": 1, "e": "Hỏi khả năng: Can you + V?", "id": "u5-008", "u": 5},
+{"q": "Can you ride a bike? (✓ Em làm được)", "o": ["Yes, I am.", "Yes, I can.", "No, I can't.", "Yes, I do."], "a": 1, "e": "Làm được → Yes, I can.", "id": "u5-009", "u": 5},
+{"q": "______? – Yes, I can. I can ride a bike.", "o": ["Do you ride a bike?", "Can you ride a bike?", "Are you ride a bike?", "You can ride a bike?"], "a": 1, "e": "Hỏi khả năng: Can you + V?", "id": "u5-010", "u": 5},
+{"q": "Can Lan cook? – No, ______ can't.", "o": ["he", "I", "they", "she"], "a": 3, "e": "Lan là bạn nữ → she.", "id": "u5-011", "u": 5},
+{"q": "Sắp xếp thành câu đúng: can / yes, / she / .", "o": ["Yes, can she.", "Can yes, she.", "Can she yes,.", "Yes, she can."], "a": 3, "e": "Câu đúng: Yes, she can.", "id": "u5-012", "u": 5},
+{"q": "“can't” là viết tắt của từ nào?", "o": ["candy", "can to", "cannot", "can not do"], "a": 2, "e": "can't = cannot.", "id": "u5-013", "u": 5},
+{"q": "Dịch: “Tôi không thể vẽ tranh.”", "o": ["I don't can draw.", "I can't draw.", "I not draw.", "I can draw."], "a": 1, "e": "can't = không thể.", "id": "u5-014", "u": 5},
+{"q": "Can you ______? (cưỡi ngựa) – Yes, I can.", "o": ["roller skate", "play the guitar", "ride a horse", "swim"], "a": 2, "e": "cưỡi ngựa = ride a horse.", "id": "u5-015", "u": 5},
+{"q": "Sắp xếp thành câu đúng: swim / can / you / ?", "o": ["Swim can you?", "Can you swim?", "Can swim you?", "Swim you can?"], "a": 1, "e": "Câu đúng: Can you swim?", "id": "u5-016", "u": 5},
+{"q": "Từ nào viết đúng chính tả (nấu ăn)?", "o": ["cok", "cook", "coo", "caok"], "a": 1, "e": "Viết đúng: cook.", "id": "u5-017", "u": 5},
+{"q": "______ she play the guitar? – Yes, she can.", "o": ["Is", "Does", "Can", "Do"], "a": 2, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-018", "u": 5},
+{"q": "Can you draw? (✓ Em làm được)", "o": ["Yes, I do.", "Yes, I can.", "Yes, I am.", "No, I can't."], "a": 1, "e": "Làm được → Yes, I can.", "id": "u5-019", "u": 5},
+{"q": "Sắp xếp thành câu đúng: can't / no, / I / .", "o": ["I no, can't.", "Can't no, I.", "Can't I no,.", "No, I can't."], "a": 3, "e": "Câu đúng: No, I can't.", "id": "u5-020", "u": 5},
+{"q": "Can she ride a bike? (✓)", "o": ["Yes, he can.", "Yes, she does.", "Yes, she can.", "No, she can't."], "a": 2, "e": "Bạn nữ, làm được → Yes, she can.", "id": "u5-021", "u": 5},
+{"q": "“lái xe đạp” trong tiếng Anh là gì?", "o": ["play the guitar", "cook", "ride a bike", "play the piano"], "a": 2, "e": "lái xe đạp = ride a bike.", "id": "u5-022", "u": 5},
+{"q": "“roller skate” nghĩa là gì?", "o": ["chơi đàn piano", "nấu ăn", "trượt patin", "chơi đàn ghi-ta"], "a": 2, "e": "roller skate = trượt patin.", "id": "u5-023", "u": 5},
+{"q": "Từ nào viết đúng chính tả (con ngựa)?", "o": ["horse", "hosre", "hoorse", "hrose"], "a": 0, "e": "Viết đúng: horse.", "id": "u5-024", "u": 5},
+{"q": "“ride a bike” nghĩa là gì?", "o": ["lái xe đạp", "cưỡi ngựa", "chơi đàn ghi-ta", "nấu ăn"], "a": 0, "e": "ride a bike = lái xe đạp.", "id": "u5-025", "u": 5},
+{"q": "Từ nào viết đúng chính tả (vẽ)?", "o": ["druw", "draaw", "drow", "draw"], "a": 3, "e": "Viết đúng: draw.", "id": "u5-026", "u": 5},
+{"q": "______ he play the piano? – Yes, he can.", "o": ["Do", "Is", "Can", "Does"], "a": 2, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-027", "u": 5},
+{"q": "Can Hoa cook? – Yes, ______ can.", "o": ["they", "she", "he", "I"], "a": 1, "e": "Hoa là bạn nữ → she.", "id": "u5-028", "u": 5},
+{"q": "Can she ride a horse? (✓)", "o": ["Yes, she does.", "Yes, she can.", "No, she can't.", "Yes, he can."], "a": 1, "e": "Bạn nữ, làm được → Yes, she can.", "id": "u5-029", "u": 5},
+{"q": "I can ______ a bike.", "o": ["play", "ride", "swim", "cook"], "a": 1, "e": "ride a bike = lái xe đạp.", "id": "u5-030", "u": 5},
+{"q": "______? – Yes, I can. I can ride a horse.", "o": ["You can ride a horse?", "Can you ride a horse?", "Are you ride a horse?", "Do you ride a horse?"], "a": 1, "e": "Hỏi khả năng: Can you + V?", "id": "u5-031", "u": 5},
+{"q": "Dịch: “Tôi không thể chơi đàn piano.”", "o": ["I don't can play the piano.", "I can't play the piano.", "I not play the piano.", "I can play the piano."], "a": 1, "e": "can't = không thể.", "id": "u5-032", "u": 5},
+{"q": "______? – Yes, I can. I can draw.", "o": ["Do you draw?", "Can you draw?", "Are you draw?", "You can draw?"], "a": 1, "e": "Hỏi khả năng: Can you + V?", "id": "u5-033", "u": 5},
+{"q": "“cook” nghĩa là gì?", "o": ["nấu ăn", "chơi đàn ghi-ta", "cưỡi ngựa", "bơi lội"], "a": 0, "e": "cook = nấu ăn.", "id": "u5-034", "u": 5},
+{"q": "Can you ______? (lái xe đạp) – Yes, I can.", "o": ["ride a bike", "swim", "cook", "play the piano"], "a": 0, "e": "lái xe đạp = ride a bike.", "id": "u5-035", "u": 5},
+{"q": "“cưỡi ngựa” trong tiếng Anh là gì?", "o": ["ride a horse", "swim", "draw", "roller skate"], "a": 0, "e": "cưỡi ngựa = ride a horse.", "id": "u5-036", "u": 5},
+{"q": "“chơi đàn ghi-ta” trong tiếng Anh là gì?", "o": ["cook", "roller skate", "play the guitar", "ride a horse"], "a": 2, "e": "chơi đàn ghi-ta = play the guitar.", "id": "u5-037", "u": 5},
+{"q": "Can you ride a bike? (✗ Em không làm được)", "o": ["No, I not.", "Yes, I can.", "No, I can't.", "No, I don't."], "a": 2, "e": "Không làm được → No, I can't.", "id": "u5-038", "u": 5},
+{"q": "______ he ride a horse? – Yes, he can.", "o": ["Can", "Do", "Is", "Does"], "a": 0, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-039", "u": 5},
+{"q": "“swim” nghĩa là gì?", "o": ["bơi lội", "nấu ăn", "trượt patin", "cưỡi ngựa"], "a": 0, "e": "swim = bơi lội.", "id": "u5-040", "u": 5},
+{"q": "He can ______ the piano.", "o": ["ride", "skate", "swim", "play"], "a": 3, "e": "play the piano.", "id": "u5-041", "u": 5},
+{"q": "“trượt patin” trong tiếng Anh là gì?", "o": ["play the piano", "swim", "roller skate", "draw"], "a": 2, "e": "trượt patin = roller skate.", "id": "u5-042", "u": 5},
+{"q": "Dịch: “Tôi không thể cưỡi ngựa.”", "o": ["I can't ride a horse.", "I can ride a horse.", "I not ride a horse.", "I don't can ride a horse."], "a": 0, "e": "can't = không thể.", "id": "u5-043", "u": 5},
+{"q": "Từ nào viết đúng chính tả (trượt)?", "o": ["skte", "skate", "skatee", "sate"], "a": 1, "e": "Viết đúng: skate.", "id": "u5-044", "u": 5},
+{"q": "Can Mai draw? – Yes, ______ can.", "o": ["I", "she", "he", "they"], "a": 1, "e": "Mai là bạn nữ → she.", "id": "u5-045", "u": 5},
+{"q": "Sắp xếp thành câu đúng: cook / she / can / ?", "o": ["Cook she can?", "Cook can she?", "Can she cook?", "She cook can?"], "a": 2, "e": "Câu đúng: Can she cook?", "id": "u5-046", "u": 5},
+{"q": "Can Yuki swim? – Yes, ______ can.", "o": ["she", "I", "he", "they"], "a": 0, "e": "Yuki là bạn nữ → she.", "id": "u5-047", "u": 5},
+{"q": "Sắp xếp thành câu đúng: can / I / yes, / .", "o": ["Can I yes,.", "Can yes, I.", "Yes, I can.", "Yes, can I."], "a": 2, "e": "Câu đúng: Yes, I can.", "id": "u5-048", "u": 5},
+{"q": "Can you ______? (trượt patin) – Yes, I can.", "o": ["cook", "roller skate", "draw", "ride a bike"], "a": 1, "e": "trượt patin = roller skate.", "id": "u5-049", "u": 5},
+{"q": "Dịch: “Tôi không thể nấu ăn.”", "o": ["I can't cook.", "I don't can cook.", "I not cook.", "I can cook."], "a": 0, "e": "can't = không thể.", "id": "u5-050", "u": 5},
+{"q": "Can Linda ride a horse? – Yes, ______ can.", "o": ["she", "he", "I", "they"], "a": 0, "e": "Linda là bạn nữ → she.", "id": "u5-051", "u": 5},
+{"q": "______ she swim? – Yes, she can.", "o": ["Can", "Is", "Does", "Do"], "a": 0, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-052", "u": 5},
+{"q": "______ she roller skate? – Yes, she can.", "o": ["Is", "Can", "Does", "Do"], "a": 1, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-053", "u": 5},
+{"q": "“vẽ tranh” trong tiếng Anh là gì?", "o": ["ride a bike", "roller skate", "draw", "play the piano"], "a": 2, "e": "vẽ tranh = draw.", "id": "u5-054", "u": 5},
+{"q": "Can Nam roller skate? – No, ______ can't.", "o": ["I", "he", "she", "they"], "a": 1, "e": "Nam là bạn nam → he.", "id": "u5-055", "u": 5},
+{"q": "Can Lucy cook? – No, ______ can't.", "o": ["they", "I", "she", "he"], "a": 2, "e": "Lucy là bạn nữ → she.", "id": "u5-056", "u": 5},
+{"q": "______? – Yes, I can. I can play the piano.", "o": ["You can play the piano?", "Do you play the piano?", "Can you play the piano?", "Are you play the piano?"], "a": 2, "e": "Hỏi khả năng: Can you + V?", "id": "u5-057", "u": 5},
+{"q": "Can Peter roller skate? – Yes, ______ can.", "o": ["he", "I", "she", "they"], "a": 0, "e": "Peter là bạn nam → he.", "id": "u5-058", "u": 5},
+{"q": "Can you ______? (bơi lội) – Yes, I can.", "o": ["draw", "ride a horse", "play the piano", "swim"], "a": 3, "e": "bơi lội = swim.", "id": "u5-059", "u": 5},
+{"q": "Sắp xếp thành câu đúng: she / draw / can / .", "o": ["Can she draw.", "She draw can.", "She can draw.", "Draw can she."], "a": 2, "e": "Câu đúng: She can draw.", "id": "u5-060", "u": 5},
+{"q": "Từ nào viết đúng chính tả (bơi)?", "o": ["swiim", "swam", "swim", "swi"], "a": 2, "e": "Viết đúng: swim.", "id": "u5-061", "u": 5},
+{"q": "______? – Yes, I can. I can swim.", "o": ["Are you swim?", "You can swim?", "Do you swim?", "Can you swim?"], "a": 3, "e": "Hỏi khả năng: Can you + V?", "id": "u5-062", "u": 5},
+{"q": "______ he swim? – No, he can't.", "o": ["Does", "Is", "Do", "Can"], "a": 3, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-063", "u": 5},
+{"q": "She can ______ the guitar.", "o": ["ride", "cook", "draw", "play"], "a": 3, "e": "play the guitar.", "id": "u5-064", "u": 5},
+{"q": "Can Daniel swim? – No, ______ can't.", "o": ["he", "she", "they", "I"], "a": 0, "e": "Daniel là bạn nam → he.", "id": "u5-065", "u": 5},
+{"q": "Sắp xếp thành câu đúng: play / guitar / can / the / he / ?", "o": ["Guitar he can play the?", "The play can guitar he?", "Play can guitar the he?", "Can he play the guitar?"], "a": 3, "e": "Câu đúng: Can he play the guitar?", "id": "u5-066", "u": 5},
+{"q": "Can you ______? (vẽ tranh) – Yes, I can.", "o": ["ride a bike", "draw", "roller skate", "ride a horse"], "a": 1, "e": "vẽ tranh = draw.", "id": "u5-067", "u": 5},
+{"q": "Can you play the piano? (✓ Em làm được)", "o": ["No, I can't.", "Yes, I do.", "Yes, I can.", "Yes, I am."], "a": 2, "e": "Làm được → Yes, I can.", "id": "u5-068", "u": 5},
+{"q": "Dịch: “Tôi không thể lái xe đạp.”", "o": ["I can ride a bike.", "I don't can ride a bike.", "I not ride a bike.", "I can't ride a bike."], "a": 3, "e": "can't = không thể.", "id": "u5-069", "u": 5},
+{"q": "Can you swim? (✗ Em không làm được)", "o": ["No, I don't.", "No, I can't.", "Yes, I can.", "No, I not."], "a": 1, "e": "Không làm được → No, I can't.", "id": "u5-070", "u": 5},
+{"q": "Dịch: “Tôi không thể chơi đàn ghi-ta.”", "o": ["I can't play the guitar.", "I don't can play the guitar.", "I not play the guitar.", "I can play the guitar."], "a": 0, "e": "can't = không thể.", "id": "u5-071", "u": 5},
+{"q": "Can you play the ______?", "o": ["school", "horse", "bike", "guitar"], "a": 3, "e": "play the guitar.", "id": "u5-072", "u": 5},
+{"q": "______ she play the piano? – No, she can't.", "o": ["Can", "Does", "Is", "Do"], "a": 0, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-073", "u": 5},
+{"q": "Can you ______? (chơi đàn ghi-ta) – Yes, I can.", "o": ["cook", "play the guitar", "roller skate", "ride a bike"], "a": 1, "e": "chơi đàn ghi-ta = play the guitar.", "id": "u5-074", "u": 5},
+{"q": "I can ride a ______.", "o": ["piano", "bike", "guitar", "music"], "a": 1, "e": "ride a bike.", "id": "u5-075", "u": 5},
+{"q": "Can you ride a horse? (✓ Em làm được)", "o": ["Yes, I am.", "No, I can't.", "Yes, I can.", "Yes, I do."], "a": 2, "e": "Làm được → Yes, I can.", "id": "u5-076", "u": 5},
+{"q": "“bơi lội” trong tiếng Anh là gì?", "o": ["roller skate", "play the piano", "swim", "ride a horse"], "a": 2, "e": "bơi lội = swim.", "id": "u5-077", "u": 5},
+{"q": "Từ nào viết đúng chính tả (đàn ghi-ta)?", "o": ["guitar", "guetar", "gitar", "guitr"], "a": 0, "e": "Viết đúng: guitar.", "id": "u5-078", "u": 5},
+{"q": "Can Mary cook? – Yes, ______ can.", "o": ["I", "she", "they", "he"], "a": 1, "e": "Mary là bạn nữ → she.", "id": "u5-079", "u": 5},
+{"q": "______ she ride a horse? – Yes, she can.", "o": ["Can", "Do", "Does", "Is"], "a": 0, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-080", "u": 5},
+{"q": "Can Tom swim? – Yes, ______ can.", "o": ["she", "they", "he", "I"], "a": 2, "e": "Tom là bạn nam → he.", "id": "u5-081", "u": 5},
+{"q": "“play the piano” nghĩa là gì?", "o": ["chơi đàn ghi-ta", "nấu ăn", "cưỡi ngựa", "chơi đàn piano"], "a": 3, "e": "play the piano = chơi đàn piano.", "id": "u5-082", "u": 5},
+{"q": "“play the guitar” nghĩa là gì?", "o": ["cưỡi ngựa", "vẽ tranh", "chơi đàn ghi-ta", "trượt patin"], "a": 2, "e": "play the guitar = chơi đàn ghi-ta.", "id": "u5-083", "u": 5},
+{"q": "Can Jack roller skate? – Yes, ______ can.", "o": ["they", "she", "he", "I"], "a": 2, "e": "Jack là bạn nam → he.", "id": "u5-084", "u": 5},
+{"q": "Can you ______? (chơi đàn piano) – Yes, I can.", "o": ["draw", "roller skate", "ride a bike", "play the piano"], "a": 3, "e": "chơi đàn piano = play the piano.", "id": "u5-085", "u": 5},
+{"q": "Can you ______? (nấu ăn) – Yes, I can.", "o": ["ride a horse", "play the guitar", "cook", "roller skate"], "a": 2, "e": "nấu ăn = cook.", "id": "u5-086", "u": 5},
+{"q": "Dịch: “Tôi không thể trượt patin.”", "o": ["I don't can roller skate.", "I can roller skate.", "I not roller skate.", "I can't roller skate."], "a": 3, "e": "can't = không thể.", "id": "u5-087", "u": 5},
+{"q": "Sắp xếp thành câu đúng: the / piano / he / play / can / .", "o": ["The can piano play he.", "The play he can piano.", "Can he piano the play.", "He can play the piano."], "a": 3, "e": "Câu đúng: He can play the piano.", "id": "u5-088", "u": 5},
+{"q": "Dịch: “Tôi không thể bơi lội.”", "o": ["I can't swim.", "I not swim.", "I can swim.", "I don't can swim."], "a": 0, "e": "can't = không thể.", "id": "u5-089", "u": 5},
+{"q": "______ he ride a bike? – Yes, he can.", "o": ["Does", "Do", "Is", "Can"], "a": 3, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-090", "u": 5},
+{"q": "______ he roller skate? – Yes, he can.", "o": ["Does", "Do", "Is", "Can"], "a": 3, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-091", "u": 5},
+{"q": "Can you roller skate? (✓ Em làm được)", "o": ["No, I can't.", "Yes, I can.", "Yes, I am.", "Yes, I do."], "a": 1, "e": "Làm được → Yes, I can.", "id": "u5-092", "u": 5},
+{"q": "Can she cook? (✓)", "o": ["Yes, she can.", "Yes, she does.", "Yes, he can.", "No, she can't."], "a": 0, "e": "Bạn nữ, làm được → Yes, she can.", "id": "u5-093", "u": 5},
+{"q": "“nấu ăn” trong tiếng Anh là gì?", "o": ["play the piano", "roller skate", "cook", "ride a horse"], "a": 2, "e": "nấu ăn = cook.", "id": "u5-094", "u": 5},
+{"q": "______? – Yes, I can. I can roller skate.", "o": ["Are you roller skate?", "Can you roller skate?", "You can roller skate?", "Do you roller skate?"], "a": 1, "e": "Hỏi khả năng: Can you + V?", "id": "u5-095", "u": 5},
+{"q": "I can ______ a horse.", "o": ["ride", "draw", "cook", "play"], "a": 0, "e": "ride a horse = cưỡi ngựa.", "id": "u5-096", "u": 5},
+{"q": "______ he ride a horse? – No, he can't.", "o": ["Can", "Do", "Does", "Is"], "a": 0, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-097", "u": 5},
+{"q": "Can she swim? (✓)", "o": ["Yes, she does.", "Yes, he can.", "No, she can't.", "Yes, she can."], "a": 3, "e": "Bạn nữ, làm được → Yes, she can.", "id": "u5-098", "u": 5},
+{"q": "Sắp xếp thành câu đúng: ride / can / bike / I / a / .", "o": ["I bike a ride can.", "I ride bike a can.", "I can ride a bike.", "I bike ride a can."], "a": 2, "e": "Câu đúng: I can ride a bike.", "id": "u5-099", "u": 5},
+{"q": "______ she draw? – No, she can't.", "o": ["Is", "Do", "Can", "Does"], "a": 2, "e": "Trả lời can/can't → hỏi bằng Can.", "id": "u5-100", "u": 5},
+{"q": "Từ nào viết đúng chính tả (ngôi làng)?", "o": ["vilalge", "villagu", "villlage", "village"], "a": 3, "e": "Viết đúng: village.", "id": "u6-001", "u": 6},
+{"q": "“thành phố” trong tiếng Anh là gì?", "o": ["school", "village", "city", "mountains"], "a": 2, "e": "thành phố = city.", "id": "u6-002", "u": 6},
+{"q": "“trường học” trong tiếng Anh là gì?", "o": ["village", "school", "garden", "computer room"], "a": 1, "e": "trường học = school.", "id": "u6-003", "u": 6},
+{"q": "Chọn từ khác loại: city – chips – village – mountains", "o": ["mountains", "village", "chips", "city"], "a": 2, "e": "“chips” không phải nơi chốn (núi, thị trấn, làng, thành phố).", "id": "u6-004", "u": 6},
+{"q": "There ______ four computer rooms at my school.", "o": ["are", "be", "am", "is"], "a": 0, "e": "Số ít → is, số nhiều → are.", "id": "u6-005", "u": 6},
+{"q": "How many playgrounds are there at your school? (5 sân chơi)", "o": ["There is five.", "There are four.", "There is one.", "There are five."], "a": 3, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-006", "u": 6},
+{"q": "Dịch: “Có 2 khu vườn ở trường tớ.”", "o": ["There are three gardens at my school.", "There is two gardens at my school.", "There are two gardens at my school.", "There are two garden at my school."], "a": 2, "e": "There are + số + danh từ số nhiều.", "id": "u6-007", "u": 6},
+{"q": "Từ nào viết đúng chính tả (núi)?", "o": ["mountains", "moountains", "montains", "mountais"], "a": 0, "e": "Viết đúng: mountains.", "id": "u6-008", "u": 6},
+{"q": "“computer room” nghĩa là gì?", "o": ["ngôi làng", "khu vườn", "thị trấn", "phòng tin học"], "a": 3, "e": "computer room = phòng tin học.", "id": "u6-009", "u": 6},
+{"q": "My school is in ______ village.", "o": ["on", "the", "an", "a"], "a": 1, "e": "It's in the + nơi chốn.", "id": "u6-010", "u": 6},
+{"q": "How many computer rooms are there at your school? (5 phòng tin học)", "o": ["There is five.", "There is one.", "There are four.", "There are five."], "a": 3, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-011", "u": 6},
+{"q": "Chọn từ khác loại: mountains – village – town – Monday", "o": ["town", "village", "mountains", "Monday"], "a": 3, "e": "“Monday” không phải nơi chốn (núi, thị trấn, làng, thành phố).", "id": "u6-012", "u": 6},
+{"q": "How many ______ are there at your school? – There are two.", "o": ["computer roomes", "computer room", "a computer room", "computer rooms"], "a": 3, "e": "How many + danh từ số nhiều (+s).", "id": "u6-013", "u": 6},
+{"q": "“school” nghĩa là gì?", "o": ["ngôi làng", "trường học", "phòng tin học", "khu vườn"], "a": 1, "e": "school = trường học.", "id": "u6-014", "u": 6},
+{"q": "Sắp xếp thành câu đúng: school / your / where's / ?", "o": ["School where's your?", "Your school where's?", "Where's your school?", "School your where's?"], "a": 2, "e": "Câu đúng: Where's your school?", "id": "u6-015", "u": 6},
+{"q": "There ______ two playgrounds at my school.", "o": ["be", "am", "is", "are"], "a": 3, "e": "Số ít → is, số nhiều → are.", "id": "u6-016", "u": 6},
+{"q": "There ______ one garden at my school.", "o": ["be", "is", "are", "am"], "a": 1, "e": "Số ít → is, số nhiều → are.", "id": "u6-017", "u": 6},
+{"q": "Chọn từ khác loại: town – garden – mountains – village", "o": ["garden", "town", "mountains", "village"], "a": 0, "e": "“garden” không phải nơi chốn (núi, thị trấn, làng, thành phố).", "id": "u6-018", "u": 6},
+{"q": "Where's your school? (núi) – It's in the ______.", "o": ["mountains", "city", "village", "town"], "a": 0, "e": "núi = mountains.", "id": "u6-019", "u": 6},
+{"q": "Chọn từ khác loại: mountains – Monday – village – town", "o": ["village", "mountains", "Monday", "town"], "a": 2, "e": "“Monday” không phải nơi chốn (núi, thị trấn, làng, thành phố).", "id": "u6-020", "u": 6},
+{"q": "“town” nghĩa là gì?", "o": ["thị trấn", "sân chơi", "khu vườn", "núi"], "a": 0, "e": "town = thị trấn.", "id": "u6-021", "u": 6},
+{"q": "______? – It's in the town.", "o": ["What's your school?", "Where's your school?", "Where your school is?", "How many schools are there?"], "a": 1, "e": "Hỏi trường ở đâu: Where's your school?", "id": "u6-022", "u": 6},
+{"q": "My school is in ______ city.", "o": ["a", "an", "the", "on"], "a": 2, "e": "It's in the + nơi chốn.", "id": "u6-023", "u": 6},
+{"q": "Chọn từ khác loại: city – chips – town – village", "o": ["city", "chips", "town", "village"], "a": 1, "e": "“chips” không phải nơi chốn (núi, thị trấn, làng, thành phố).", "id": "u6-024", "u": 6},
+{"q": "Từ nào viết đúng chính tả (khu vườn)?", "o": ["garrden", "gardenn", "garden", "gurden"], "a": 2, "e": "Viết đúng: garden.", "id": "u6-025", "u": 6},
+{"q": "Sắp xếp thành câu đúng: playgrounds / are / there / three / .", "o": ["There are three playgrounds.", "Are three there playgrounds.", "Playgrounds are three there.", "Three there playgrounds are."], "a": 0, "e": "Câu đúng: There are three playgrounds.", "id": "u6-026", "u": 6},
+{"q": "How many playgrounds are there at your school? (3 sân chơi)", "o": ["There are three.", "There is three.", "There is one.", "There are two."], "a": 0, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-027", "u": 6},
+{"q": "“village” nghĩa là gì?", "o": ["sân chơi", "núi", "ngôi làng", "phòng tin học"], "a": 2, "e": "village = ngôi làng.", "id": "u6-028", "u": 6},
+{"q": "Từ nào viết đúng chính tả (thị trấn)?", "o": ["toown", "towwn", "tonw", "town"], "a": 3, "e": "Viết đúng: town.", "id": "u6-029", "u": 6},
+{"q": "How many gardens are there at your school? (2 khu vườn)", "o": ["There are two.", "There is two.", "There is one.", "There are three."], "a": 0, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-030", "u": 6},
+{"q": "How many gardens are there at your school? (1 khu vườn)", "o": ["There are one.", "There are two.", "There is two.", "There is one."], "a": 3, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-031", "u": 6},
+{"q": "Từ nào viết đúng chính tả (sân chơi)?", "o": ["plaground", "playgroand", "playgrounnd", "playground"], "a": 3, "e": "Viết đúng: playground.", "id": "u6-032", "u": 6},
+{"q": "“sân chơi” trong tiếng Anh là gì?", "o": ["playground", "school", "city", "mountains"], "a": 0, "e": "sân chơi = playground.", "id": "u6-033", "u": 6},
+{"q": "Dịch: “Có 3 sân chơi ở trường tớ.”", "o": ["There are four playgrounds at my school.", "There are three playground at my school.", "There are three playgrounds at my school.", "There is three playgrounds at my school."], "a": 2, "e": "There are + số + danh từ số nhiều.", "id": "u6-034", "u": 6},
+{"q": "Chọn từ khác loại: village – swim – town – city", "o": ["village", "swim", "city", "town"], "a": 1, "e": "“swim” không phải nơi chốn (núi, thị trấn, làng, thành phố).", "id": "u6-035", "u": 6},
+{"q": "“playground” nghĩa là gì?", "o": ["núi", "khu vườn", "sân chơi", "thị trấn"], "a": 2, "e": "playground = sân chơi.", "id": "u6-036", "u": 6},
+{"q": "______? – There are two playgrounds.", "o": ["How many playgrounds are there at your school?", "How many playgrounds is there at your school?", "How many playground are there at your school?", "Where's your playground?"], "a": 0, "e": "Hỏi số lượng: How many + N(s) + are there …?", "id": "u6-037", "u": 6},
+{"q": "Dịch: “Có một khu vườn ở trường tớ.”", "o": ["There is one garden at my school.", "There is two gardens at my school.", "There are one garden at my school.", "There is one gardens at my school."], "a": 0, "e": "Một cái → There is one.", "id": "u6-038", "u": 6},
+{"q": "Where's your school? (Trường em ở thị trấn)", "o": ["It's in the city.", "It in the town.", "It's in the town.", "It's on the town."], "a": 2, "e": "Trả lời: It's in the + nơi chốn.", "id": "u6-039", "u": 6},
+{"q": "“ngôi làng” trong tiếng Anh là gì?", "o": ["town", "computer room", "city", "village"], "a": 3, "e": "ngôi làng = village.", "id": "u6-040", "u": 6},
+{"q": "Sắp xếp thành câu đúng: My / is / in / the / town / school / .", "o": ["The My in town school is.", "My school is in the town.", "My is in the school town.", "The school My town in is."], "a": 1, "e": "Câu đúng: My school is in the town.", "id": "u6-041", "u": 6},
+{"q": "Từ nào viết đúng chính tả (thành phố)?", "o": ["city", "citty", "ciity", "ctiy"], "a": 0, "e": "Viết đúng: city.", "id": "u6-042", "u": 6},
+{"q": "There ______ two gardens at my school.", "o": ["is", "be", "am", "are"], "a": 3, "e": "Số ít → is, số nhiều → are.", "id": "u6-043", "u": 6},
+{"q": "______? – It's in the village.", "o": ["What's your school?", "Where your school is?", "Where's your school?", "How many schools are there?"], "a": 2, "e": "Hỏi trường ở đâu: Where's your school?", "id": "u6-044", "u": 6},
+{"q": "Where's your school? (thị trấn) – It's in the ______.", "o": ["mountains", "city", "village", "town"], "a": 3, "e": "thị trấn = town.", "id": "u6-045", "u": 6},
+{"q": "Dịch: “Trường của tớ ở ngôi làng.”", "o": ["My school is on the village.", "My school is in the mountains.", "My school is in the village.", "My school in the village."], "a": 2, "e": "My school is in the + nơi chốn.", "id": "u6-046", "u": 6},
+{"q": "Chọn từ khác loại: town – Monday – mountains – city", "o": ["Monday", "city", "mountains", "town"], "a": 0, "e": "“Monday” không phải nơi chốn (núi, thị trấn, làng, thành phố).", "id": "u6-047", "u": 6},
+{"q": "How many computer rooms are there at your school? (4 phòng tin học)", "o": ["There is one.", "There are three.", "There are four.", "There is four."], "a": 2, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-048", "u": 6},
+{"q": "Chọn từ khác loại: Monday – city – mountains – village", "o": ["city", "Monday", "mountains", "village"], "a": 1, "e": "“Monday” không phải nơi chốn (núi, thị trấn, làng, thành phố).", "id": "u6-049", "u": 6},
+{"q": "Sắp xếp thành câu đúng: there / two / are / .", "o": ["Two are there.", "Are there two.", "Are two there.", "There are two."], "a": 3, "e": "Câu đúng: There are two.", "id": "u6-050", "u": 6},
+{"q": "Where's your school? (Trường em ở núi)", "o": ["It's in the city.", "It's in the mountains.", "It in the mountains.", "It's on the mountains."], "a": 1, "e": "Trả lời: It's in the + nơi chốn.", "id": "u6-051", "u": 6},
+{"q": "How many gardens are there at your school? (5 khu vườn)", "o": ["There are five.", "There is five.", "There is one.", "There are four."], "a": 0, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-052", "u": 6},
+{"q": "There ______ three computer rooms at my school.", "o": ["be", "is", "are", "am"], "a": 2, "e": "Số ít → is, số nhiều → are.", "id": "u6-053", "u": 6},
+{"q": "Dịch: “Trường của tớ ở thành phố.”", "o": ["My school is in the city.", "My school in the city.", "My school is in the mountains.", "My school is on the city."], "a": 0, "e": "My school is in the + nơi chốn.", "id": "u6-054", "u": 6},
+{"q": "Từ nào viết đúng chính tả (phòng tin học)?", "o": ["copmuter room", "computer roomm", "cmputer room", "computer room"], "a": 3, "e": "Viết đúng: computer room.", "id": "u6-055", "u": 6},
+{"q": "Dịch: “Có 2 phòng tin học ở trường tớ.”", "o": ["There are two computer room at my school.", "There are two computer rooms at my school.", "There is two computer rooms at my school.", "There are three computer rooms at my school."], "a": 1, "e": "There are + số + danh từ số nhiều.", "id": "u6-056", "u": 6},
+{"q": "Dịch: “Có 3 phòng tin học ở trường tớ.”", "o": ["There are four computer rooms at my school.", "There is three computer rooms at my school.", "There are three computer room at my school.", "There are three computer rooms at my school."], "a": 3, "e": "There are + số + danh từ số nhiều.", "id": "u6-057", "u": 6},
+{"q": "How many gardens are there at your school? (3 khu vườn)", "o": ["There are two.", "There is three.", "There is one.", "There are three."], "a": 3, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-058", "u": 6},
+{"q": "There ______ five computer rooms at my school.", "o": ["is", "be", "am", "are"], "a": 3, "e": "Số ít → is, số nhiều → are.", "id": "u6-059", "u": 6},
+{"q": "There ______ four gardens at my school.", "o": ["are", "be", "is", "am"], "a": 0, "e": "Số ít → is, số nhiều → are.", "id": "u6-060", "u": 6},
+{"q": "My school is in ______ mountains.", "o": ["on", "a", "the", "an"], "a": 2, "e": "It's in the + nơi chốn.", "id": "u6-061", "u": 6},
+{"q": "“khu vườn” trong tiếng Anh là gì?", "o": ["computer room", "garden", "city", "town"], "a": 1, "e": "khu vườn = garden.", "id": "u6-062", "u": 6},
+{"q": "“phòng tin học” trong tiếng Anh là gì?", "o": ["town", "computer room", "playground", "mountains"], "a": 1, "e": "phòng tin học = computer room.", "id": "u6-063", "u": 6},
+{"q": "Dịch: “Có một phòng tin học ở trường tớ.”", "o": ["There is two computer rooms at my school.", "There are one computer room at my school.", "There is one computer rooms at my school.", "There is one computer room at my school."], "a": 3, "e": "Một cái → There is one.", "id": "u6-064", "u": 6},
+{"q": "“mountains” nghĩa là gì?", "o": ["trường học", "thành phố", "sân chơi", "núi"], "a": 3, "e": "mountains = núi.", "id": "u6-065", "u": 6},
+{"q": "______? – It's in the city.", "o": ["Where your school is?", "Where's your school?", "What's your school?", "How many schools are there?"], "a": 1, "e": "Hỏi trường ở đâu: Where's your school?", "id": "u6-066", "u": 6},
+{"q": "There ______ one computer room at my school.", "o": ["am", "be", "are", "is"], "a": 3, "e": "Số ít → is, số nhiều → are.", "id": "u6-067", "u": 6},
+{"q": "How many gardens are there at your school? (4 khu vườn)", "o": ["There are four.", "There is one.", "There are three.", "There is four."], "a": 0, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-068", "u": 6},
+{"q": "Dịch: “Trường của tớ ở thị trấn.”", "o": ["My school is on the town.", "My school is in the town.", "My school in the town.", "My school is in the village."], "a": 1, "e": "My school is in the + nơi chốn.", "id": "u6-069", "u": 6},
+{"q": "There ______ three gardens at my school.", "o": ["are", "is", "be", "am"], "a": 0, "e": "Số ít → is, số nhiều → are.", "id": "u6-070", "u": 6},
+{"q": "______? – There are two computer rooms.", "o": ["How many computer rooms are there at your school?", "How many computer room are there at your school?", "How many computer rooms is there at your school?", "Where's your computer room?"], "a": 0, "e": "Hỏi số lượng: How many + N(s) + are there …?", "id": "u6-071", "u": 6},
+{"q": "Dịch: “Có một sân chơi ở trường tớ.”", "o": ["There are one playground at my school.", "There is one playgrounds at my school.", "There is one playground at my school.", "There is two playgrounds at my school."], "a": 2, "e": "Một cái → There is one.", "id": "u6-072", "u": 6},
+{"q": "How many playgrounds are there at your school? (4 sân chơi)", "o": ["There is one.", "There is four.", "There are three.", "There are four."], "a": 3, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-073", "u": 6},
+{"q": "Where's your school? (Trường em ở thành phố)", "o": ["It's on the city.", "It's in the city.", "It in the city.", "It's in the town."], "a": 1, "e": "Trả lời: It's in the + nơi chốn.", "id": "u6-074", "u": 6},
+{"q": "Where's your school? (ngôi làng) – It's in the ______.", "o": ["village", "mountains", "town", "city"], "a": 0, "e": "ngôi làng = village.", "id": "u6-075", "u": 6},
+{"q": "Sắp xếp thành câu đúng: in / the / village / it's / .", "o": ["Village it's the in.", "It's the village in.", "It's in the village.", "Village the in it's."], "a": 2, "e": "Câu đúng: It's in the village.", "id": "u6-076", "u": 6},
+{"q": "My school is in ______ town.", "o": ["a", "the", "on", "an"], "a": 1, "e": "It's in the + nơi chốn.", "id": "u6-077", "u": 6},
+{"q": "______? – It's in the mountains.", "o": ["Where's your school?", "What's your school?", "Where your school is?", "How many schools are there?"], "a": 0, "e": "Hỏi trường ở đâu: Where's your school?", "id": "u6-078", "u": 6},
+{"q": "Where's your school? (thành phố) – It's in the ______.", "o": ["city", "mountains", "town", "village"], "a": 0, "e": "thành phố = city.", "id": "u6-079", "u": 6},
+{"q": "“garden” nghĩa là gì?", "o": ["khu vườn", "thành phố", "thị trấn", "sân chơi"], "a": 0, "e": "garden = khu vườn.", "id": "u6-080", "u": 6},
+{"q": "“city” nghĩa là gì?", "o": ["thành phố", "thị trấn", "ngôi làng", "phòng tin học"], "a": 0, "e": "city = thành phố.", "id": "u6-081", "u": 6},
+{"q": "“thị trấn” trong tiếng Anh là gì?", "o": ["town", "garden", "playground", "mountains"], "a": 0, "e": "thị trấn = town.", "id": "u6-082", "u": 6},
+{"q": "There ______ five gardens at my school.", "o": ["am", "are", "is", "be"], "a": 1, "e": "Số ít → is, số nhiều → are.", "id": "u6-083", "u": 6},
+{"q": "Sắp xếp thành câu đúng: one / there / is / .", "o": ["There is one.", "One there is.", "Is there one.", "Is one there."], "a": 0, "e": "Câu đúng: There is one.", "id": "u6-084", "u": 6},
+{"q": "Chọn từ khác loại: mountains – swim – village – city", "o": ["city", "village", "mountains", "swim"], "a": 3, "e": "“swim” không phải nơi chốn (núi, thị trấn, làng, thành phố).", "id": "u6-085", "u": 6},
+{"q": "Dịch: “Trường của tớ ở núi.”", "o": ["My school is on the mountains.", "My school in the mountains.", "My school is in the city.", "My school is in the mountains."], "a": 3, "e": "My school is in the + nơi chốn.", "id": "u6-086", "u": 6},
+{"q": "Sắp xếp thành câu đúng: in / city / it's / the / .", "o": ["City in it's the.", "It's in the city.", "It's in city the.", "In city it's the."], "a": 1, "e": "Câu đúng: It's in the city.", "id": "u6-087", "u": 6},
+{"q": "Dịch: “Có 3 khu vườn ở trường tớ.”", "o": ["There is three gardens at my school.", "There are four gardens at my school.", "There are three gardens at my school.", "There are three garden at my school."], "a": 2, "e": "There are + số + danh từ số nhiều.", "id": "u6-088", "u": 6},
+{"q": "Dịch: “Có 2 sân chơi ở trường tớ.”", "o": ["There is two playgrounds at my school.", "There are two playgrounds at my school.", "There are three playgrounds at my school.", "There are two playground at my school."], "a": 1, "e": "There are + số + danh từ số nhiều.", "id": "u6-089", "u": 6},
+{"q": "______? – There are two gardens.", "o": ["How many gardens are there at your school?", "Where's your garden?", "How many gardens is there at your school?", "How many garden are there at your school?"], "a": 0, "e": "Hỏi số lượng: How many + N(s) + are there …?", "id": "u6-090", "u": 6},
+{"q": "How many computer rooms are there at your school? (2 phòng tin học)", "o": ["There are three.", "There is two.", "There are two.", "There is one."], "a": 2, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-091", "u": 6},
+{"q": "There ______ one playground at my school.", "o": ["is", "am", "be", "are"], "a": 0, "e": "Số ít → is, số nhiều → are.", "id": "u6-092", "u": 6},
+{"q": "“núi” trong tiếng Anh là gì?", "o": ["city", "mountains", "playground", "town"], "a": 1, "e": "núi = mountains.", "id": "u6-093", "u": 6},
+{"q": "Where's your school? (Trường em ở ngôi làng)", "o": ["It's on the village.", "It's in the village.", "It in the village.", "It's in the town."], "a": 1, "e": "Trả lời: It's in the + nơi chốn.", "id": "u6-094", "u": 6},
+{"q": "How many playgrounds are there at your school? (2 sân chơi)", "o": ["There is two.", "There are three.", "There are two.", "There is one."], "a": 2, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-095", "u": 6},
+{"q": "There ______ three playgrounds at my school.", "o": ["be", "am", "are", "is"], "a": 2, "e": "Số ít → is, số nhiều → are.", "id": "u6-096", "u": 6},
+{"q": "There ______ two computer rooms at my school.", "o": ["am", "be", "are", "is"], "a": 2, "e": "Số ít → is, số nhiều → are.", "id": "u6-097", "u": 6},
+{"q": "Sắp xếp thành câu đúng: many / there / at / how / school / gardens / your / are / ?", "o": ["How many gardens are there at your school?", "School at there gardens your how many are?", "Gardens there your school are how at many?", "Your are at there how gardens many school?"], "a": 0, "e": "Câu đúng: How many gardens are there at your school?", "id": "u6-098", "u": 6},
+{"q": "How many ______ are there at your school? – There is one.", "o": ["garden", "gardenes", "gardens", "a garden"], "a": 2, "e": "How many luôn đi với danh từ số nhiều.", "id": "u6-099", "u": 6},
+{"q": "How many computer rooms are there at your school? (1 phòng tin học)", "o": ["There are two.", "There are one.", "There is one.", "There is two."], "a": 2, "e": "1 → There is one; từ 2 trở lên → There are + số.", "id": "u6-100", "u": 6},
+{"q": "What subjects do you have today? (Toán và Tin học) – I have ______.", "o": ["Maths and Music", "Maths and IT", "Music and IT", "Science and Maths"], "a": 1, "e": "Toán = Maths, Tin học = IT.", "id": "u7-001", "u": 7},
+{"q": "When do you have Science? (thứ Hai) – I have it on ______.", "o": ["Mondays and Fridays", "Tuesdays and Fridays", "Mondays", "Thursdays"], "a": 2, "e": "thứ Hai = Mondays.", "id": "u7-002", "u": 7},
+{"q": "“English” nghĩa là gì?", "o": ["Địa lý", "Khoa học", "Tiếng Anh", "Tiếng Việt"], "a": 2, "e": "English = Tiếng Anh.", "id": "u7-003", "u": 7},
+{"q": "“Thể dục” trong tiếng Anh là gì?", "o": ["PE", "Art", "IT", "Maths"], "a": 0, "e": "Thể dục = PE.", "id": "u7-004", "u": 7},
+{"q": "When do you have English? – I ______ it on Mondays and Wednesdays.", "o": ["am", "have", "has", "do"], "a": 1, "e": "I have it on …", "id": "u7-005", "u": 7},
+{"q": "“Music” nghĩa là gì?", "o": ["Tiếng Việt", "Địa lý", "Âm nhạc", "Toán"], "a": 2, "e": "Music = Âm nhạc.", "id": "u7-006", "u": 7},
+{"q": "“Geography” nghĩa là gì?", "o": ["Tiếng Anh", "Mĩ thuật", "Thể dục", "Địa lý"], "a": 3, "e": "Geography = Địa lý.", "id": "u7-007", "u": 7},
+{"q": "Chọn từ khác loại: PE – swim – IT – Music", "o": ["Music", "swim", "IT", "PE"], "a": 1, "e": "“swim” không phải môn học.", "id": "u7-008", "u": 7},
+{"q": "When do you have English? (thứ Ba và thứ Năm) – I have it on ______.", "o": ["Wednesdays and Fridays", "Thursdays", "Mondays", "Tuesdays and Thursdays"], "a": 3, "e": "thứ Ba và thứ Năm = Tuesdays and Thursdays.", "id": "u7-009", "u": 7},
+{"q": "Sắp xếp thành câu đúng: today / do / have / you / what / subjects / ?", "o": ["You subjects do what have today?", "Do you subjects what today have?", "What subjects do you have today?", "Today do subjects you have what?"], "a": 2, "e": "Câu đúng: What subjects do you have today?", "id": "u7-010", "u": 7},
+{"q": "Sắp xếp thành câu đúng: and / have / I / Maths / English / .", "o": ["Maths have English I and.", "Maths English I and have.", "I have Maths and English.", "And I have Maths English."], "a": 2, "e": "Câu đúng: I have Maths and English.", "id": "u7-011", "u": 7},
+{"q": "______? – I have Vietnamese and Art.", "o": ["When do you have Maths?", "What subjects do you have today?", "What subjects you have today?", "What subject do you have today?"], "a": 1, "e": "Hỏi hôm nay học môn gì: What subjects do you have today?", "id": "u7-012", "u": 7},
+{"q": "______? – I have Geography and IT.", "o": ["What subjects do you have today?", "What subjects you have today?", "What subject do you have today?", "When do you have Maths?"], "a": 0, "e": "Hỏi hôm nay học môn gì: What subjects do you have today?", "id": "u7-013", "u": 7},
+{"q": "Chọn từ khác loại: village – Maths – Vietnamese – English", "o": ["village", "Vietnamese", "English", "Maths"], "a": 0, "e": "“village” không phải môn học.", "id": "u7-014", "u": 7},
+{"q": "Chọn từ khác loại: singer – Music – History – Geography", "o": ["Geography", "singer", "Music", "History"], "a": 1, "e": "“singer” không phải môn học.", "id": "u7-015", "u": 7},
+{"q": "“Tin học” trong tiếng Anh là gì?", "o": ["English", "History", "IT", "Maths"], "a": 2, "e": "Tin học = IT.", "id": "u7-016", "u": 7},
+{"q": "Từ nào viết đúng chính tả (Lịch sử)?", "o": ["Hiistory", "History", "Hsitory", "Hitsory"], "a": 1, "e": "Viết đúng: History.", "id": "u7-017", "u": 7},
+{"q": "When do you have Music? (thứ Tư và thứ Sáu) – I have it on ______.", "o": ["Mondays and Wednesdays", "Tuesdays and Thursdays", "Wednesdays and Fridays", "Thursdays"], "a": 2, "e": "thứ Tư và thứ Sáu = Wednesdays and Fridays.", "id": "u7-018", "u": 7},
+{"q": "I have Music ______ Tuesdays.", "o": ["at", "in", "on", "to"], "a": 2, "e": "Trước thứ dùng on.", "id": "u7-019", "u": 7},
+{"q": "Sắp xếp thành câu đúng: have / on / I / Tuesdays / it / .", "o": ["I have it on Tuesdays.", "Tuesdays have I on it.", "Have on Tuesdays it I.", "Tuesdays it on have I."], "a": 0, "e": "Câu đúng: I have it on Tuesdays.", "id": "u7-020", "u": 7},
+{"q": "______? – I have it on Mondays.", "o": ["What do you have Science?", "When do you have Science?", "What subjects do you have today?", "When you have Science?"], "a": 1, "e": "Hỏi khi nào học môn…: When do you have + môn?", "id": "u7-021", "u": 7},
+{"q": "Sắp xếp thành câu đúng: Music / Art / and / today / I / have / .", "o": ["I have Art and Music today.", "And today Music I have Art.", "Today I Music Art and have.", "Art today Music and have I."], "a": 0, "e": "Câu đúng: I have Art and Music today.", "id": "u7-022", "u": 7},
+{"q": "Sắp xếp thành câu đúng: IT / have / on / I / Thursdays / .", "o": ["Have I on IT Thursdays.", "IT Thursdays I on have.", "I have IT on Thursdays.", "On IT have I Thursdays."], "a": 2, "e": "Câu đúng: I have IT on Thursdays.", "id": "u7-023", "u": 7},
+{"q": "Chọn từ khác loại: IT – grapes – English – Vietnamese", "o": ["grapes", "IT", "Vietnamese", "English"], "a": 0, "e": "“grapes” không phải môn học.", "id": "u7-024", "u": 7},
+{"q": "______? – I have it on Mondays and Wednesdays.", "o": ["When you have Art?", "What do you have Art?", "When do you have Art?", "What subjects do you have today?"], "a": 2, "e": "Hỏi khi nào học môn…: When do you have + môn?", "id": "u7-025", "u": 7},
+{"q": "When do you have Vietnamese? (thứ Ba và thứ Năm) – I have it on ______.", "o": ["Tuesdays and Fridays", "Mondays and Fridays", "Tuesdays and Thursdays", "Mondays and Wednesdays"], "a": 2, "e": "thứ Ba và thứ Năm = Tuesdays and Thursdays.", "id": "u7-026", "u": 7},
+{"q": "Từ nào viết đúng chính tả (Toán)?", "o": ["Math", "Moths", "Maths", "Mahts"], "a": 2, "e": "Viết đúng: Maths.", "id": "u7-027", "u": 7},
+{"q": "“Tiếng Anh” trong tiếng Anh là gì?", "o": ["Science", "Art", "English", "IT"], "a": 2, "e": "Tiếng Anh = English.", "id": "u7-028", "u": 7},
+{"q": "I have Art ______ Mondays.", "o": ["on", "at", "in", "to"], "a": 0, "e": "Trước thứ dùng on.", "id": "u7-029", "u": 7},
+{"q": "I have English ______ Thursdays.", "o": ["on", "to", "in", "at"], "a": 0, "e": "Trước thứ dùng on.", "id": "u7-030", "u": 7},
+{"q": "When do you have Art? (thứ Hai và thứ Tư) – I have it on ______.", "o": ["Mondays and Fridays", "Mondays and Wednesdays", "Wednesdays and Fridays", "Thursdays"], "a": 1, "e": "thứ Hai và thứ Tư = Mondays and Wednesdays.", "id": "u7-031", "u": 7},
+{"q": "When do you have Geography? (thứ Năm) – I have it on ______.", "o": ["Thursdays", "Mondays", "Mondays and Fridays", "Tuesdays and Thursdays"], "a": 0, "e": "thứ Năm = Thursdays.", "id": "u7-032", "u": 7},
+{"q": "Từ nào viết đúng chính tả (Âm nhạc)?", "o": ["Music", "Misic", "Msuic", "Masic"], "a": 0, "e": "Viết đúng: Music.", "id": "u7-033", "u": 7},
+{"q": "“Maths” nghĩa là gì?", "o": ["Tin học", "Khoa học", "Âm nhạc", "Toán"], "a": 3, "e": "Maths = Toán.", "id": "u7-034", "u": 7},
+{"q": "“information technology” là môn gì?", "o": ["IT – Tin học", "Art – Mĩ thuật", "PE – Thể dục", "Science – Khoa học"], "a": 0, "e": "information technology = IT.", "id": "u7-035", "u": 7},
+{"q": "Chọn từ khác loại: village – History – Music – Maths", "o": ["History", "Music", "village", "Maths"], "a": 2, "e": "“village” không phải môn học.", "id": "u7-036", "u": 7},
+{"q": "What subjects do you have today? (Địa lý và Thể dục) – I have ______.", "o": ["Geography and PE", "Maths and Geography", "Art and PE", "Geography and Art"], "a": 0, "e": "Địa lý = Geography, Thể dục = PE.", "id": "u7-037", "u": 7},
+{"q": "What subjects do you have today? (Tiếng Anh và Thể dục) – I have ______.", "o": ["Music and English", "English and Vietnamese", "English and PE", "Vietnamese and PE"], "a": 2, "e": "Tiếng Anh = English, Thể dục = PE.", "id": "u7-038", "u": 7},
+{"q": "“Tiếng Việt” trong tiếng Anh là gì?", "o": ["Art", "Vietnamese", "English", "Science"], "a": 1, "e": "Tiếng Việt = Vietnamese.", "id": "u7-039", "u": 7},
+{"q": "What subjects do you have today? (Tiếng Việt và Thể dục) – I have ______.", "o": ["Maths and Vietnamese", "Vietnamese and Geography", "Vietnamese and PE", "Geography and PE"], "a": 2, "e": "Tiếng Việt = Vietnamese, Thể dục = PE.", "id": "u7-040", "u": 7},
+{"q": "“Địa lý” trong tiếng Anh là gì?", "o": ["Geography", "Science", "IT", "History"], "a": 0, "e": "Địa lý = Geography.", "id": "u7-041", "u": 7},
+{"q": "“Art” nghĩa là gì?", "o": ["Mĩ thuật", "Tiếng Việt", "Tiếng Anh", "Tin học"], "a": 0, "e": "Art = Mĩ thuật.", "id": "u7-042", "u": 7},
+{"q": "Chọn từ khác loại: History – Art – Science – singer", "o": ["Art", "Science", "History", "singer"], "a": 3, "e": "“singer” không phải môn học.", "id": "u7-043", "u": 7},
+{"q": "When do you have Music? – I have ______ on Fridays.", "o": ["them", "they", "it", "its"], "a": 2, "e": "Thay cho một môn học → it.", "id": "u7-044", "u": 7},
+{"q": "What subjects do you have today? (Tiếng Việt và Lịch sử) – I have ______.", "o": ["Music and History", "Vietnamese and Music", "IT and Vietnamese", "Vietnamese and History"], "a": 3, "e": "Tiếng Việt = Vietnamese, Lịch sử = History.", "id": "u7-045", "u": 7},
+{"q": "“physical education” là môn gì?", "o": ["IT – Tin học", "PE – Thể dục", "Music – Âm nhạc", "History – Lịch sử"], "a": 1, "e": "physical education = PE.", "id": "u7-046", "u": 7},
+{"q": "Từ nào viết đúng chính tả (Khoa học)?", "o": ["Science", "Scence", "Scienc", "Sciecne"], "a": 0, "e": "Viết đúng: Science.", "id": "u7-047", "u": 7},
+{"q": "“Lịch sử” trong tiếng Anh là gì?", "o": ["Science", "English", "Geography", "History"], "a": 3, "e": "Lịch sử = History.", "id": "u7-048", "u": 7},
+{"q": "What subjects do you have today? (Tiếng Anh và Âm nhạc) – I have ______.", "o": ["English and PE", "IT and English", "PE and Music", "English and Music"], "a": 3, "e": "Tiếng Anh = English, Âm nhạc = Music.", "id": "u7-049", "u": 7},
+{"q": "“Science” nghĩa là gì?", "o": ["Âm nhạc", "Khoa học", "Thể dục", "Tiếng Việt"], "a": 1, "e": "Science = Khoa học.", "id": "u7-050", "u": 7},
+{"q": "What subjects do you have today? (Khoa học và Tin học) – I have ______.", "o": ["Maths and Science", "Science and IT", "Music and IT", "Science and Music"], "a": 1, "e": "Khoa học = Science, Tin học = IT.", "id": "u7-051", "u": 7},
+{"q": "“Mĩ thuật” trong tiếng Anh là gì?", "o": ["Science", "IT", "Geography", "Art"], "a": 3, "e": "Mĩ thuật = Art.", "id": "u7-052", "u": 7},
+{"q": "What subjects do you have today? (Âm nhạc và Địa lý) – I have ______.", "o": ["Vietnamese and Music", "Art and Geography", "Music and Art", "Music and Geography"], "a": 3, "e": "Âm nhạc = Music, Địa lý = Geography.", "id": "u7-053", "u": 7},
+{"q": "______? – I have Vietnamese and Music.", "o": ["When do you have Maths?", "What subjects you have today?", "What subject do you have today?", "What subjects do you have today?"], "a": 3, "e": "Hỏi hôm nay học môn gì: What subjects do you have today?", "id": "u7-054", "u": 7},
+{"q": "______? – I have Maths and Music.", "o": ["What subjects you have today?", "When do you have Maths?", "What subject do you have today?", "What subjects do you have today?"], "a": 3, "e": "Hỏi hôm nay học môn gì: What subjects do you have today?", "id": "u7-055", "u": 7},
+{"q": "When do you have Maths? (thứ Hai và thứ Sáu) – I have it on ______.", "o": ["Mondays", "Mondays and Fridays", "Mondays and Wednesdays", "Wednesdays and Fridays"], "a": 1, "e": "thứ Hai và thứ Sáu = Mondays and Fridays.", "id": "u7-056", "u": 7},
+{"q": "“History” nghĩa là gì?", "o": ["Thể dục", "Mĩ thuật", "Tiếng Việt", "Lịch sử"], "a": 3, "e": "History = Lịch sử.", "id": "u7-057", "u": 7},
+{"q": "______? – I have it on Tuesdays and Thursdays.", "o": ["When you have Vietnamese?", "What do you have Vietnamese?", "When do you have Vietnamese?", "What subjects do you have today?"], "a": 2, "e": "Hỏi khi nào học môn…: When do you have + môn?", "id": "u7-058", "u": 7},
+{"q": "______? – I have Science and PE.", "o": ["What subjects do you have today?", "When do you have Maths?", "What subjects you have today?", "What subject do you have today?"], "a": 0, "e": "Hỏi hôm nay học môn gì: What subjects do you have today?", "id": "u7-059", "u": 7},
+{"q": "“Vietnamese” nghĩa là gì?", "o": ["Âm nhạc", "Tin học", "Tiếng Việt", "Thể dục"], "a": 2, "e": "Vietnamese = Tiếng Việt.", "id": "u7-060", "u": 7},
+{"q": "Từ nào viết đúng chính tả (Địa lý)?", "o": ["Geography", "Geogarphy", "Geograpphy", "Geoography"], "a": 0, "e": "Viết đúng: Geography.", "id": "u7-061", "u": 7},
+{"q": "What subjects do you have today? (Khoa học và Lịch sử) – I have ______.", "o": ["PE and Science", "Science and Art", "Science and History", "Art and History"], "a": 2, "e": "Khoa học = Science, Lịch sử = History.", "id": "u7-062", "u": 7},
+{"q": "Chọn từ khác loại: History – grapes – Geography – Vietnamese", "o": ["Geography", "Vietnamese", "History", "grapes"], "a": 3, "e": "“grapes” không phải môn học.", "id": "u7-063", "u": 7},
+{"q": "When do you have PE? (thứ Ba và thứ Năm) – I have it on ______.", "o": ["Thursdays", "Wednesdays and Fridays", "Mondays", "Tuesdays and Thursdays"], "a": 3, "e": "thứ Ba và thứ Năm = Tuesdays and Thursdays.", "id": "u7-064", "u": 7},
+{"q": "I have Geography ______ Fridays.", "o": ["to", "in", "on", "at"], "a": 2, "e": "Trước thứ dùng on.", "id": "u7-065", "u": 7},
+{"q": "“Khoa học” trong tiếng Anh là gì?", "o": ["Science", "PE", "Art", "Vietnamese"], "a": 0, "e": "Khoa học = Science.", "id": "u7-066", "u": 7},
+{"q": "______? – I have it on Wednesdays and Fridays.", "o": ["What subjects do you have today?", "When do you have Music?", "When you have Music?", "What do you have Music?"], "a": 1, "e": "Hỏi khi nào học môn…: When do you have + môn?", "id": "u7-067", "u": 7},
+{"q": "What subjects do you have today? (Toán và Khoa học) – I have ______.", "o": ["Music and Maths", "Maths and Science", "Geography and Science", "Maths and Geography"], "a": 1, "e": "Toán = Maths, Khoa học = Science.", "id": "u7-068", "u": 7},
+{"q": "“Âm nhạc” trong tiếng Anh là gì?", "o": ["Science", "Art", "PE", "Music"], "a": 3, "e": "Âm nhạc = Music.", "id": "u7-069", "u": 7},
+{"q": "What subjects do you have today? (Tiếng Anh và Toán) – I have ______.", "o": ["Vietnamese and Maths", "PE and English", "English and Vietnamese", "English and Maths"], "a": 3, "e": "Tiếng Anh = English, Toán = Maths.", "id": "u7-070", "u": 7},
+{"q": "Sắp xếp thành câu đúng: do / History / when / you / have / ?", "o": ["Have you do when History?", "When you have History do?", "When do you have History?", "Do have you when History?"], "a": 2, "e": "Câu đúng: When do you have History?", "id": "u7-071", "u": 7},
+{"q": "What subjects do you have today? (Âm nhạc và Tin học) – I have ______.", "o": ["English and IT", "Music and English", "Music and IT", "Science and Music"], "a": 2, "e": "Âm nhạc = Music, Tin học = IT.", "id": "u7-072", "u": 7},
+{"q": "I have Maths ______ Fridays.", "o": ["on", "to", "at", "in"], "a": 0, "e": "Trước thứ dùng on.", "id": "u7-073", "u": 7},
+{"q": "When do you have History? (thứ Tư và thứ Sáu) – I have it on ______.", "o": ["Wednesdays and Fridays", "Mondays and Wednesdays", "Thursdays", "Mondays and Fridays"], "a": 0, "e": "thứ Tư và thứ Sáu = Wednesdays and Fridays.", "id": "u7-074", "u": 7},
+{"q": "______? – I have it on Mondays and Fridays.", "o": ["What subjects do you have today?", "When you have Maths?", "When do you have Maths?", "What do you have Maths?"], "a": 2, "e": "Hỏi khi nào học môn…: When do you have + môn?", "id": "u7-075", "u": 7},
+{"q": "“IT” nghĩa là gì?", "o": ["Âm nhạc", "Tiếng Anh", "Tin học", "Khoa học"], "a": 2, "e": "IT = Tin học.", "id": "u7-076", "u": 7},
+{"q": "Chọn từ khác loại: History – Science – Art – singer", "o": ["History", "singer", "Science", "Art"], "a": 1, "e": "“singer” không phải môn học.", "id": "u7-077", "u": 7},
+{"q": "Chọn từ khác loại: swim – History – English – IT", "o": ["IT", "English", "swim", "History"], "a": 2, "e": "“swim” không phải môn học.", "id": "u7-078", "u": 7},
+{"q": "I have Science ______ Thursdays.", "o": ["to", "at", "in", "on"], "a": 3, "e": "Trước thứ dùng on.", "id": "u7-079", "u": 7},
+{"q": "Sắp xếp thành câu đúng: Science / have / when / do / you / ?", "o": ["When have do Science you?", "Do when Science have you?", "When do you have Science?", "Science when you have do?"], "a": 2, "e": "Câu đúng: When do you have Science?", "id": "u7-080", "u": 7},
+{"q": "I have History ______ Fridays.", "o": ["in", "to", "on", "at"], "a": 2, "e": "Trước thứ dùng on.", "id": "u7-081", "u": 7},
+{"q": "______? – I have Music and Art.", "o": ["What subjects you have today?", "When do you have Maths?", "What subjects do you have today?", "What subject do you have today?"], "a": 2, "e": "Hỏi hôm nay học môn gì: What subjects do you have today?", "id": "u7-082", "u": 7},
+{"q": "Chọn từ khác loại: Science – Monday – Art – Music", "o": ["Science", "Monday", "Music", "Art"], "a": 1, "e": "“Monday” không phải môn học.", "id": "u7-083", "u": 7},
+{"q": "When do you have IT? (thứ Hai và thứ Tư) – I have it on ______.", "o": ["Tuesdays and Thursdays", "Mondays and Wednesdays", "Mondays and Fridays", "Wednesdays and Fridays"], "a": 1, "e": "thứ Hai và thứ Tư = Mondays and Wednesdays.", "id": "u7-084", "u": 7},
+{"q": "Từ nào viết đúng chính tả (Mĩ thuật)?", "o": ["Art", "Arrt", "Atr", "Artt"], "a": 0, "e": "Viết đúng: Art.", "id": "u7-085", "u": 7},
+{"q": "IT là viết tắt của cụm từ nào?", "o": ["it time", "information technology", "international teacher", "physical education"], "a": 1, "e": "IT = information technology (tin học).", "id": "u7-086", "u": 7},
+{"q": "I have IT ______ Fridays.", "o": ["at", "on", "in", "to"], "a": 1, "e": "Trước thứ dùng on.", "id": "u7-087", "u": 7},
+{"q": "Từ nào viết đúng chính tả (Tiếng Việt)?", "o": ["Vietnammese", "Vietnamse", "Vitenamese", "Vietnamese"], "a": 3, "e": "Viết đúng: Vietnamese.", "id": "u7-088", "u": 7},
+{"q": "______? – I have Maths and PE.", "o": ["What subjects do you have today?", "What subject do you have today?", "What subjects you have today?", "When do you have Maths?"], "a": 0, "e": "Hỏi hôm nay học môn gì: What subjects do you have today?", "id": "u7-089", "u": 7},
+{"q": "Chọn từ khác loại: village – Art – English – Music", "o": ["English", "Art", "village", "Music"], "a": 2, "e": "“village” không phải môn học.", "id": "u7-090", "u": 7},
+{"q": "Từ nào viết đúng chính tả (Tiếng Anh)?", "o": ["English", "Englihs", "Engllish", "Engliish"], "a": 0, "e": "Viết đúng: English.", "id": "u7-091", "u": 7},
+{"q": "What subjects do you have today? (Mĩ thuật và Thể dục) – I have ______.", "o": ["English and Art", "Art and Geography", "Art and PE", "Geography and PE"], "a": 2, "e": "Mĩ thuật = Art, Thể dục = PE.", "id": "u7-092", "u": 7},
+{"q": "Sắp xếp thành câu đúng: it / I / have / Mondays / Fridays / on / and / .", "o": ["I have it on Mondays and Fridays.", "On it Mondays have I Fridays and.", "Have it Mondays and Fridays I on.", "On and it have Mondays Fridays I."], "a": 0, "e": "Câu đúng: I have it on Mondays and Fridays.", "id": "u7-093", "u": 7},
+{"q": "Chọn từ khác loại: IT – Music – grapes – English", "o": ["English", "Music", "grapes", "IT"], "a": 2, "e": "“grapes” không phải môn học.", "id": "u7-094", "u": 7},
+{"q": "I have Vietnamese ______ Thursdays.", "o": ["to", "in", "on", "at"], "a": 2, "e": "Trước thứ dùng on.", "id": "u7-095", "u": 7},
+{"q": "I have PE ______ Tuesdays.", "o": ["in", "to", "at", "on"], "a": 3, "e": "Trước thứ dùng on.", "id": "u7-096", "u": 7},
+{"q": "______? – I have it on Thursdays.", "o": ["What do you have Geography?", "When you have Geography?", "What subjects do you have today?", "When do you have Geography?"], "a": 3, "e": "Hỏi khi nào học môn…: When do you have + môn?", "id": "u7-097", "u": 7},
+{"q": "“Toán” trong tiếng Anh là gì?", "o": ["Vietnamese", "PE", "Maths", "Geography"], "a": 2, "e": "Toán = Maths.", "id": "u7-098", "u": 7},
+{"q": "“PE” nghĩa là gì?", "o": ["Tin học", "Tiếng Anh", "Thể dục", "Âm nhạc"], "a": 2, "e": "PE = Thể dục.", "id": "u7-099", "u": 7},
+{"q": "PE là viết tắt của cụm từ nào?", "o": ["information technology", "physical education", "play English", "picture education"], "a": 1, "e": "PE = physical education (thể dục).", "id": "u7-100", "u": 7},
+{"q": "______? – It's IT.", "o": ["What's your favourite subjects?", "Why do you like it?", "What subjects do you have today?", "What's your favourite subject?"], "a": 3, "e": "Hỏi môn yêu thích: What's your favourite subject?", "id": "u8-001", "u": 8},
+{"q": "Từ nào viết đúng chính tả (bởi vì)?", "o": ["becasue", "becuase", "bicause", "because"], "a": 3, "e": "Viết đúng: because.", "id": "u8-002", "u": 8},
+{"q": "Chọn từ khác loại: teacher – Maths – painter – singer", "o": ["Maths", "singer", "painter", "teacher"], "a": 0, "e": "“Maths” không phải nghề nghiệp.", "id": "u8-003", "u": 8},
+{"q": "Dịch: “Môn học yêu thích của tớ là Âm nhạc.”", "o": ["I favourite subject is Music.", "My favourite subject is English.", "My favourite subject is Music.", "My subject favourite is Music."], "a": 2, "e": "My favourite subject is + môn.", "id": "u8-004", "u": 8},
+{"q": "______? – It's Vietnamese.", "o": ["What's your favourite subjects?", "Why do you like it?", "What subjects do you have today?", "What's your favourite subject?"], "a": 3, "e": "Hỏi môn yêu thích: What's your favourite subject?", "id": "u8-005", "u": 8},
+{"q": "Sắp xếp thành câu đúng: favourite / My / subject / Music / is / .", "o": ["My subject is favourite Music.", "My favourite subject is Music.", "Favourite subject My Music is.", "Is My Music subject favourite."], "a": 1, "e": "Câu đúng: My favourite subject is Music.", "id": "u8-006", "u": 8},
+{"q": "“teacher” nghĩa là gì?", "o": ["bởi vì", "giáo viên", "môn học", "yêu thích"], "a": 1, "e": "teacher = giáo viên.", "id": "u8-007", "u": 8},
+{"q": "Why do you like Maths?", "o": ["Because I want to be an maths teacher.", "Because I want be a maths teacher.", "Because I want to be a maths teacher.", "Because I want to be an English teacher."], "a": 2, "e": "Because I want to be + a maths teacher.", "id": "u8-008", "u": 8},
+{"q": "What's your favourite subject? (Địa lý) – It's ______.", "o": ["English", "Maths", "PE", "Geography"], "a": 3, "e": "Địa lý = Geography.", "id": "u8-009", "u": 8},
+{"q": "Nam: “I like Art. I want to be ______.”", "o": ["an English teacher", "a painter", "a maths teacher", "a singer"], "a": 1, "e": "Art ↔ a painter.", "id": "u8-010", "u": 8},
+{"q": "______? – Because I want to be an English teacher.", "o": ["Why you like English?", "Why do you like English?", "When do you have English?", "What's your favourite subject?"], "a": 1, "e": "Trả lời Because … → hỏi Why …?", "id": "u8-011", "u": 8},
+{"q": "What's your favourite subject? (Âm nhạc) – It's ______.", "o": ["Science", "Music", "Art", "Maths"], "a": 1, "e": "Âm nhạc = Music.", "id": "u8-012", "u": 8},
+{"q": "What's your favourite subject? (Tiếng Việt) – It's ______.", "o": ["Vietnamese", "PE", "English", "Science"], "a": 0, "e": "Tiếng Việt = Vietnamese.", "id": "u8-013", "u": 8},
+{"q": "“họa sĩ” trong tiếng Anh là gì?", "o": ["an English teacher", "a painter", "a singer", "a maths teacher"], "a": 1, "e": "họa sĩ = a painter.", "id": "u8-014", "u": 8},
+{"q": "Dịch: “Môn học yêu thích của tớ là Tin học.”", "o": ["I favourite subject is IT.", "My favourite subject is Maths.", "My subject favourite is IT.", "My favourite subject is IT."], "a": 3, "e": "My favourite subject is + môn.", "id": "u8-015", "u": 8},
+{"q": "“bởi vì” trong tiếng Anh là gì?", "o": ["teacher", "favourite", "because", "subject"], "a": 2, "e": "bởi vì = because.", "id": "u8-016", "u": 8},
+{"q": "Because I want ______ a painter.", "o": ["to be", "am", "be", "to"], "a": 0, "e": "want to be = muốn trở thành.", "id": "u8-017", "u": 8},
+{"q": "What's your favourite subject? (Tiếng Anh) – It's ______.", "o": ["Music", "Geography", "English", "Maths"], "a": 2, "e": "Tiếng Anh = English.", "id": "u8-018", "u": 8},
+{"q": "Sắp xếp thành câu đúng: what's / favourite / subject / your / ?", "o": ["Your what's subject favourite?", "Favourite your subject what's?", "Favourite subject what's your?", "What's your favourite subject?"], "a": 3, "e": "Câu đúng: What's your favourite subject?", "id": "u8-019", "u": 8},
+{"q": "Từ nào viết đúng chính tả (giáo viên)?", "o": ["teecher", "teaccher", "teacheer", "teacher"], "a": 3, "e": "Viết đúng: teacher.", "id": "u8-020", "u": 8},
+{"q": "Dịch: “Môn học yêu thích của tớ là Tiếng Việt.”", "o": ["My favourite subject is Vietnamese.", "My favourite subject is Music.", "I favourite subject is Vietnamese.", "My subject favourite is Vietnamese."], "a": 0, "e": "My favourite subject is + môn.", "id": "u8-021", "u": 8},
+{"q": "Sắp xếp thành câu đúng: favourite / subject / IT / is / My / .", "o": ["IT My favourite subject is.", "Is IT favourite My subject.", "My favourite subject is IT.", "Subject IT favourite is My."], "a": 2, "e": "Câu đúng: My favourite subject is IT.", "id": "u8-022", "u": 8},
+{"q": "______? – It's Science.", "o": ["Why do you like it?", "What's your favourite subject?", "What subjects do you have today?", "What's your favourite subjects?"], "a": 1, "e": "Hỏi môn yêu thích: What's your favourite subject?", "id": "u8-023", "u": 8},
+{"q": "______? – It's PE.", "o": ["What's your favourite subject?", "What's your favourite subjects?", "What subjects do you have today?", "Why do you like it?"], "a": 0, "e": "Hỏi môn yêu thích: What's your favourite subject?", "id": "u8-024", "u": 8},
+{"q": "Why do you like Maths? – Because I want to be ______.", "o": ["an English teacher", "a maths teacher", "a painter", "a singer"], "a": 1, "e": "Thích Toán vì muốn làm giáo viên Toán.", "id": "u8-025", "u": 8},
+{"q": "Từ nào viết đúng chính tả (môn học)?", "o": ["sbject", "subjeect", "subject", "subejct"], "a": 2, "e": "Viết đúng: subject.", "id": "u8-026", "u": 8},
+{"q": "Tom: “I like Art. I want to be ______.”", "o": ["a maths teacher", "a painter", "a singer", "an English teacher"], "a": 1, "e": "Art ↔ a painter.", "id": "u8-027", "u": 8},
+{"q": "______? – It's History.", "o": ["What's your favourite subject?", "Why do you like it?", "What's your favourite subjects?", "What subjects do you have today?"], "a": 0, "e": "Hỏi môn yêu thích: What's your favourite subject?", "id": "u8-028", "u": 8},
+{"q": "What's your favourite subject? (Tin học) – It's ______.", "o": ["English", "Music", "IT", "Maths"], "a": 2, "e": "Tin học = IT.", "id": "u8-029", "u": 8},
+{"q": "Sắp xếp thành câu đúng: you / Music / do / like / why / ?", "o": ["You do Music like why?", "Like why Music do you?", "Like you Music do why?", "Why do you like Music?"], "a": 3, "e": "Câu đúng: Why do you like Music?", "id": "u8-030", "u": 8},
+{"q": "“a painter” nghĩa là gì?", "o": ["giáo viên Tiếng Anh", "giáo viên Toán", "họa sĩ", "ca sĩ"], "a": 2, "e": "a painter = họa sĩ.", "id": "u8-031", "u": 8},
+{"q": "I want to be ______ singer.", "o": ["an", "the", "two", "a"], "a": 3, "e": "an + nguyên âm (English), a + phụ âm.", "id": "u8-032", "u": 8},
+{"q": "______? – It's English.", "o": ["What's your favourite subject?", "Why do you like it?", "What subjects do you have today?", "What's your favourite subjects?"], "a": 0, "e": "Hỏi môn yêu thích: What's your favourite subject?", "id": "u8-033", "u": 8},
+{"q": "______? – It's Art.", "o": ["What subjects do you have today?", "What's your favourite subjects?", "Why do you like it?", "What's your favourite subject?"], "a": 3, "e": "Hỏi môn yêu thích: What's your favourite subject?", "id": "u8-034", "u": 8},
+{"q": "______ do you like Art? – Because I want to be a painter.", "o": ["Where", "When", "Why", "What"], "a": 2, "e": "Hỏi lý do: Why …? – Because …", "id": "u8-035", "u": 8},
+{"q": "Why do you like Art? – Because I want to be ______.", "o": ["a painter", "an English teacher", "a singer", "a maths teacher"], "a": 0, "e": "Thích Mĩ thuật vì muốn làm họa sĩ.", "id": "u8-036", "u": 8},
+{"q": "Why do you like Music? – Because I want to be ______.", "o": ["a painter", "a singer", "an English teacher", "a maths teacher"], "a": 1, "e": "Thích Âm nhạc vì muốn làm ca sĩ.", "id": "u8-037", "u": 8},
+{"q": "Dịch: “Môn học yêu thích của tớ là Địa lý.”", "o": ["I favourite subject is Geography.", "My favourite subject is Maths.", "My favourite subject is Geography.", "My subject favourite is Geography."], "a": 2, "e": "My favourite subject is + môn.", "id": "u8-038", "u": 8},
+{"q": "Sắp xếp thành câu đúng: English / you / why / like / do / ?", "o": ["Do English like why you?", "Do why like English you?", "You like why do English?", "Why do you like English?"], "a": 3, "e": "Câu đúng: Why do you like English?", "id": "u8-039", "u": 8},
+{"q": "Sắp xếp thành câu đúng: favourite / My / subject / is / English / .", "o": ["Favourite subject My English is.", "My favourite English is subject.", "Subject favourite My English is.", "My favourite subject is English."], "a": 3, "e": "Câu đúng: My favourite subject is English.", "id": "u8-040", "u": 8},
+{"q": "What's your favourite subject? (Mĩ thuật) – It's ______.", "o": ["Music", "Vietnamese", "Art", "PE"], "a": 2, "e": "Mĩ thuật = Art.", "id": "u8-041", "u": 8},
+{"q": "Mai: “I like English. I want to be ______.”", "o": ["a maths teacher", "an English teacher", "a singer", "a painter"], "a": 1, "e": "English ↔ an English teacher.", "id": "u8-042", "u": 8},
+{"q": "Chọn từ khác loại: teacher – painter – singer – Monday", "o": ["singer", "painter", "Monday", "teacher"], "a": 2, "e": "“Monday” không phải nghề nghiệp.", "id": "u8-043", "u": 8},
+{"q": "Chọn từ khác loại: painter – teacher – singer – garden", "o": ["teacher", "garden", "singer", "painter"], "a": 1, "e": "“garden” không phải nghề nghiệp.", "id": "u8-044", "u": 8},
+{"q": "Chọn từ khác loại: singer – teacher – painter – garden", "o": ["singer", "garden", "painter", "teacher"], "a": 1, "e": "“garden” không phải nghề nghiệp.", "id": "u8-045", "u": 8},
+{"q": "What's your favourite subject? (Toán) – It's ______.", "o": ["Art", "Maths", "Vietnamese", "Science"], "a": 1, "e": "Toán = Maths.", "id": "u8-046", "u": 8},
+{"q": "Dịch: “Môn học yêu thích của tớ là Toán.”", "o": ["My favourite subject is Maths.", "My subject favourite is Maths.", "I favourite subject is Maths.", "My favourite subject is Science."], "a": 0, "e": "My favourite subject is + môn.", "id": "u8-047", "u": 8},
+{"q": "“a maths teacher” nghĩa là gì?", "o": ["giáo viên Tiếng Anh", "giáo viên Toán", "ca sĩ", "họa sĩ"], "a": 1, "e": "a maths teacher = giáo viên Toán.", "id": "u8-048", "u": 8},
+{"q": "Muốn trở thành giáo viên Toán, em nên học giỏi môn nào nhất?", "o": ["Maths", "Art", "Music", "English"], "a": 0, "e": "giáo viên Toán ↔ Maths.", "id": "u8-049", "u": 8},
+{"q": "“giáo viên” trong tiếng Anh là gì?", "o": ["teacher", "because", "subject", "favourite"], "a": 0, "e": "giáo viên = teacher.", "id": "u8-050", "u": 8},
+{"q": "Sắp xếp thành câu đúng: a / want / be / singer / I / to / because / .", "o": ["Because I want to be a singer.", "Want because singer a I be to.", "Be I because singer to a want.", "Be a I want because singer to."], "a": 0, "e": "Câu đúng: Because I want to be a singer.", "id": "u8-051", "u": 8},
+{"q": "Dịch: “Môn học yêu thích của tớ là Tiếng Anh.”", "o": ["I favourite subject is English.", "My subject favourite is English.", "My favourite subject is Geography.", "My favourite subject is English."], "a": 3, "e": "My favourite subject is + môn.", "id": "u8-052", "u": 8},
+{"q": "Because I want ______ an English teacher.", "o": ["be", "to", "am", "to be"], "a": 3, "e": "want to be = muốn trở thành.", "id": "u8-053", "u": 8},
+{"q": "What's your favourite subject? (Lịch sử) – It's ______.", "o": ["History", "PE", "Maths", "Geography"], "a": 0, "e": "Lịch sử = History.", "id": "u8-054", "u": 8},
+{"q": "Chọn từ khác loại: singer – garden – painter – teacher", "o": ["painter", "singer", "garden", "teacher"], "a": 2, "e": "“garden” không phải nghề nghiệp.", "id": "u8-055", "u": 8},
+{"q": "“ca sĩ” trong tiếng Anh là gì?", "o": ["a painter", "a singer", "a maths teacher", "an English teacher"], "a": 1, "e": "ca sĩ = a singer.", "id": "u8-056", "u": 8},
+{"q": "Chọn từ khác loại: Maths – teacher – singer – painter", "o": ["Maths", "singer", "teacher", "painter"], "a": 0, "e": "“Maths” không phải nghề nghiệp.", "id": "u8-057", "u": 8},
+{"q": "Từ nào viết đúng chính tả (yêu thích)?", "o": ["faveurite", "favaurite", "favvourite", "favourite"], "a": 3, "e": "Viết đúng: favourite.", "id": "u8-058", "u": 8},
+{"q": "Why do you like Art?", "o": ["Because I want to be a singer.", "Because I want to be a painter.", "Because I want be a painter.", "Because I want to be an painter."], "a": 1, "e": "Because I want to be + a painter.", "id": "u8-059", "u": 8},
+{"q": "______ do you like Music? – Because I want to be a singer.", "o": ["When", "Where", "What", "Why"], "a": 3, "e": "Hỏi lý do: Why …? – Because …", "id": "u8-060", "u": 8},
+{"q": "Dịch: “Môn học yêu thích của tớ là Thể dục.”", "o": ["I favourite subject is PE.", "My favourite subject is Art.", "My favourite subject is PE.", "My subject favourite is PE."], "a": 2, "e": "My favourite subject is + môn.", "id": "u8-061", "u": 8},
+{"q": "______? – Because I want to be a singer.", "o": ["What's your favourite subject?", "Why you like Music?", "Why do you like Music?", "When do you have Music?"], "a": 2, "e": "Trả lời Because … → hỏi Why …?", "id": "u8-062", "u": 8},
+{"q": "Why do you like English?", "o": ["Because I want to be a singer.", "Because I want to be a English teacher.", "Because I want be an English teacher.", "Because I want to be an English teacher."], "a": 3, "e": "Because I want to be + an English teacher.", "id": "u8-063", "u": 8},
+{"q": "Sắp xếp thành câu đúng: favourite / subject / is / My / History / .", "o": ["History is favourite My subject.", "Favourite subject is My History.", "Is My favourite History subject.", "My favourite subject is History."], "a": 3, "e": "Câu đúng: My favourite subject is History.", "id": "u8-064", "u": 8},
+{"q": "______? – It's Geography.", "o": ["What's your favourite subjects?", "Why do you like it?", "What's your favourite subject?", "What subjects do you have today?"], "a": 2, "e": "Hỏi môn yêu thích: What's your favourite subject?", "id": "u8-065", "u": 8},
+{"q": "“subject” nghĩa là gì?", "o": ["yêu thích", "giáo viên", "bởi vì", "môn học"], "a": 3, "e": "subject = môn học.", "id": "u8-066", "u": 8},
+{"q": "Lucy: “I like Music. I want to be ______.”", "o": ["a singer", "a painter", "a maths teacher", "an English teacher"], "a": 0, "e": "Music ↔ a singer.", "id": "u8-067", "u": 8},
+{"q": "Because I want ______ a singer.", "o": ["to", "to be", "be", "am"], "a": 1, "e": "want to be = muốn trở thành.", "id": "u8-068", "u": 8},
+{"q": "______ do you like English? – Because I want to be an English teacher.", "o": ["Why", "When", "Where", "What"], "a": 0, "e": "Hỏi lý do: Why …? – Because …", "id": "u8-069", "u": 8},
+{"q": "“a singer” nghĩa là gì?", "o": ["họa sĩ", "giáo viên Tiếng Anh", "giáo viên Toán", "ca sĩ"], "a": 3, "e": "a singer = ca sĩ.", "id": "u8-070", "u": 8},
+{"q": "Dịch: “Môn học yêu thích của tớ là Lịch sử.”", "o": ["My favourite subject is History.", "My favourite subject is Geography.", "I favourite subject is History.", "My subject favourite is History."], "a": 0, "e": "My favourite subject is + môn.", "id": "u8-071", "u": 8},
+{"q": "What's your favourite subject? (Thể dục) – It's ______.", "o": ["English", "Music", "Geography", "PE"], "a": 3, "e": "Thể dục = PE.", "id": "u8-072", "u": 8},
+{"q": "“môn học” trong tiếng Anh là gì?", "o": ["favourite", "teacher", "subject", "because"], "a": 2, "e": "môn học = subject.", "id": "u8-073", "u": 8},
+{"q": "______ do you like Maths? – Because I want to be a maths teacher.", "o": ["Why", "What", "When", "Where"], "a": 0, "e": "Hỏi lý do: Why …? – Because …", "id": "u8-074", "u": 8},
+{"q": "Từ nào viết đúng chính tả (ca sĩ)?", "o": ["singre", "singer", "sinnger", "snger"], "a": 1, "e": "Viết đúng: singer.", "id": "u8-075", "u": 8},
+{"q": "Why do you like Music?", "o": ["Because I want to be an English teacher.", "Because I want be a singer.", "Because I want to be a singer.", "Because I want to be an singer."], "a": 2, "e": "Because I want to be + a singer.", "id": "u8-076", "u": 8},
+{"q": "Chọn từ khác loại: Maths – painter – teacher – singer", "o": ["teacher", "singer", "Maths", "painter"], "a": 2, "e": "“Maths” không phải nghề nghiệp.", "id": "u8-077", "u": 8},
+{"q": "I want to be ______ English teacher.", "o": ["two", "a", "the", "an"], "a": 3, "e": "an + nguyên âm (English), a + phụ âm.", "id": "u8-078", "u": 8},
+{"q": "Why do you like English? – Because I want to be ______.", "o": ["a painter", "a singer", "an English teacher", "a maths teacher"], "a": 2, "e": "Thích Tiếng Anh vì muốn làm giáo viên Tiếng Anh.", "id": "u8-079", "u": 8},
+{"q": "I want to be ______ painter.", "o": ["two", "the", "an", "a"], "a": 3, "e": "an + nguyên âm (English), a + phụ âm.", "id": "u8-080", "u": 8},
+{"q": "Từ nào viết đúng chính tả (họa sĩ)?", "o": ["painter", "paintor", "paintre", "paintir"], "a": 0, "e": "Viết đúng: painter.", "id": "u8-081", "u": 8},
+{"q": "Because I want ______ a maths teacher.", "o": ["be", "to be", "to", "am"], "a": 1, "e": "want to be = muốn trở thành.", "id": "u8-082", "u": 8},
+{"q": "Muốn trở thành họa sĩ, em nên học giỏi môn nào nhất?", "o": ["Art", "Music", "English", "Maths"], "a": 0, "e": "họa sĩ ↔ Art.", "id": "u8-083", "u": 8},
+{"q": "Dịch: “Môn học yêu thích của tớ là Khoa học.”", "o": ["My favourite subject is Vietnamese.", "My favourite subject is Science.", "I favourite subject is Science.", "My subject favourite is Science."], "a": 1, "e": "My favourite subject is + môn.", "id": "u8-084", "u": 8},
+{"q": "Sắp xếp thành câu đúng: Vietnamese / favourite / is / subject / My / .", "o": ["Vietnamese is favourite subject My.", "Is favourite subject My Vietnamese.", "My favourite subject is Vietnamese.", "My subject Vietnamese is favourite."], "a": 2, "e": "Câu đúng: My favourite subject is Vietnamese.", "id": "u8-085", "u": 8},
+{"q": "Ben: “I like Maths. I want to be ______.”", "o": ["an English teacher", "a maths teacher", "a painter", "a singer"], "a": 1, "e": "Maths ↔ a maths teacher.", "id": "u8-086", "u": 8},
+{"q": "Linda: “I like Art. I want to be ______.”", "o": ["a painter", "an English teacher", "a maths teacher", "a singer"], "a": 0, "e": "Art ↔ a painter.", "id": "u8-087", "u": 8},
+{"q": "Dịch: “Môn học yêu thích của tớ là Mĩ thuật.”", "o": ["My subject favourite is Art.", "My favourite subject is Art.", "My favourite subject is History.", "I favourite subject is Art."], "a": 1, "e": "My favourite subject is + môn.", "id": "u8-088", "u": 8},
+{"q": "“giáo viên Tiếng Anh” trong tiếng Anh là gì?", "o": ["a maths teacher", "a singer", "an English teacher", "a painter"], "a": 2, "e": "giáo viên Tiếng Anh = an English teacher.", "id": "u8-089", "u": 8},
+{"q": "Muốn trở thành giáo viên Tiếng Anh, em nên học giỏi môn nào nhất?", "o": ["English", "Music", "Art", "Maths"], "a": 0, "e": "giáo viên Tiếng Anh ↔ English.", "id": "u8-090", "u": 8},
+{"q": "What's your favourite subject? (Khoa học) – It's ______.", "o": ["Science", "Art", "Geography", "History"], "a": 0, "e": "Khoa học = Science.", "id": "u8-091", "u": 8},
+{"q": "Chọn từ khác loại: teacher – singer – Monday – painter", "o": ["teacher", "Monday", "painter", "singer"], "a": 1, "e": "“Monday” không phải nghề nghiệp.", "id": "u8-092", "u": 8},
+{"q": "“an English teacher” nghĩa là gì?", "o": ["giáo viên Tiếng Anh", "họa sĩ", "giáo viên Toán", "ca sĩ"], "a": 0, "e": "an English teacher = giáo viên Tiếng Anh.", "id": "u8-093", "u": 8},
+{"q": "Muốn trở thành ca sĩ, em nên học giỏi môn nào nhất?", "o": ["English", "Art", "Maths", "Music"], "a": 3, "e": "ca sĩ ↔ Music.", "id": "u8-094", "u": 8},
+{"q": "“because” nghĩa là gì?", "o": ["môn học", "bởi vì", "yêu thích", "giáo viên"], "a": 1, "e": "because = bởi vì.", "id": "u8-095", "u": 8},
+{"q": "Chọn từ khác loại: singer – Monday – painter – teacher", "o": ["singer", "Monday", "teacher", "painter"], "a": 1, "e": "“Monday” không phải nghề nghiệp.", "id": "u8-096", "u": 8},
+{"q": "I want to be ______ maths teacher.", "o": ["two", "the", "an", "a"], "a": 3, "e": "an + nguyên âm (English), a + phụ âm.", "id": "u8-097", "u": 8},
+{"q": "“favourite” nghĩa là gì?", "o": ["giáo viên", "môn học", "yêu thích", "bởi vì"], "a": 2, "e": "favourite = yêu thích.", "id": "u8-098", "u": 8},
+{"q": "“yêu thích” trong tiếng Anh là gì?", "o": ["favourite", "because", "teacher", "subject"], "a": 0, "e": "yêu thích = favourite.", "id": "u8-099", "u": 8},
+{"q": "“giáo viên Toán” trong tiếng Anh là gì?", "o": ["a painter", "a singer", "a maths teacher", "an English teacher"], "a": 2, "e": "giáo viên Toán = a maths teacher.", "id": "u8-100", "u": 8}
+]
+</script>
+<script>
+{
+const UNITS=["My friends","Time and daily routines","My week","My birthday party","Things we can do","Our school facilities","Our timetables","My favourite subjects"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let Q=[],byId={},best={},S=null;
+const KEY="q4hk1-best";
+try{best=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){best={}}
+const saveBest=()=>{try{localStorage.setItem(KEY,JSON.stringify(best))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function show(v){for(const s of["home","quiz","result"])$(s).hidden=s!==v;window.scrollTo(0,0)}
+function topstat(){
+  const done=Object.keys(best).length;
+  $("topstat").innerHTML=`<span class="pill">${Q.length} câu</span><span class="pill">Đã xong <b>${done}</b>/40 phần</span>`;
+}
+function home(){
+  S=null;snap();topstat();
+  $("units").innerHTML=UNITS.map((t,i)=>{
+    const u=i+1;
+    const parts=[0,1,2,3,4].map(p=>{const k=`u${u}p${p+1}`,b=best[k];
+      return `<button class="part${b!=null?" done":""}" data-u="${u}" data-p="${p+1}" aria-label="Unit ${u} phần ${p+1}">Phần ${p+1}<small>${b!=null?b+"%":"20 câu"}</small></button>`}).join("");
+    return `<div class="unit"><h2><span>${u}</span>Unit ${u}</h2><div class="sub">${t}</div><div class="parts">${parts}</div><button class="all" data-u="${u}" data-p="all">Cả Unit ${u} · 100 câu${best["u"+u+"all"]!=null?" · "+best["u"+u+"all"]+"%":""}</button></div>`;
+  }).join("")+`<div class="unit mix"><h2><span>★</span>Trộn 8 unit</h2><div class="sub">Câu hỏi ngẫu nhiên từ cả 8 unit, như đề thi thật.</div><div class="counts"><button data-mix="20">20 câu</button><button data-mix="40">40 câu</button><button data-mix="100">100 câu</button></div></div>`;
+  show("home");
+}
+$("units").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.mix){const n=+b.dataset.mix;start(shuffle(Q).slice(0,n).map(q=>q.id),"mix"+n,`Trộn 8 unit · ${n} câu`);return}
+  const u=+b.dataset.u,p=b.dataset.p,uq=Q.filter(q=>q.u===u);
+  if(p==="all")start(uq.map(q=>q.id),`u${u}all`,`Unit ${u} · 100 câu`);
+  else start(uq.slice((p-1)*20,p*20).map(q=>q.id),`u${u}p${p}`,`Unit ${u} · Phần ${p}`);
+});
+
+function start(ids,key,label){
+  S={key,label,ids,queue:ids.slice(),total:ids.length,first:{},answered:false,pick:null,cur:null,retries:0};
+  next();show("quiz");
+}
+function next(){
+  if(!S.queue.length){finish();return}
+  S.cur=S.queue.shift();S.isRetry=S.first[S.cur]===false;S.answered=false;S.pick=null;render();snap();
+}
+function render(){
+  const q=byId[S.cur],retry=!!S.isRetry;
+  const doneFirst=Object.keys(S.first).length;
+  $("count").textContent=`Câu ${Math.min(doneFirst+(retry?0:1),S.total)}/${S.total}`+(S.queue.filter(i=>S.first[i]===false).length+(retry?1:0)?` · Làm lại: ${S.queue.filter(i=>S.first[i]===false).length+(retry?1:0)}`:"");
+  $("progbar").style.width=(doneFirst/S.total*100)+"%";
+  $("qmeta").innerHTML=`<span class="tag">${esc(S.label)}</span><span class="tag">Unit ${q.u} · ${esc(UNITS[q.u-1])}</span>${retry?'<span class="tag retry">Làm lại câu sai</span>':""}`;
+  $("qtext").textContent=q.q;
+  $("opts").innerHTML=q.o.map((o,i)=>{
+    let c="";if(S.answered){if(i===q.a)c=" ok";else if(i===S.pick)c=" no"}
+    return `<button class="opt${c}" data-i="${i}"${S.answered?" disabled":""}><b>${"ABCD"[i]}</b><span>${esc(o)}</span></button>`}).join("");
+  if(S.answered){
+    const ok=S.pick===q.a;
+    $("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><div><strong>${ok?"Đúng rồi!":"Chưa đúng – đáp án: "+esc(q.o[q.a])}</strong>${esc(q.e)}${ok?"":"<br><em>Câu này sẽ quay lại ở cuối phiên.</em>"}</div><button class="next" id="nx">${S.queue.length?"Câu tiếp →":"Xem kết quả →"}</button></div>`;
+    $("nx").focus();
+  }else $("fb").innerHTML="";
+}
+function choose(i){
+  if(!S||S.answered)return;
+  const q=byId[S.cur];S.answered=true;S.pick=i;
+  const ok=i===q.a;
+  if(!(S.cur in S.first))S.first[S.cur]=ok;
+  if(!ok){S.queue.push(S.cur);S.retries++}
+  render();snap();
+}
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)choose(+b.dataset.i)});
+$("fb").addEventListener("click",e=>{if(e.target.id==="nx")next()});
+document.addEventListener("keydown",e=>{
+  if($("quiz").hidden||!S)return;
+  const k=e.key.toUpperCase(),m={"1":0,"2":1,"3":2,"4":3,"A":0,"B":1,"C":2,"D":3};
+  if(!S.answered&&k in m){e.preventDefault();choose(m[k])}
+  else if(S.answered&&e.key==="Enter"){e.preventDefault();next()}
+});
+$("quit").addEventListener("click",home);
+
+function finish(){
+  const right=S.ids.filter(i=>S.first[i]).length,pct=Math.round(right/S.total*100);
+  if(!S.key.startsWith("mix")){if(best[S.key]==null||pct>best[S.key])best[S.key]=pct;saveBest()}
+  $("pct").textContent=pct+"%";
+  $("rtitle").textContent=pct===100?"Xuất sắc! Đúng hết ngay lần đầu":pct>=80?"Rất tốt!":pct>=50?"Khá rồi, cố thêm chút nữa!":"Cần ôn lại phần này";
+  $("rsub").textContent=`${S.label}: đúng ngay lần đầu ${right}/${S.total} câu · đã làm lại ${S.retries} lượt cho đến khi đúng hết.`;
+  const wrong=S.ids.filter(i=>!S.first[i]).map(i=>byId[i]);
+  $("miss").innerHTML=wrong.length?`<h3>Các câu đã làm sai (${wrong.length})</h3><ol>${wrong.map(q=>`<li>${esc(q.q)}<br><span class="ans">→ ${esc(q.o[q.a])}</span> <span class="exp">${esc(q.e)}</span></li>`).join("")}</ol>`:"";
+  const m=S.key.match(/^u(\d)p(\d)$/);
+  $("nextpart").hidden=!m||(+m[1]===8&&+m[2]===5);
+  S.done=true;snap();show("result");
+}
+$("again").addEventListener("click",()=>start(S.key.startsWith("mix")?shuffle(Q).slice(0,S.total).map(q=>q.id):S.ids,S.key,S.label));
+$("home2").addEventListener("click",home);
+$("nextpart").addEventListener("click",()=>{
+  const m=S.key.match(/^u(\d)p(\d)$/);let u=+m[1],p=+m[2]+1;if(p>5){u++;p=1}
+  start(Q.filter(q=>q.u===u).slice((p-1)*20,p*20).map(q=>q.id),`u${u}p${p}`,`Unit ${u} · Phần ${p}`);
+});
+
+function snap(){window.claude?.hot?.snapshot?.(()=>S?{...S}:{home:1})}
+addEventListener("claude:export",e=>{
+  const list=S?S.ids.map(i=>byId[i]):Q;
+  e.detail.setRows("#quiz",list.map(q=>({"Unit":q.u,"Câu hỏi":q.q,"A":q.o[0],"B":q.o[1],"C":q.o[2],"D":q.o[3],"Đáp án":q.o[q.a],"Giải thích":q.e})));
+});
+
+async function boot(saved){
+  try{
+    Q=JSON.parse($("qdata").textContent);
+  }catch(err){$("topstat").innerHTML='<span class="pill">Không tải được câu hỏi</span>';return}
+  for(const q of Q)byId[q.id]=q;
+  topstat();
+  if(saved&&saved.ids&&saved.ids.every(i=>byId[i])){
+    S=saved;
+    if(S.done)finish();else{render();show("quiz")}
+  }else home();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(d=>boot(d)):boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
