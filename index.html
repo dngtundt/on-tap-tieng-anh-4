@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz ôn thi Tiếng Anh 4</title>
-<meta name="claude:search" content="Trang trắc nghiệm 800 câu ôn thi học kì 1 Tiếng Anh lớp 4 (Global Success, Unit 1–8). Chọn unit hoặc từng phần 20 câu, bấm đáp án để biết đúng sai kèm giải thích; câu làm sai được đưa xuống cuối phiên để làm lại. Giao diện thẻ câu hỏi lớn, nút đáp án A–D, thanh tiến độ và bảng kết quả, giống một ứng dụng luyện thi như Quizizz.">
+<meta name="claude:search" content="Trang trắc nghiệm 800 câu và luyện nói (Speaking, máy đọc câu hỏi và chấm câu trả lời bằng giọng nói) ôn thi học kì 1 Tiếng Anh lớp 4 (Global Success, Unit 1–8). Chọn unit hoặc từng phần 20 câu, bấm đáp án để biết đúng sai kèm giải thích; câu làm sai được đưa xuống cuối phiên để làm lại. Giao diện thẻ câu hỏi lớn, nút đáp án A–D, thanh tiến độ và bảng kết quả, giống một ứng dụng luyện thi như Quizizz.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#13112b);--ink:light-dark(#22213a,#f1efff);--mute:light-dark(#6b6b85,#b4b0d8);--brand:#3D348B;--sun:#FFC93C;--red:#FF6B6B;--ok:#2FB344;--card:light-dark(#f3f1ff,#1f1b45);--line:light-dark(#d9d5f5,#3a3470)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -29,7 +29,7 @@ header p{margin:6px 0 0;color:#dcd8ff;font-size:16px}
 .pill b{color:var(--sun)}
 </style>
 <header><div class="wrap">
-  <div><h1>Quiz ôn thi HK1 – Tiếng Anh 4</h1><p>800 câu trắc nghiệm · Unit 1–8 · Global Success 4</p></div>
+  <div><h1>Quiz ôn thi HK1 – Tiếng Anh 4</h1><p>Trắc nghiệm 800 câu + luyện nói · Unit 1–8 · Global Success 4</p></div>
   <div class="stat" id="topstat"><span class="pill">Đang tải câu hỏi…</span></div>
 </div></header>
 
@@ -55,7 +55,8 @@ main{padding:24px 0 48px}
 </style>
 <main><div class="wrap">
 <section id="home" hidden>
-  <div class="intro">Chọn một phần 20 câu, cả unit 100 câu, hoặc trộn 8 unit. Câu làm sai sẽ quay lại ở cuối phiên cho đến khi làm đúng.</div>
+  <div class="tabs" role="group" aria-label="Chế độ luyện"><button data-tab="quiz" aria-pressed="true">📝 Trắc nghiệm</button><button data-tab="sp" aria-pressed="false">🎤 Speaking</button></div>
+  <div class="intro" id="intro"></div>
   <div class="grid" id="units"></div>
 </section>
 
@@ -94,6 +95,47 @@ main{padding:24px 0 48px}
   <div class="opts" id="opts"></div>
   <div id="fb"></div>
   <p class="keys">Phím tắt: 1–4 hoặc A–D để chọn, Enter để sang câu tiếp.</p>
+</section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:2px solid var(--line);background:var(--bg);border-radius:999px;min-height:48px;padding:8px 20px;font-weight:900;font-size:17px}
+.tabs button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#speak{max-width:760px;margin:0 auto}
+.listen{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.listen button{border:0;border-radius:999px;min-height:44px;padding:8px 16px;font-weight:800;background:rgba(255,255,255,.16);color:#fff}
+.listen button.hide{background:transparent;border:2px solid rgba(255,255,255,.35)}
+.cue{margin-top:16px;background:var(--sun);color:#22213a;border-radius:16px;padding:14px 18px;font-size:clamp(20px,3vw,24px);font-weight:900;line-height:1.3}
+.cue small{display:block;font-size:14px;font-weight:800;opacity:.7;letter-spacing:.02em}
+.micwrap{display:flex;flex-direction:column;align-items:center;gap:12px;margin:22px 0 6px}
+.mic{width:112px;height:112px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:44px;display:grid;place-items:center;box-shadow:0 6px 0 color-mix(in srgb,var(--brand) 60%,#000)}
+.mic.rec{background:var(--red);box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent);animation:pulse 1.2s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 22px transparent}}
+.miclabel{font-weight:900;font-size:18px}
+.done{border:0;border-radius:14px;min-height:54px;padding:10px 28px;font-weight:900;font-size:19px;background:var(--ok);color:#fff}
+.live{min-height:54px;width:100%;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;font-size:19px;font-weight:700;color:var(--mute);text-align:center}
+.live b{color:var(--ink)}
+.typebox{display:flex;gap:8px;width:100%;margin-top:4px}
+.typebox input{flex:1;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;background:var(--bg);color:var(--ink)}
+.typebox button{border:0;border-radius:12px;min-height:48px;padding:8px 16px;font-weight:900;background:var(--brand);color:#fff}
+.linkbtn{border:0;background:none;color:var(--mute);text-decoration:underline;font-weight:700;font-size:15px;min-height:44px}
+.warn{background:color-mix(in srgb,var(--sun) 30%,var(--bg));border-radius:14px;padding:12px 16px;font-size:16px;margin-top:12px}
+.said{font-size:18px;margin:6px 0}
+.said i{font-style:normal;font-weight:800}
+.fbbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ghost{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:6px 14px;font-weight:800}
+</style>
+<section id="speak" hidden>
+  <div class="bar"><button class="back" id="spquit">← Chọn bài khác</button><span id="spcount" style="font-weight:800"></span></div>
+  <div class="prog"><i id="spbar"></i></div>
+  <div class="qcard">
+    <div class="qmeta" id="spmeta"></div>
+    <div class="listen"><button id="say1">🔊 Nghe câu hỏi</button><button id="say2">🐢 Nghe chậm</button><button class="hide" id="hidebtn">Ẩn chữ</button></div>
+    <p class="qtext" id="sptext"></p>
+    <div class="cue"><small>GỢI Ý TRẢ LỜI</small><span id="spcue"></span></div>
+  </div>
+  <div id="sparea"></div>
+  <div id="spfb"></div>
 </section>
 
 <style>
@@ -921,6 +963,7 @@ main{padding:24px 0 48px}
 {"q": "“giáo viên Toán” trong tiếng Anh là gì?", "o": ["a painter", "a singer", "a maths teacher", "an English teacher"], "a": 2, "e": "giáo viên Toán = a maths teacher.", "id": "u8-100", "u": 8}
 ]
 </script>
+<script id="spdata" type="application/json">[{"u": 1, "say": "Where are you from?", "cue": "Em đến từ 🇻🇳 Việt Nam", "ans": ["I'm from Vietnam."], "id": "s1-001"}, {"u": 1, "say": "Where are you from?", "cue": "Em đến từ 🇯🇵 Nhật Bản", "ans": ["I'm from Japan."], "id": "s1-002"}, {"u": 1, "say": "Where are you from?", "cue": "Em đến từ 🇬🇧 nước Anh", "ans": ["I'm from Britain."], "id": "s1-003"}, {"u": 1, "say": "Where are you from?", "cue": "Em đến từ 🇺🇸 nước Mỹ", "ans": ["I'm from America."], "id": "s1-004"}, {"u": 1, "say": "Where are you from?", "cue": "Em đến từ 🇦🇺 nước Úc", "ans": ["I'm from Australia."], "id": "s1-005"}, {"u": 1, "say": "Where are you from?", "cue": "Em đến từ 🇸🇬 Xin-ga-po", "ans": ["I'm from Singapore."], "id": "s1-006"}, {"u": 1, "say": "Where are you from?", "cue": "Em đến từ 🇲🇾 Ma-lai-xi-a", "ans": ["I'm from Malaysia."], "id": "s1-007"}, {"u": 1, "say": "Where are you from?", "cue": "Em đến từ 🇹🇭 Thái Lan", "ans": ["I'm from Thailand."], "id": "s1-008"}, {"u": 1, "say": "Where is Tom from?", "cue": "Tom (bạn nam) – 🇯🇵 Nhật Bản", "ans": ["He's from Japan.", "Tom is from Japan."], "id": "s1-009"}, {"u": 1, "say": "Where is Mai from?", "cue": "Mai (bạn nữ) – 🇻🇳 Việt Nam", "ans": ["She's from Vietnam.", "Mai is from Vietnam."], "id": "s1-010"}, {"u": 1, "say": "Where is Linda from?", "cue": "Linda (bạn nữ) – 🇬🇧 nước Anh", "ans": ["She's from Britain.", "Linda is from Britain."], "id": "s1-011"}, {"u": 1, "say": "Where is Ben from?", "cue": "Ben (bạn nam) – 🇺🇸 nước Mỹ", "ans": ["He's from America.", "Ben is from America."], "id": "s1-012"}, {"u": 1, "say": "Where is Lucy from?", "cue": "Lucy (bạn nữ) – 🇦🇺 nước Úc", "ans": ["She's from Australia.", "Lucy is from Australia."], "id": "s1-013"}, {"u": 1, "say": "Where is Nam from?", "cue": "Nam (bạn nam) – 🇲🇾 Ma-lai-xi-a", "ans": ["He's from Malaysia.", "Nam is from Malaysia."], "id": "s1-014"}, {"u": 1, "say": "Where is Yuki from?", "cue": "Yuki (bạn nữ) – 🇯🇵 Nhật Bản", "ans": ["She's from Japan.", "Yuki is from Japan."], "id": "s1-015"}, {"u": 1, "say": "Where is Peter from?", "cue": "Peter (bạn nam) – 🇸🇬 Xin-ga-po", "ans": ["He's from Singapore.", "Peter is from Singapore."], "id": "s1-016"}, {"u": 2, "say": "What time is it?", "cue": "🕘 6:00", "ans": ["It's six o'clock."], "id": "s2-017"}, {"u": 2, "say": "What time is it?", "cue": "🕘 6:15", "ans": ["It's six fifteen."], "id": "s2-018"}, {"u": 2, "say": "What time is it?", "cue": "🕘 6:30", "ans": ["It's six thirty."], "id": "s2-019"}, {"u": 2, "say": "What time is it?", "cue": "🕘 6:45", "ans": ["It's six forty-five."], "id": "s2-020"}, {"u": 2, "say": "What time is it?", "cue": "🕘 7:00", "ans": ["It's seven o'clock."], "id": "s2-021"}, {"u": 2, "say": "What time is it?", "cue": "🕘 7:30", "ans": ["It's seven thirty."], "id": "s2-022"}, {"u": 2, "say": "What time is it?", "cue": "🕘 9:15", "ans": ["It's nine fifteen."], "id": "s2-023"}, {"u": 2, "say": "What time is it?", "cue": "🕘 10:45", "ans": ["It's ten forty-five."], "id": "s2-024"}, {"u": 2, "say": "What time do you get up?", "cue": "⏰ thức dậy lúc 6:00", "ans": ["I get up at six o'clock."], "id": "s2-025"}, {"u": 2, "say": "What time do you get up?", "cue": "⏰ thức dậy lúc 6:15", "ans": ["I get up at six fifteen."], "id": "s2-026"}, {"u": 2, "say": "What time do you have breakfast?", "cue": "🍳 ăn sáng lúc 6:30", "ans": ["I have breakfast at six thirty."], "id": "s2-027"}, {"u": 2, "say": "What time do you have breakfast?", "cue": "🍳 ăn sáng lúc 6:45", "ans": ["I have breakfast at six forty-five."], "id": "s2-028"}, {"u": 2, "say": "What time do you go to school?", "cue": "🏫 đi học lúc 6:45", "ans": ["I go to school at six forty-five."], "id": "s2-029"}, {"u": 2, "say": "What time do you go to school?", "cue": "🏫 đi học lúc 7:00", "ans": ["I go to school at seven o'clock."], "id": "s2-030"}, {"u": 2, "say": "What time do you go to bed?", "cue": "🛏️ đi ngủ lúc 9:00", "ans": ["I go to bed at nine o'clock."], "id": "s2-031"}, {"u": 2, "say": "What time do you go to bed?", "cue": "🛏️ đi ngủ lúc 9:30", "ans": ["I go to bed at nine thirty."], "id": "s2-032"}, {"u": 3, "say": "What day is it today?", "cue": "📅 Hôm nay là thứ Hai", "ans": ["It's Monday.", "Today is Monday."], "id": "s3-033"}, {"u": 3, "say": "What day is it today?", "cue": "📅 Hôm nay là thứ Ba", "ans": ["It's Tuesday.", "Today is Tuesday."], "id": "s3-034"}, {"u": 3, "say": "What day is it today?", "cue": "📅 Hôm nay là thứ Tư", "ans": ["It's Wednesday.", "Today is Wednesday."], "id": "s3-035"}, {"u": 3, "say": "What day is it today?", "cue": "📅 Hôm nay là thứ Năm", "ans": ["It's Thursday.", "Today is Thursday."], "id": "s3-036"}, {"u": 3, "say": "What day is it today?", "cue": "📅 Hôm nay là thứ Sáu", "ans": ["It's Friday.", "Today is Friday."], "id": "s3-037"}, {"u": 3, "say": "What day is it today?", "cue": "📅 Hôm nay là thứ Bảy", "ans": ["It's Saturday.", "Today is Saturday."], "id": "s3-038"}, {"u": 3, "say": "What day is it today?", "cue": "📅 Hôm nay là Chủ nhật", "ans": ["It's Sunday.", "Today is Sunday."], "id": "s3-039"}, {"u": 3, "say": "What do you do on Sundays?", "cue": "🏠 ở nhà", "ans": ["I stay at home.", "I stay at home on Sundays."], "id": "s3-040"}, {"u": 3, "say": "What do you do on Saturdays?", "cue": "🧹 làm việc nhà", "ans": ["I do housework.", "I do housework on Saturdays."], "id": "s3-041"}, {"u": 3, "say": "What do you do on Mondays?", "cue": "🏫 học ở trường", "ans": ["I study at school.", "I study at school on Mondays."], "id": "s3-042"}, {"u": 3, "say": "What do you do on Fridays?", "cue": "🎧 nghe nhạc", "ans": ["I listen to music.", "I listen to music on Fridays."], "id": "s3-043"}, {"u": 3, "say": "What do you do on Saturdays?", "cue": "🎧 nghe nhạc", "ans": ["I listen to music.", "I listen to music on Saturdays."], "id": "s3-044"}, {"u": 3, "say": "What do you do on Sundays?", "cue": "🧹 làm việc nhà", "ans": ["I do housework.", "I do housework on Sundays."], "id": "s3-045"}, {"u": 4, "say": "When's your birthday?", "cue": "🎂 Sinh nhật em vào tháng 1", "ans": ["It's in January.", "My birthday is in January."], "id": "s4-046"}, {"u": 4, "say": "When's your birthday?", "cue": "🎂 Sinh nhật em vào tháng 2", "ans": ["It's in February.", "My birthday is in February."], "id": "s4-047"}, {"u": 4, "say": "When's your birthday?", "cue": "🎂 Sinh nhật em vào tháng 3", "ans": ["It's in March.", "My birthday is in March."], "id": "s4-048"}, {"u": 4, "say": "When's your birthday?", "cue": "🎂 Sinh nhật em vào tháng 4", "ans": ["It's in April.", "My birthday is in April."], "id": "s4-049"}, {"u": 4, "say": "What do you want to eat?", "cue": "🍟 khoai tây chiên", "ans": ["I want some chips.", "I'd like some chips."], "id": "s4-050"}, {"u": 4, "say": "What do you want to eat?", "cue": "🍇 nho", "ans": ["I want some grapes.", "I'd like some grapes."], "id": "s4-051"}, {"u": 4, "say": "What do you want to eat?", "cue": "🍓 mứt", "ans": ["I want some jam.", "I'd like some jam."], "id": "s4-052"}, {"u": 4, "say": "What do you want to drink?", "cue": "🧃 nước ép", "ans": ["I want some juice.", "I'd like some juice."], "id": "s4-053"}, {"u": 4, "say": "What do you want to drink?", "cue": "💧 nước", "ans": ["I want some water.", "I'd like some water."], "id": "s4-054"}, {"u": 5, "say": "Can you ride a bike?", "cue": "🚲 lái xe đạp – ✅ được", "ans": ["Yes, I can."], "id": "s5-055"}, {"u": 5, "say": "Can you ride a horse?", "cue": "🐴 cưỡi ngựa – ❌ không được", "ans": ["No, I can't."], "id": "s5-056"}, {"u": 5, "say": "Can you play the piano?", "cue": "🎹 chơi piano – ✅ được", "ans": ["Yes, I can."], "id": "s5-057"}, {"u": 5, "say": "Can you play the guitar?", "cue": "🎸 chơi ghi-ta – ❌ không được", "ans": ["No, I can't."], "id": "s5-058"}, {"u": 5, "say": "Can you cook?", "cue": "🍳 nấu ăn – ✅ được", "ans": ["Yes, I can."], "id": "s5-059"}, {"u": 5, "say": "Can you draw?", "cue": "🎨 vẽ – ❌ không được", "ans": ["No, I can't."], "id": "s5-060"}, {"u": 5, "say": "Can you swim?", "cue": "🏊 bơi – ✅ được", "ans": ["Yes, I can."], "id": "s5-061"}, {"u": 5, "say": "Can you roller skate?", "cue": "🛼 trượt patin – ❌ không được", "ans": ["No, I can't."], "id": "s5-062"}, {"u": 5, "say": "Can Mai cook?", "cue": "Mai (bạn nữ) – 🍳 nấu ăn – ✅", "ans": ["Yes, she can."], "id": "s5-063"}, {"u": 5, "say": "Can Nam swim?", "cue": "Nam (bạn nam) – 🏊 bơi – ❌", "ans": ["No, he can't."], "id": "s5-064"}, {"u": 5, "say": "Can Linda play the piano?", "cue": "Linda (bạn nữ) – 🎹 chơi piano – ❌", "ans": ["No, she can't."], "id": "s5-065"}, {"u": 5, "say": "Can Tom ride a bike?", "cue": "Tom (bạn nam) – 🚲 lái xe đạp – ✅", "ans": ["Yes, he can."], "id": "s5-066"}, {"u": 5, "say": "What can you do?", "cue": "🎹 chơi piano", "ans": ["I can play the piano."], "id": "s5-067"}, {"u": 5, "say": "What can you do?", "cue": "🐴 cưỡi ngựa", "ans": ["I can ride a horse."], "id": "s5-068"}, {"u": 5, "say": "What can you do?", "cue": "🎨 vẽ", "ans": ["I can draw."], "id": "s5-069"}, {"u": 5, "say": "What can you do?", "cue": "🏊 bơi", "ans": ["I can swim."], "id": "s5-070"}, {"u": 6, "say": "Where's your school?", "cue": "Trường em ở ⛰️ vùng núi", "ans": ["It's in the mountains.", "My school is in the mountains."], "id": "s6-071"}, {"u": 6, "say": "Where's your school?", "cue": "Trường em ở 🏘️ thị trấn", "ans": ["It's in the town.", "My school is in the town."], "id": "s6-072"}, {"u": 6, "say": "Where's your school?", "cue": "Trường em ở 🌾 ngôi làng", "ans": ["It's in the village.", "My school is in the village."], "id": "s6-073"}, {"u": 6, "say": "Where's your school?", "cue": "Trường em ở 🏙️ thành phố", "ans": ["It's in the city.", "My school is in the city."], "id": "s6-074"}, {"u": 6, "say": "How many gardens are there at your school?", "cue": "1 🌳 khu vườn", "ans": ["There is one."], "id": "s6-075"}, {"u": 6, "say": "How many playgrounds are there at your school?", "cue": "2 ⚽ sân chơi", "ans": ["There are two."], "id": "s6-076"}, {"u": 6, "say": "How many computer rooms are there at your school?", "cue": "3 💻 phòng tin học", "ans": ["There are three."], "id": "s6-077"}, {"u": 6, "say": "How many gardens are there at your school?", "cue": "2 🌳 khu vườn", "ans": ["There are two."], "id": "s6-078"}, {"u": 6, "say": "How many playgrounds are there at your school?", "cue": "1 ⚽ sân chơi", "ans": ["There is one."], "id": "s6-079"}, {"u": 6, "say": "How many computer rooms are there at your school?", "cue": "1 💻 phòng tin học", "ans": ["There is one."], "id": "s6-080"}, {"u": 7, "say": "What subjects do you have today?", "cue": "📚 Toán và Tiếng Anh", "ans": ["I have Maths and English."], "id": "s7-081"}, {"u": 7, "say": "What subjects do you have today?", "cue": "📚 Khoa học và Âm nhạc", "ans": ["I have Science and Music."], "id": "s7-082"}, {"u": 7, "say": "What subjects do you have today?", "cue": "📚 Mĩ thuật và Tiếng Việt", "ans": ["I have Art and Vietnamese."], "id": "s7-083"}, {"u": 7, "say": "What subjects do you have today?", "cue": "📚 Lịch sử và Địa lý", "ans": ["I have History and Geography."], "id": "s7-084"}, {"u": 7, "say": "What subjects do you have today?", "cue": "📚 Tiếng Anh và Thể dục", "ans": ["I have English and PE."], "id": "s7-085"}, {"u": 7, "say": "What subjects do you have today?", "cue": "📚 Toán và Tin học", "ans": ["I have Maths and IT."], "id": "s7-086"}, {"u": 7, "say": "When do you have Music?", "cue": "📅 thứ Hai và thứ Tư", "ans": ["I have it on Mondays and Wednesdays.", "I have Music on Mondays and Wednesdays."], "id": "s7-087"}, {"u": 7, "say": "When do you have English?", "cue": "📅 thứ Ba và thứ Năm", "ans": ["I have it on Tuesdays and Thursdays.", "I have English on Tuesdays and Thursdays."], "id": "s7-088"}, {"u": 7, "say": "When do you have Science?", "cue": "📅 thứ Sáu", "ans": ["I have it on Fridays.", "I have Science on Fridays."], "id": "s7-089"}, {"u": 7, "say": "When do you have Art?", "cue": "📅 thứ Tư", "ans": ["I have it on Wednesdays.", "I have Art on Wednesdays."], "id": "s7-090"}, {"u": 7, "say": "When do you have Maths?", "cue": "📅 thứ Hai và thứ Sáu", "ans": ["I have it on Mondays and Fridays.", "I have Maths on Mondays and Fridays."], "id": "s7-091"}, {"u": 8, "say": "What's your favourite subject?", "cue": "⭐ Tiếng Anh", "ans": ["It's English.", "My favourite subject is English."], "id": "s8-092"}, {"u": 8, "say": "What's your favourite subject?", "cue": "⭐ Toán", "ans": ["It's Maths.", "My favourite subject is Maths."], "id": "s8-093"}, {"u": 8, "say": "What's your favourite subject?", "cue": "⭐ Âm nhạc", "ans": ["It's Music.", "My favourite subject is Music."], "id": "s8-094"}, {"u": 8, "say": "What's your favourite subject?", "cue": "⭐ Mĩ thuật", "ans": ["It's Art.", "My favourite subject is Art."], "id": "s8-095"}, {"u": 8, "say": "What's your favourite subject?", "cue": "⭐ Khoa học", "ans": ["It's Science.", "My favourite subject is Science."], "id": "s8-096"}, {"u": 8, "say": "What's your favourite subject?", "cue": "⭐ Lịch sử", "ans": ["It's History.", "My favourite subject is History."], "id": "s8-097"}, {"u": 8, "say": "Why do you like English?", "cue": "Vì em muốn làm 👩‍🏫 giáo viên Tiếng Anh", "ans": ["Because I want to be an English teacher."], "id": "s8-098"}, {"u": 8, "say": "Why do you like Maths?", "cue": "Vì em muốn làm 👨‍🏫 giáo viên Toán", "ans": ["Because I want to be a maths teacher."], "id": "s8-099"}, {"u": 8, "say": "Why do you like Music?", "cue": "Vì em muốn làm 🎤 ca sĩ", "ans": ["Because I want to be a singer."], "id": "s8-100"}, {"u": 8, "say": "Why do you like Art?", "cue": "Vì em muốn làm 🎨 họa sĩ", "ans": ["Because I want to be a painter."], "id": "s8-101"}, {"u": 8, "say": "What do you want to be?", "cue": "👩‍🏫 giáo viên Tiếng Anh", "ans": ["I want to be an English teacher."], "id": "s8-102"}, {"u": 8, "say": "What do you want to be?", "cue": "👨‍🏫 giáo viên Toán", "ans": ["I want to be a maths teacher."], "id": "s8-103"}, {"u": 8, "say": "What do you want to be?", "cue": "🎤 ca sĩ", "ans": ["I want to be a singer."], "id": "s8-104"}, {"u": 8, "say": "What do you want to be?", "cue": "🎨 họa sĩ", "ans": ["I want to be a painter."], "id": "s8-105"}]</script>
 <script>
 {
 const UNITS=["My friends","Time and daily routines","My week","My birthday party","Things we can do","Our school facilities","Our timetables","My favourite subjects"];
@@ -932,13 +975,16 @@ try{best=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){best={}}
 const saveBest=()=>{try{localStorage.setItem(KEY,JSON.stringify(best))}catch(e){}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-function show(v){for(const s of["home","quiz","result"])$(s).hidden=s!==v;window.scrollTo(0,0)}
+function show(v){for(const s of["home","quiz","result","speak"])$(s).hidden=s!==v;window.scrollTo(0,0)}
 function topstat(){
-  const done=Object.keys(best).length;
-  $("topstat").innerHTML=`<span class="pill">${Q.length} câu</span><span class="pill">Đã xong <b>${done}</b>/40 phần</span>`;
+  const done=Object.keys(best).filter(k=>/^u\dp\d$/.test(k)).length;
+  $("topstat").innerHTML=`<span class="pill">${Q.length} câu</span><span class="pill">🎤 ${SPQ.length} câu nói</span><span class="pill">Đã xong <b>${done}</b>/40 phần</span>`;
 }
 function home(){
   S=null;snap();topstat();
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===TAB)));
+  $("intro").textContent=TAB==="sp"?"Máy đọc câu hỏi bằng tiếng Anh, em bấm 🎤 trả lời bằng tiếng Anh rồi bấm Hoàn tất để chấm ngay. Nhìn ô Gợi ý để biết cần trả lời gì. Câu nói sai sẽ quay lại ở cuối phiên.":"Chọn một phần 20 câu, cả unit 100 câu, hoặc trộn 8 unit. Câu làm sai sẽ quay lại ở cuối phiên cho đến khi làm đúng.";
+  if(TAB==="sp"){spHome();show("home");return}
   $("units").innerHTML=UNITS.map((t,i)=>{
     const u=i+1;
     const parts=[0,1,2,3,4].map(p=>{const k=`u${u}p${p+1}`,b=best[k];
@@ -949,6 +995,8 @@ function home(){
 }
 $("units").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.sp){const u=+b.dataset.sp;spStart(shuffle(SPQ.filter(q=>q.u===u)).map(q=>q.id),"sp-u"+u,`Unit ${u} · Speaking`);return}
+  if(b.dataset.spmix){const n=+b.dataset.spmix;spStart(shuffle(SPQ).slice(0,n).map(q=>q.id),"spmix"+n,`Trộn 8 unit · ${n} câu nói`);return}
   if(b.dataset.mix){const n=+b.dataset.mix;start(shuffle(Q).slice(0,n).map(q=>q.id),"mix"+n,`Trộn 8 unit · ${n} câu`);return}
   const u=+b.dataset.u,p=b.dataset.p,uq=Q.filter(q=>q.u===u);
   if(p==="all")start(uq.map(q=>q.id),`u${u}all`,`Unit ${u} · 100 câu`);
@@ -1016,6 +1064,198 @@ $("nextpart").addEventListener("click",()=>{
   start(Q.filter(q=>q.u===u).slice((p-1)*20,p*20).map(q=>q.id),`u${u}p${p}`,`Unit ${u} · Phần ${p}`);
 });
 
+/* ===== SPEAKING ===== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let SPQ=[],spById={},SP=null,TAB="quiz",hideText=false,rec=null,RS=null;
+try{TAB=localStorage.getItem("q4hk1-tab")||"quiz"}catch(e){}
+const OPTIONAL=new Set(["oclock","the","some","a","an","to"]);
+const NUMW={0:"zero",1:"one",2:"two",3:"three",4:"four",5:"five",6:"six",7:"seven",8:"eight",9:"nine",10:"ten",11:"eleven",12:"twelve",15:"fifteen",20:"twenty",30:"thirty",45:"forty five"};
+const nw=n=>NUMW[+n]||String(n);
+function norm(s){
+  s=" "+String(s).toLowerCase().replace(/[’‘`´]/g,"'")+" ";
+  s=s.replace(/(\d{1,2})\s?[:.h]\s?(\d{2})/g,(m,h,mm)=>" "+nw(h)+" "+(+mm===0?"oclock":nw(mm))+" ");
+  s=s.replace(/o'?\s?clock/g,"oclock");
+  s=s.replace(/\bp\.\s?e\.?/g," pe ").replace(/\bi\.\s?t\./g," it ");
+  s=s.replace(/\bcan'?t\b/g,"can not").replace(/\bcannot\b/g,"can not").replace(/n't\b/g," not");
+  s=s.replace(/\bi'?m\b/g,"i am").replace(/\bi'd\b/g,"i would");
+  s=s.replace(/\b(it|he|she|there|what|where|when|that|who)'s\b/g,"$1 is").replace(/\b(it|there|what|where|when)s\b/g,"$1 is");
+  s=s.replace(/\bfavorite\b/g,"favourite").replace(/\bmathematics\b|\bmath\b/g,"maths");
+  s=s.replace(/\bphysical education\b/g,"pe").replace(/\binformation technology\b/g,"it");
+  s=s.replace(/\b(\d{1,2})\b/g,(m,n)=>" "+nw(n)+" ");
+  s=s.replace(/[^a-z\s]/g," ");
+  return s.split(/\s+/).filter(Boolean);
+}
+const stem=t=>t.length>3&&t.endsWith("s")&&!t.endsWith("ss")?t.slice(0,-1):t;
+function check(said,answers){
+  const S=norm(said).map(stem);let best=null;
+  for(const a of answers){
+    const M=norm(a);let j=0;const miss=[];
+    for(const t of M){let k=j;const st=stem(t);while(k<S.length&&S[k]!==st)k++;
+      if(k<S.length)j=k+1;else if(!OPTIONAL.has(t))miss.push(t);}
+    if(M.includes("oclock")&&S.some(t=>["fifteen","thirty","forty"].includes(t)))miss.push("oclock");
+    if(!best||miss.length<best.miss.length)best={miss,model:a};
+  }
+  best.ok=best.miss.length===0;return best;
+}
+
+
+function pickVoice(){
+  const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
+  const en=vs.filter(v=>/^en[-_](US|GB)/i.test(v.lang));
+  return en.find(v=>/Google|Samantha|Aria|Jenny|Daniel|Karen/i.test(v.name))||en[0]||vs.find(v=>/^en/i.test(v.lang))||null;
+}
+function say(text,rate){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate||0.9;const v=pickVoice();if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+
+function spHome(){
+  const units=[1,2,3,4,5,6,7,8].map(u=>{const n=SPQ.filter(q=>q.u===u).length,b=best["sp-u"+u];
+    return `<div class="unit"><h2><span>${u}</span>Unit ${u}</h2><div class="sub">${UNITS[u-1]}</div><button class="all" data-sp="${u}">🎤 Luyện nói · ${n} câu${b!=null?" · "+b+"%":""}</button></div>`}).join("");
+  $("units").innerHTML=units+`<div class="unit mix"><h2><span>★</span>Trộn 8 unit</h2><div class="sub">Câu hỏi nói ngẫu nhiên từ cả 8 unit.</div><div class="counts"><button data-spmix="10">10 câu</button><button data-spmix="20">20 câu</button><button data-spmix="40">40 câu</button></div></div>`;
+}
+function spStart(ids,key,label){
+  SP={key,label,ids,queue:ids.slice(),total:ids.length,first:{},cur:null,answered:false,res:null,retries:0,typing:false};
+  spNext();show("speak");
+}
+function spNext(){
+  stopRec(true);
+  if(!SP.queue.length){spFinish();return}
+  SP.cur=SP.queue.shift();SP.isRetry=SP.first[SP.cur]===false;SP.answered=false;SP.res=null;SP.typing=!SR;SP.msg="";
+  document.querySelector("#speak .qcard").hidden=false;
+  spRender();say(spById[SP.cur].say);
+}
+function spRender(){
+  const q=spById[SP.cur],done=Object.keys(SP.first).length,left=SP.queue.filter(i=>SP.first[i]===false).length+(SP.isRetry?1:0);
+  $("spcount").textContent=`Câu ${Math.min(done+(SP.isRetry||SP.answered?0:1),SP.total)}/${SP.total}`+(left?` · Làm lại: ${left}`:"");
+  $("spbar").style.width=(done/SP.total*100)+"%";
+  $("spmeta").innerHTML=`<span class="tag">${esc(SP.label)}</span>${SP.key.startsWith("spmix")?`<span class="tag">Unit ${q.u} · ${esc(UNITS[q.u-1])}</span>`:""}${SP.isRetry?'<span class="tag retry">Làm lại câu sai</span>':""}`;
+  $("sptext").textContent=hideText&&!SP.answered?"🎧 Nghe và trả lời":q.say;
+  $("hidebtn").textContent=hideText?"Hiện chữ":"Ẩn chữ";
+  $("spcue").textContent=q.cue;
+  if(SP.answered){$("sparea").innerHTML="";spFeedback();return}
+  $("spfb").innerHTML="";
+  const recOn=!!RS&&!RS.ended;
+  let h=`<div class="micwrap">`;
+  if(SR&&!SP.typing){
+    h+=recOn?`<button class="mic rec" id="micbtn" aria-label="Đang ghi âm">🎙️</button><div class="miclabel">Đang nghe… nói xong bấm Hoàn tất</div>
+      <div class="live" id="live">${RS.text()?"<b>"+esc(RS.text())+"</b>":"…"}</div><button class="done" id="donebtn">✓ Hoàn tất</button>`
+      :`<button class="mic" id="micbtn" aria-label="Bấm để nói">🎤</button><div class="miclabel">Bấm micro rồi trả lời bằng tiếng Anh</div>`;
+    if(!recOn)h+=`<button class="linkbtn" id="totype">⌨️ Gõ câu trả lời thay vì nói</button>`;
+  }else{
+    h+=`<div class="typebox"><input id="typein" autocomplete="off" placeholder="Gõ câu trả lời tiếng Anh…" aria-label="Câu trả lời"><button id="typego">Kiểm tra</button></div>`;
+    if(SR)h+=`<button class="linkbtn" id="tomic">🎤 Quay lại trả lời bằng giọng nói</button>`;
+    else h+=`<div class="warn">Trình duyệt này chưa hỗ trợ nhận giọng nói. Hãy mở trang bằng <b>Google Chrome</b> (máy tính, Android) hoặc <b>Safari</b> (iPhone, iPad) để nói; tạm thời em gõ câu trả lời.</div>`;
+  }
+  if(SP.msg)h+=`<div class="warn">${SP.msg}</div>`;
+  $("sparea").innerHTML=h+`</div>`;
+  if(SP.typing&&$("typein"))$("typein").focus();
+}
+function spFeedback(){
+  const q=spById[SP.cur],r=SP.res,ok=r.ok;
+  $("spfb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><div style="flex:1 1 300px">
+    <strong>${ok?"Đúng rồi! 🎉":"Chưa đúng"}</strong>
+    <p class="said">Em nói: <i>“${esc(r.said)}”</i></p>
+    ${ok?"":`<p class="said">Câu mẫu: <i>${esc(q.ans[0])}</i>${r.miss.length?`<br><span style="color:var(--mute);font-size:15px">Thiếu hoặc chưa nghe rõ: ${esc(r.miss.join(", "))}</span>`:""}</p><em>Câu này sẽ quay lại ở cuối phiên.</em>`}
+    <div class="fbbtns" style="margin-top:10px"><button class="ghost" id="saymodel">🔊 Nghe câu mẫu</button>${ok?"":`<button class="ghost" id="override" title="Dùng khi máy nghe sai">Giáo viên: tính là đúng</button>`}</div>
+  </div><button class="next" id="spnx">${SP.queue.length?"Câu tiếp →":"Xem kết quả →"}</button></div>`;
+  $("spnx").focus();
+}
+function spGrade(cands){
+  const q=spById[SP.cur];let r=null;
+  for(const c of cands){if(!c||!c.trim())continue;const x=check(c,q.ans);x.said=c.trim();if(!r||x.miss.length<r.miss.length)r=x}
+  if(!r){SP.msg="Chưa nghe thấy gì. Bấm 🎤 và nói to, rõ hơn nhé.";spRender();return}
+  SP.answered=true;SP.res=r;
+  if(!(SP.cur in SP.first))SP.first[SP.cur]=r.ok;
+  if(!r.ok){SP.queue.push(SP.cur);SP.retries++}
+  spRender();
+}
+function spOverride(){
+  if(!SP||!SP.res||SP.res.ok)return;
+  const i=SP.queue.lastIndexOf(SP.cur);if(i>=0)SP.queue.splice(i,1);
+  SP.retries=Math.max(0,SP.retries-1);
+  if(!SP.isRetry)SP.first[SP.cur]=true;
+  SP.res.ok=true;spRender();
+}
+/* recognition */
+function startRec(){
+  if(!SR)return;
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  SP.msg="";
+  RS={finals:[],interim:"",stopping:false,ended:false,err:null,restarts:0,
+      text(){return (this.finals.map(a=>a[0]).join(" ")+" "+this.interim).trim()}};
+  openRec();spRender();
+}
+function openRec(){
+  const st=RS;const r=new SR();rec=r;
+  r.lang="en-US";r.interimResults=true;r.maxAlternatives=3;r.continuous=!/Android/i.test(navigator.userAgent);
+  r.onresult=e=>{if(st!==RS)return;let it="";
+    for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)st.finals.push(Array.from(x).map(a=>a.transcript));else it+=x[0].transcript}
+    st.interim=it;const l=$("live");if(l)l.innerHTML=st.text()?"<b>"+esc(st.text())+"</b>":"…"};
+  r.onerror=e=>{if(st!==RS)return;if(e.error!=="no-speech"&&e.error!=="aborted")st.err=e.error};
+  r.onend=()=>{if(st!==RS||st.ended)return;
+    if(!st.stopping&&!st.err&&st.restarts<30){st.restarts++;try{openRec();return}catch(x){}}
+    endRec()};
+  try{r.start()}catch(x){st.err="start";endRec()}
+}
+function stopRec(silent){
+  if(!RS||RS.ended)return;
+  if(silent){RS.ended=true;try{rec.abort()}catch(e){}RS=null;return}
+  RS.stopping=true;const st=RS;
+  try{rec.stop()}catch(e){}
+  const l=$("donebtn");if(l){l.disabled=true;l.textContent="Đang kiểm tra…"}
+  setTimeout(()=>{if(st===RS&&!st.ended)endRec()},2500);
+}
+function endRec(){
+  const st=RS;if(!st||st.ended)return;st.ended=true;RS=null;
+  if(st.err&&/not-allowed|service-not-allowed|audio-capture|start/.test(st.err)){
+    SP.msg="Không mở được micro. Hãy cho phép trang dùng micro (biểu tượng ổ khóa cạnh địa chỉ trang), rồi thử lại. Có thể bấm “Gõ câu trả lời” để làm tiếp.";spRender();return}
+  if(st.err==="network"){SP.msg="Nhận giọng nói cần mạng Internet. Kiểm tra kết nối rồi thử lại.";spRender();return}
+  const base=st.finals.map(a=>a[0]),tail=st.interim;
+  const cands=[(base.join(" ")+" "+tail)];
+  st.finals.forEach((alts,i)=>alts.slice(1).forEach(a=>{const b=base.slice();b[i]=a;cands.push(b.join(" ")+" "+tail)}));
+  spGrade(cands);
+}
+function spFinish(){
+  stopRec(true);
+  const right=SP.ids.filter(i=>SP.first[i]).length,pct=Math.round(right/SP.total*100);
+  if(!SP.key.startsWith("spmix")){if(best[SP.key]==null||pct>best[SP.key])best[SP.key]=pct;saveBest()}
+  document.querySelector("#speak .qcard").hidden=true;$("spfb").innerHTML="";
+  $("spbar").style.width="100%";$("spcount").textContent="";
+  const wrong=SP.ids.filter(i=>!SP.first[i]).map(i=>spById[i]);
+  $("sparea").innerHTML=`<div class="score"><div class="big">${pct}%</div><div><h2>${pct===100?"Nói đúng hết ngay lần đầu!":pct>=80?"Rất tốt!":pct>=50?"Khá rồi, luyện thêm chút nữa!":"Cần luyện nói thêm"}</h2>
+    <p>${esc(SP.label)}: đúng ngay lần đầu ${right}/${SP.total} câu · đã làm lại ${SP.retries} lượt cho đến khi đúng hết.</p></div></div>
+    <div class="acts"><button id="spagain">Luyện lại</button><button class="alt" id="sphome">Chọn bài khác</button></div>
+    <div class="miss">${wrong.length?`<h3>Các câu đã nói sai (${wrong.length})</h3><ol>${wrong.map(q=>`<li>${esc(q.say)} <span class="exp">(${esc(q.cue)})</span><br><span class="ans">→ ${esc(q.ans[0])}</span></li>`).join("")}</ol>`:""}</div>`;
+  SP.done=true;
+}
+$("speak").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||!SP)return;const q=spById[SP.cur];
+  switch(b.id){
+    case "say1":say(q.say,0.9);break;
+    case "say2":say(q.say,0.6);break;
+    case "hidebtn":hideText=!hideText;spRender();break;
+    case "micbtn":if(RS&&!RS.ended)stopRec();else startRec();break;
+    case "donebtn":stopRec();break;
+    case "totype":SP.typing=true;spRender();break;
+    case "tomic":SP.typing=false;spRender();break;
+    case "typego":spGrade([$("typein").value]);break;
+    case "saymodel":say(q.ans[0],0.85);break;
+    case "override":spOverride();break;
+    case "spnx":spNext();break;
+    case "spquit":case "sphome":stopRec(true);if(window.speechSynthesis)speechSynthesis.cancel();home();break;
+    case "spagain":spStart(SP.key.startsWith("spmix")?shuffle(SPQ).slice(0,SP.total).map(q=>q.id):shuffle(SP.ids),SP.key,SP.label);break;
+  }
+});
+$("speak").addEventListener("keydown",e=>{if(e.target.id==="typein"&&e.key==="Enter"){e.preventDefault();spGrade([e.target.value])}});
+document.addEventListener("keydown",e=>{if($("speak").hidden||!SP||e.target.tagName==="INPUT")return;
+  if(SP.answered&&e.key==="Enter"&&!SP.done){e.preventDefault();spNext()}});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(!b)return;
+  TAB=b.dataset.tab;try{localStorage.setItem("q4hk1-tab",TAB)}catch(x){}home()});
+
 function snap(){window.claude?.hot?.snapshot?.(()=>S?{...S}:{home:1})}
 addEventListener("claude:export",e=>{
   const list=S?S.ids.map(i=>byId[i]):Q;
@@ -1024,7 +1264,7 @@ addEventListener("claude:export",e=>{
 
 async function boot(saved){
   try{
-    Q=JSON.parse($("qdata").textContent);
+    Q=JSON.parse($("qdata").textContent);SPQ=JSON.parse($("spdata").textContent);for(const q of SPQ)spById[q.id]=q;
   }catch(err){$("topstat").innerHTML='<span class="pill">Không tải được câu hỏi</span>';return}
   for(const q of Q)byId[q.id]=q;
   topstat();
